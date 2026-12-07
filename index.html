@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Technical Architect — 8-Week Prep</title>
+<meta name="description" content="8-week interview preparation plan for AI Technical Architect roles." />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<style>
+  :root{
+    --bg:#faf9f7;
+    --surface:#ffffff;
+    --surface-2:#f4f2ee;
+    --ink:#1c1b19;
+    --muted:#6b6862;
+    --line:#e4e1da;
+    --accent:#0f766e;
+    --accent-soft:#e6f4f1;
+    --accent-2:#b45309;
+    --accent-2-soft:#fdf2e3;
+    --radius:14px;
+    --shadow:0 1px 2px rgba(28,27,25,.04),0 8px 24px rgba(28,27,25,.05);
+    --maxw:1080px;
+  }
+  html[data-theme="dark"]{
+    --bg:#141312;
+    --surface:#1d1c1a;
+    --surface-2:#26241f;
+    --ink:#f0eee9;
+    --muted:#a8a49c;
+    --line:#33312c;
+    --accent:#5eead4;
+    --accent-soft:#12332e;
+    --accent-2:#fbbf24;
+    --accent-2-soft:#3a2e14;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:90px}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.6;-webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  h1,h2,h3,h4{line-height:1.25;letter-spacing:-.01em;margin:0 0 .5em}
+  h1{font-size:clamp(1.7rem,3.5vw,2.5rem)}
+  h2{font-size:clamp(1.35rem,2.5vw,1.7rem)}
+  h3{font-size:1.08rem}
+  p{margin:0 0 1em}
+  ul,ol{margin:0 0 1em;padding-left:1.25em}
+  li{margin:.25em 0}
+  code{background:var(--surface-2);padding:.1em .35em;border-radius:5px;font-size:.9em}
+
+  /* Header */
+  header.top{
+    position:sticky;top:0;z-index:50;
+    background:color-mix(in srgb,var(--bg) 88%, transparent);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .top-inner{
+    max-width:var(--maxw);margin:0 auto;padding:.7rem 1.25rem;
+    display:flex;align-items:center;gap:1rem;
+  }
+  .brand{display:flex;align-items:center;gap:.6rem;font-weight:700;letter-spacing:-.02em}
+  .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+  .brand small{display:block;font-weight:500;color:var(--muted);font-size:.72rem;letter-spacing:0}
+  .spacer{flex:1}
+  .icon-btn{
+    border:1px solid var(--line);background:var(--surface);color:var(--ink);
+    width:38px;height:38px;border-radius:10px;cursor:pointer;font-size:1rem;
+    display:grid;place-items:center;transition:.15s;
+  }
+  .icon-btn:hover{background:var(--surface-2)}
+  .progress-mini{font-size:.75rem;color:var(--muted);white-space:nowrap}
+
+  /* Layout */
+  .layout{max-width:var(--maxw);margin:0 auto;padding:1.5rem 1.25rem 4rem;display:grid;grid-template-columns:220px 1fr;gap:2rem}
+  nav.side{position:sticky;top:90px;align-self:start;font-size:.9rem}
+  nav.side a{display:block;padding:.45rem .7rem;border-radius:8px;color:var(--muted);border-left:2px solid transparent}
+  nav.side a:hover{background:var(--surface-2);color:var(--ink);text-decoration:none}
+  nav.side a.active{color:var(--accent);border-left-color:var(--accent);background:var(--accent-soft);font-weight:600}
+  main{min-width:0}
+
+  /* Sections */
+  section{margin-bottom:3rem;scroll-margin-top:90px}
+  .eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);font-weight:700;margin-bottom:.4rem}
+  .lede{color:var(--muted);font-size:1.05rem}
+
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem;box-shadow:var(--shadow)}
+  .grid{display:grid;gap:1rem}
+  .grid-2{grid-template-columns:repeat(2,1fr)}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0 1.25rem}
+  .chip{font-size:.8rem;padding:.3rem .7rem;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted)}
+  .chip b{color:var(--ink);font-weight:600}
+
+  table{width:100%;border-collapse:collapse;font-size:.92rem;margin:0 0 1rem}
+  th,td{text-align:left;padding:.6rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+  tr:last-child td{border-bottom:none}
+  .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+  .tbl-wrap table{margin:0;min-width:560px}
+  .tbl-wrap th{background:var(--surface-2)}
+
+  .weight-bar{height:6px;border-radius:999px;background:var(--surface-2);overflow:hidden;min-width:70px}
+  .weight-bar span{display:block;height:100%;background:var(--accent);border-radius:999px}
+
+  /* Week cards */
+  .week{display:grid;grid-template-columns:64px 1fr;gap:1rem;padding:1.1rem 1.25rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);margin-bottom:.8rem}
+  .week .num{font-weight:800;font-size:1.4rem;color:var(--accent);line-height:1;padding-top:.1rem}
+  .week .num small{display:block;font-size:.62rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:.25rem}
+  .week h3{margin-bottom:.2rem}
+  .week .meta{font-size:.78rem;color:var(--muted);margin-bottom:.5rem}
+  .week ul{margin:.2rem 0 .5rem;padding-left:1.1rem}
+  .week ul li{font-size:.9rem}
+  .tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.4rem}
+  .tag{font-size:.7rem;padding:.16rem .5rem;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-weight:600}
+  .tag.amber{background:var(--accent-2-soft);color:var(--accent-2)}
+
+  /* Glossary */
+  .search-wrap{position:relative;margin-bottom:1rem}
+  .search-wrap input{
+    width:100%;padding:.8rem 1rem .8rem 2.6rem;border-radius:12px;border:1px solid var(--line);
+    background:var(--surface);color:var(--ink);font-size:.95rem;outline:none;
+  }
+  .search-wrap input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .search-wrap .mag{position:absolute;left:.9rem;top:50%;transform:translateY(-50%);color:var(--muted)}
+  .gloss-group{margin-bottom:1.4rem}
+  .gloss-group h4{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:.6rem}
+  .term{padding:.55rem 0;border-bottom:1px dashed var(--line)}
+  .term:last-child{border-bottom:none}
+  .term b{font-weight:650}
+  .term .why{color:var(--muted);font-size:.88rem}
+  .no-results{color:var(--muted);font-size:.9rem;padding:1rem 0}
+
+  /* Prompt worksheet */
+  .prompt-box{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--radius);padding:1.1rem 1.25rem;margin-bottom:1.25rem}
+  .prompt-box .scenario{font-size:.95rem}
+  .blank{display:inline-block;min-width:180px;border-bottom:1.5px dotted var(--muted);height:1.2em;vertical-align:bottom}
+  .blanks p{font-size:.92rem;margin:.4rem 0}
+  details.self-check{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:0 1.1rem;margin-top:1rem}
+  details.self-check summary{cursor:pointer;padding:.9rem 0;font-weight:650}
+  details.self-check[open] summary{border-bottom:1px solid var(--line);margin-bottom:.8rem}
+
+  /* Checkboxes */
+  .checklist{list-style:none;padding:0;margin:0}
+  .checklist li{display:flex;gap:.65rem;align-items:flex-start;padding:.45rem 0;border-bottom:1px dashed var(--line)}
+  .checklist li:last-child{border-bottom:none}
+  .checklist input{margin-top:.35rem;width:17px;height:17px;accent-color:var(--accent);cursor:pointer;flex:none}
+  .checklist label{cursor:pointer;font-size:.93rem}
+  .checklist input:checked + label{color:var(--muted);text-decoration:line-through}
+
+  .callout{background:var(--accent-2-soft);border:1px solid color-mix(in srgb,var(--accent-2) 25%, transparent);border-radius:var(--radius);padding:.9rem 1.1rem;font-size:.9rem;margin:1rem 0}
+  .callout b{color:var(--accent-2)}
+
+  footer{max-width:var(--maxw);margin:0 auto;padding:2rem 1.25rem 3rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--line)}
+
+  /* Mobile */
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr;gap:1rem;padding-top:1rem}
+    nav.side{position:static;display:flex;gap:.4rem;overflow-x:auto;padding-bottom:.4rem;font-size:.82rem}
+    nav.side a{white-space:nowrap;border-left:none;border-bottom:2px solid transparent;border-radius:8px}
+    nav.side a.active{border-left:none;border-bottom-color:var(--accent)}
+    .grid-2,.grid-3{grid-template-columns:1fr}
+    .brand small{display:none}
+  }
+  @media (max-width:520px){
+    .week{grid-template-columns:1fr}
+    .week .num{font-size:1.1rem}
+    .week .num small{display:inline;margin-left:.4rem}
+  }
+  @media print{
+    header.top,nav.side,.icon-btn,.progress-mini{display:none!important}
+    .layout{display:block;max-width:none;padding:0}
+    body{background:#fff;color:#000}
+    .card,.week,.prompt-box,.tbl-wrap{box-shadow:none;border-color:#ccc;break-inside:avoid}
+    section{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <span class="dot" aria-hidden="true"></span>
+      <span>AI Architect Prep<small>8-week interview plan</small></span>
+    </div>
+    <div class="spacer"></div>
+    <span class="progress-mini" id="progressMini">0/12 done</span>
+    <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">◐</button>
+    <button class="icon-btn" onclick="window.print()" title="Print / Save as PDF" aria-label="Print">⤓</button>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="side" id="sideNav">
+    <a href="#overview" class="active">Overview</a>
+    <a href="#what">What it tests</a>
+    <a href="#plan">8-Week Plan</a>
+    <a href="#week1">Week 1 Kit</a>
+    <a href="#glossary">Glossary</a>
+    <a href="#prompt">Design Prompt</a>
+    <a href="#questions">Question Bank</a>
+    <a href="#resources">Resources</a>
+    <a href="#progress">Progress</a>
+  </nav>
+
+  <main>
+
+    <!-- OVERVIEW -->
+    <section id="overview">
+      <div class="eyebrow">Dec 7, 2026 → Jan 31, 2027</div>
+      <h1>AI Technical Architect in 8 Weeks</h1>
+      <p class="lede">From ML engineer / data scientist to architect who makes decisions under constraints. Interviews begin February 2027.</p>
+
+      <div class="chips">
+        <span class="chip"><b>Profile:</b> ML Engineer / Data Scientist</span>
+        <span class="chip"><b>Targets:</b> Big tech · Startups · Enterprise</span>
+        <span class="chip"><b>Time:</b> 5–10 hrs / week</span>
+        <span class="chip"><b>Window:</b> 8 weeks</span>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>The shift</h3>
+          <p style="font-size:.9rem;color:var(--muted);margin:0">Stop asking "how do I build this model?" Start asking "given latency, cost, compliance, and team size — what do we build, what do we buy, and what risk do we accept?"</p>
+        </div>
+        <div class="card">
+          <h3>Weekly rhythm</h3>
+          <p style="font-size:.9rem;color:var(--muted);margin:0">2h read · 2h design drill · 1.5h hands-on · 1h review · 1.5h mock/writeup ≈ 8 hrs.</p>
+        </div>
+        <div class="card">
+          <h3>Two key artifacts</h3>
+          <p style="font-size:.9rem;color:var(--muted);margin:0">A one-page <b>design template</b> and a running <b>Weak-Spot Log</b> updated after every mock.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHAT IT TESTS -->
+    <section id="what">
+      <div class="eyebrow">Interview anatomy</div>
+      <h2>What the interview actually tests</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Dimension</th><th>Weight</th><th></th><th>What they probe</th></tr></thead>
+          <tbody>
+            <tr><td>ML/LLM system design</td><td>35%</td><td><div class="weight-bar"><span style="width:35%"></span></div></td><td>Batch vs real-time, RAG vs fine-tune, serving, eval, drift</td></tr>
+            <tr><td>Architecture &amp; trade-offs</td><td>25%</td><td><div class="weight-bar"><span style="width:25%"></span></div></td><td>NFRs, build vs buy, coupling, decision-making</td></tr>
+            <tr><td>Cloud &amp; platform depth</td><td>15%</td><td><div class="weight-bar"><span style="width:15%"></span></div></td><td>One hyperscaler deep, IAM, networking, managed AI services, MLOps</td></tr>
+            <tr><td>Enterprise &amp; governance</td><td>15%</td><td><div class="weight-bar"><span style="width:15%"></span></div></td><td>Security, privacy, compliance, multi-tenancy, cost controls</td></tr>
+            <tr><td>Communication &amp; leadership</td><td>10%</td><td><div class="weight-bar"><span style="width:10%"></span></div></td><td>Stakeholder framing, estimation, behavioral</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout"><b>Your edge:</b> you already know models. Your gap is architecture framing and enterprise concerns — every answer should name a trade-off and the reason.</div>
+    </section>
+
+    <!-- PLAN -->
+    <section id="plan">
+      <div class="eyebrow">The roadmap</div>
+      <h2>8-Week Plan</h2>
+      <p class="lede">Each week: read, drill, build, review. One written one-pager minimum.</p>
+
+      <div class="week"><div class="num">1<small>Dec 7–13</small></div><div>
+        <h3>Architect mindset &amp; foundations</h3>
+        <div class="meta">Role map · NFRs · pick one hyperscaler</div>
+        <ul><li>Read <i>Fundamentals of Software Architecture</i> ch. 1–7</li><li>Map one cloud's managed AI services + IAM</li><li>Build 1-page role map &amp; 30-term glossary</li></ul>
+        <div class="tags"><span class="tag">NFRs</span><span class="tag">ADR</span><span class="tag">Cloud map</span></div>
+      </div></div>
+
+      <div class="week"><div class="num">2<small>Dec 14–20</small></div><div>
+        <h3>System design method</h3>
+        <div class="meta">Requirements → constraints → components → trade-offs → decision</div>
+        <ul><li>Read <i>ML System Design Interview</i> ch. 1–3</li><li>Drill: real-time fraud scoring; batch churn</li><li>Create your reusable one-page design template</li></ul>
+        <div class="tags"><span class="tag">Design template</span><span class="tag amber">2 written designs</span></div>
+      </div></div>
+
+      <div class="week"><div class="num">3<small>Dec 21–27</small></div><div>
+        <h3>ML system design deep dive</h3>
+        <div class="meta">Feature stores · serving · drift · retraining</div>
+        <ul><li>Read <i>Designing Machine Learning Systems</i> (Huyen)</li><li>Drill: recommendation system; classification + drift monitoring</li><li>Write an "ML production readiness" checklist</li></ul>
+        <div class="tags"><span class="tag">Feature store</span><span class="tag">Drift</span><span class="tag">Registry</span></div>
+      </div></div>
+
+      <div class="week"><div class="num">4<small>Dec 28–Jan 3</small></div><div>
+        <h3>LLM / GenAI stack — part 1</h3>
+        <div class="meta">RAG · embeddings · prompting vs fine-tuning</div>
+        <ul><li>Read <i>AI Engineering</i> ch. 1–5 + one DL.AI short course</li><li>Drill: enterprise RAG over internal documents</li><li>Build tiny RAG demo + 20-question eval set</li></ul>
+        <div class="tags"><span class="tag">RAG</span><span class="tag">Vector DB</span><span class="tag">Eval</span></div>
+      </div></div>
+
+      <div class="week"><div class="num">5<small>Jan 4–10</small></div><div>
+        <h3>LLM / GenAI stack — part 2</h3>
+        <div class="meta">Agents · guardrails · evals · observability</div>
+        <ul><li>Drill: agentic workflow with tools + escalation + audit</li><li>Add guardrails + tracing to your RAG demo</li><li>Defend "agent vs deterministic workflow"</li></ul>
+        <div class="tags"><span class="tag">Agents</span><span class="tag">Guardrails</span><span class="tag">LLM-as-judge</span></div>
+      </div></div>
+
+      <div class="week"><div class="num">6<small>Jan 11–17</small></div><div>
+        <h3>MLOps, platform, cost &amp; latency</h3>
+        <div class="meta">CI/CD · Kubernetes · serving · GPU economics</div>
+        <ul><li>Drill: multi-tenant AI platform with quotas &amp; cost attribution</li><li>Build a cost model (tokens × volume × price)</li><li>Estimate GPU capacity for a workload</li></ul>
+        <div class="tags"><span class="tag">vLLM/Triton</span><span class="tag">FinOps</span><span class="tag amber">Cost model</span></div>
+      </div></div>
+
+      <div class="week"><div class="num">7<small>Jan 18–24</small></div><div>
+        <h3>Enterprise, governance &amp; communication</h3>
+        <div class="meta">Security · compliance · auditability · STAR stories</div>
+        <ul><li>Drill: regulated-industry GenAI deployment</li><li>Study company blogs / whitepapers</li><li>Craft 8–10 STAR stories</li></ul>
+        <div class="tags"><span class="tag">GDPR / EU AI Act</span><span class="tag">Governance</span><span class="tag">STAR</span></div>
+      </div></div>
+
+      <div class="week"><div class="num">8<small>Jan 25–31</small></div><div>
+        <h3>Integration, mocks &amp; polish</h3>
+        <div class="meta">3–4 full mocks · weak-spot cleanup · company research</div>
+        <ul><li>Mock: ML design, LLM design, architecture/behavioral</li><li>Clear your Weak-Spot Log</li><li>Publish 1–2 design write-ups (blog/repo)</li></ul>
+        <div class="tags"><span class="tag">Mocks</span><span class="tag">Portfolio</span><span class="tag amber">Cheat sheet</span></div>
+      </div></div>
+    </section>
+
+    <!-- WEEK 1 -->
+    <section id="week1">
+      <div class="eyebrow">Starter kit · Dec 7–13</div>
+      <h2>Week 1: Architect Mindset</h2>
+      <p class="lede">Deliverables: a Role Map, a 30-term Glossary, and one attempted design.</p>
+
+      <div class="card" style="margin-bottom:1rem">
+        <h3>Mission</h3>
+        <p style="margin:0;color:var(--muted);font-size:.93rem">Turn business goals into AI systems that are <b>buildable, affordable, secure, and maintainable</b> — and defend those choices to engineers, executives, and auditors.</p>
+      </div>
+
+      <div class="tbl-wrap" style="margin-bottom:1rem">
+        <table>
+          <thead><tr><th>Area</th><th>What you own</th></tr></thead>
+          <tbody>
+            <tr><td><b>Discovery</b></td><td>Translate vague asks ("use AI to improve X") into measurable requirements</td></tr>
+            <tr><td><b>Design</b></td><td>Choose model approach, serving pattern, data flow, platform</td></tr>
+            <tr><td><b>Trade-offs</b></td><td>Build vs buy, batch vs real-time, RAG vs fine-tune — and document why</td></tr>
+            <tr><td><b>NFRs</b></td><td>Define and defend latency, cost, availability, security, compliance</td></tr>
+            <tr><td><b>Governance</b></td><td>Auditability, reproducibility, PII, model risk, responsible AI</td></tr>
+            <tr><td><b>Enablement</b></td><td>Paved road: templates, guardrails, platform, standards</td></tr>
+            <tr><td><b>Communication</b></td><td>Risk &amp; cost to execs; constraints to engineers; align both</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Decisions you're expected to make</h3>
+          <ul style="font-size:.9rem;margin:0;padding-left:1.1rem">
+            <li>Model: rules vs classical ML vs LLM vs hybrid</li>
+            <li>Serving: batch, real-time, streaming, edge</li>
+            <li>Platform: managed vs self-hosted; single vs multi-cloud</li>
+            <li>Data: feature store, vector DB, residency, retention</li>
+            <li>Evaluation: offline, A/B, LLM-as-judge, human review</li>
+            <li>Risk posture: what's acceptable, and who signs off</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>What the role is NOT</h3>
+          <ul style="font-size:.9rem;margin:0;padding-left:1.1rem">
+            <li>Not "the person who trains the best model"</li>
+            <li>Not "the person who knows every tool"</li>
+            <li>Not a purely diagramming job</li>
+            <li>Not a solo hero — it's a <b>decision + alignment</b> job</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 style="margin-top:1.5rem">How it differs from adjacent roles</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th></th><th>ML Engineer</th><th>Solution Architect</th><th>AI Architect</th></tr></thead>
+          <tbody>
+            <tr><td><b>Center</b></td><td>Model quality &amp; pipelines</td><td>Integrating vendor systems</td><td>End-to-end decisions &amp; trade-offs</td></tr>
+            <tr><td><b>Output</b></td><td>Working models/services</td><td>Reference architectures</td><td>Decisions, NFRs, standards, risk posture</td></tr>
+            <tr><td><b>Success</b></td><td>Accuracy, uptime</td><td>Deal/project delivery</td><td>Business + NFR + governance goals</td></tr>
+            <tr><td><b>Failure</b></td><td>Overfit / stale model</td><td>Over-engineered integration</td><td>No decision, or unjustified decision</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top:1.5rem">Common failure modes — avoid in interviews</h3>
+      <ol style="font-size:.92rem">
+        <li>Jumping to a solution before clarifying requirements.</li>
+        <li>Ignoring cost and latency until the end.</li>
+        <li>Designing the "perfect" system a 4-person team can't build.</li>
+        <li>Treating compliance as an afterthought.</li>
+        <li>Never naming a trade-off — sounding like every choice is free.</li>
+      </ol>
+    </section>
+
+    <!-- GLOSSARY -->
+    <section id="glossary">
+      <div class="eyebrow">Week 1 · vocabulary</div>
+      <h2>Glossary — 30 terms</h2>
+      <p class="lede">For each term, write: <i>"In a design, this shows up when ______."</i> That sentence is what you'll say in the room.</p>
+
+      <div class="search-wrap">
+        <span class="mag" aria-hidden="true">⌕</span>
+        <input type="search" id="glossSearch" placeholder="Search terms… (e.g. RAG, drift, SLA)" aria-label="Search glossary" />
+      </div>
+
+      <div id="glossList">
+        <div class="gloss-group">
+          <h4>Architecture fundamentals</h4>
+          <div class="term" data-k="nfr non functional requirement latency cost"><b>NFR</b> — quality attribute like latency, cost, availability, security. <span class="why">NFRs are the real design constraints; features are easy, NFRs are hard.</span></div>
+          <div class="term" data-k="sla slo sli service level"><b>SLA / SLO / SLI</b> — agreement / target / measured indicator. <span class="why">You must define "reliable" numerically.</span></div>
+          <div class="term" data-k="cap theorem partition consistency availability"><b>CAP theorem</b> — under a network partition choose consistency or availability. <span class="why">Frames distributed-data trade-offs.</span></div>
+          <div class="term" data-k="consistency strong eventual"><b>Consistency (strong vs eventual)</b> — read-your-write guarantees vs convergence. <span class="why">Drives UX and data design.</span></div>
+          <div class="term" data-k="coupling cohesion modularity"><b>Coupling / Cohesion</b> — entanglement vs focus. <span class="why">Loose coupling + high cohesion = evolvable systems.</span></div>
+          <div class="term" data-k="adr architecture decision record"><b>ADR</b> — short doc: context, decision, consequences. <span class="why">Decisions must be defensible later.</span></div>
+          <div class="term" data-k="build vs buy vendor managed"><b>Build vs buy</b> — custom-build or use a managed/vendor product. <span class="why">Decide on differentiation, cost, lock-in, team skill.</span></div>
+        </div>
+
+        <div class="gloss-group">
+          <h4>Data &amp; ML</h4>
+          <div class="term" data-k="feature store train serve skew"><b>Feature store</b> — shared store for training and serving features. <span class="why">Prevents train/serve skew.</span></div>
+          <div class="term" data-k="model registry version"><b>Model registry</b> — versioned catalog of models and metadata. <span class="why">Reproducibility and rollback.</span></div>
+          <div class="term" data-k="batch inference scheduled"><b>Batch inference</b> — score large data on a schedule. <span class="why">Cheapest; wrong when freshness matters.</span></div>
+          <div class="term" data-k="real-time inference online latency"><b>Real-time inference</b> — score per request with low latency. <span class="why">Expensive; needed for interactive use.</span></div>
+          <div class="term" data-k="data drift distribution shift"><b>Data drift</b> — input distribution shifts from training. <span class="why">Silent model decay; needs monitoring.</span></div>
+          <div class="term" data-k="concept drift relationship change"><b>Concept drift</b> — input→output relationship changes. <span class="why">Retraining triggers and evaluation.</span></div>
+          <div class="term" data-k="shadow deployment validation"><b>Shadow deployment</b> — new model runs alongside old, not serving users. <span class="why">Low-risk validation.</span></div>
+          <div class="term" data-k="canary release rollout"><b>Canary release</b> — route a small % of traffic to the new version. <span class="why">Controlled rollout.</span></div>
+          <div class="term" data-k="ab test experiment business metric"><b>A/B test</b> — compare variants on a business metric. <span class="why">Proves real-world value, not just offline accuracy.</span></div>
+        </div>
+
+        <div class="gloss-group">
+          <h4>LLM / GenAI</h4>
+          <div class="term" data-k="token billing context"><b>Token</b> — subword unit of text; billing and context unit. <span class="why">Cost and latency scale with tokens.</span></div>
+          <div class="term" data-k="context window tokens"><b>Context window</b> — max tokens a model can attend to at once. <span class="why">Limits RAG/agent design.</span></div>
+          <div class="term" data-k="embedding vector representation"><b>Embedding</b> — dense vector representation of content. <span class="why">Powers semantic search and RAG.</span></div>
+          <div class="term" data-k="vector database similarity search"><b>Vector database</b> — store and search embeddings by similarity. <span class="why">Retrieval layer for RAG; build vs buy decision.</span></div>
+          <div class="term" data-k="rag retrieval augmented generation"><b>RAG</b> — retrieve relevant docs, then generate grounded answer. <span class="why">Cheap way to add private knowledge without fine-tuning.</span></div>
+          <div class="term" data-k="chunking split documents"><b>Chunking</b> — splitting documents into retrievable pieces. <span class="why">Chunk size/overlap drives retrieval quality.</span></div>
+          <div class="term" data-k="reranking reorder results"><b>Reranking</b> — reorder retrieved results with a stronger model. <span class="why">Quality vs latency/cost.</span></div>
+          <div class="term" data-k="fine-tuning training task data"><b>Fine-tuning</b> — further training a model on task data. <span class="why">Use when behavior/format matters, not just knowledge.</span></div>
+          <div class="term" data-k="hallucination wrong output"><b>Hallucination</b> — confident but wrong output. <span class="why">Must be bounded by grounding, evals, and guardrails.</span></div>
+          <div class="term" data-k="guardrail filter policy"><b>Guardrail</b> — input/output filter, policy check, or constraint. <span class="why">Safety and compliance layer.</span></div>
+          <div class="term" data-k="prompt injection security attack"><b>Prompt injection</b> — malicious input hijacks model behavior. <span class="why">Top security risk for agents/RAG.</span></div>
+          <div class="term" data-k="llm as judge evaluation scoring"><b>LLM-as-judge</b> — using a model to score outputs. <span class="why">Cheap eval at scale; needs calibration and spot checks.</span></div>
+          <div class="term" data-k="agent tool use planning"><b>Agent / tool use</b> — model plans and calls tools to act. <span class="why">Power vs control, cost, and auditability.</span></div>
+          <div class="term" data-k="ttft time to first token latency streaming"><b>TTFT</b> — latency before streaming starts. <span class="why">The UX metric users feel.</span></div>
+        </div>
+
+        <div class="gloss-group">
+          <h4>Platform &amp; cost (Week 6)</h4>
+          <div class="term" data-k="multi-tenancy isolation customers"><b>Multi-tenancy</b> — one system serving many customers with isolation. <span class="why">Drives isolation, quotas, cost attribution.</span></div>
+          <div class="term" data-k="autoscaling gpu capacity"><b>Autoscaling</b> — add/remove capacity with load; tricky with GPUs. <span class="why">Cost vs cold-start trade-off.</span></div>
+          <div class="term" data-k="finops cost accountability"><b>FinOps</b> — financial accountability for cloud spend. <span class="why">Makes AI economics defensible.</span></div>
+          <div class="term" data-k="data residency law location"><b>Data residency</b> — where data is stored/processed by law. <span class="why">Constrains region and vendor choice.</span></div>
+          <div class="term" data-k="pii personal data privacy"><b>PII</b> — personally identifiable information. <span class="why">Redaction, access control, retention.</span></div>
+          <div class="term" data-k="vendor lock-in switching cost"><b>Vendor lock-in</b> — cost/effort of switching providers. <span class="why">Abstraction vs simplicity trade-off.</span></div>
+        </div>
+      </div>
+      <p class="no-results" id="noResults" hidden>No terms match that search.</p>
+    </section>
+
+    <!-- PROMPT -->
+    <section id="prompt">
+      <div class="eyebrow">Week 1 · drill</div>
+      <h2>First Design Prompt</h2>
+      <p class="lede">Timer: 45 min. Clarify (10) → design (20) → trade-offs &amp; risks (10) → decision (5). Don't read the self-check until you've attempted.</p>
+
+      <div class="prompt-box">
+        <div class="scenario">
+          <b>Scenario:</b> A mid-size online retailer (~2M monthly active users, ~10M SKUs) wants to "use AI" to improve product discovery. Product wants <b>personalized recommendations</b> on the homepage and product detail pages. Peak traffic is <b>~4,000 requests/sec</b>; homepage must respond in <b>p99 &lt; 200ms</b>. The company is <b>EU-based</b> (GDPR applies). The team is <b>3 backend engineers + 1 data scientist</b>, and budget is <b>moderate</b> — leadership will not approve a large new platform spend.
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:1rem">
+        <h3>A. Clarify — list 5–8 questions before designing</h3>
+        <div class="blanks">
+          <p>1. <span class="blank"></span></p>
+          <p>2. <span class="blank"></span></p>
+          <p>3. <span class="blank"></span></p>
+          <p>4. <span class="blank"></span></p>
+          <p>5. <span class="blank"></span></p>
+        </div>
+        <p style="font-size:.85rem;color:var(--muted);margin:.6rem 0 0">Think: What does "improve discovery" mean — CTR, conversion, revenue? How fresh must personalization be? Cold-start users? Which surface first? What data exists?</p>
+      </div>
+
+      <div class="card" style="margin-bottom:1rem">
+        <h3>B. Define NFRs — quantify</h3>
+        <div class="tbl-wrap" style="border:none">
+          <table>
+            <thead><tr><th>NFR</th><th>Target</th><th>Why it matters</th></tr></thead>
+            <tbody>
+              <tr><td>Latency</td><td></td><td></td></tr>
+              <tr><td>Availability</td><td></td><td></td></tr>
+              <tr><td>Freshness</td><td></td><td></td></tr>
+              <tr><td>Cost</td><td></td><td></td></tr>
+              <tr><td>Privacy / compliance</td><td></td><td></td></tr>
+              <tr><td>Scalability</td><td></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:1rem">
+        <h3>C. Choose your approach</h3>
+        <ul style="list-style:none;padding:0;font-size:.92rem">
+          <li>Recommendation approach: <span class="blank"></span></li>
+          <li>Build vs buy: <span class="blank"></span></li>
+          <li>Why: <span class="blank"></span></li>
+          <li>What you deliberately <b>don't</b> build in v1: <span class="blank"></span></li>
+        </ul>
+      </div>
+
+      <div class="card" style="margin-bottom:1rem">
+        <h3>D. Components &amp; data flow</h3>
+        <p style="font-size:.9rem;color:var(--muted)">Event tracking → features → training → serving → feedback → monitoring. Draw the arrows.</p>
+        <pre style="background:var(--surface-2);padding:1rem;border-radius:10px;font-size:.82rem;overflow-x:auto;margin:0">[ event tracking ] → [ ... ] → [ ... ]
+                              ↓
+                       [ serving ] → [ user ]
+                              ↓
+                       [ feedback ] → [ retrain ]</pre>
+      </div>
+
+      <div class="card" style="margin-bottom:1rem">
+        <h3>E. Trade-offs — name at least 3</h3>
+        <div class="tbl-wrap" style="border:none">
+          <table>
+            <thead><tr><th>Decision</th><th>Option A</th><th>Option B</th><th>Chose</th><th>Because</th></tr></thead>
+            <tbody>
+              <tr><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:1rem">
+        <h3>F. Risks &amp; failure modes</h3>
+        <ul style="font-size:.92rem">
+          <li>What breaks at 4k QPS?</li>
+          <li>What happens to new users (cold start)?</li>
+          <li>What if the model degrades silently?</li>
+          <li>GDPR risk?</li>
+          <li>Vendor / lock-in risk?</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>G. Decision — one paragraph</h3>
+        <p style="font-size:.9rem;color:var(--muted);margin:0">State what you'd build in v1, the biggest accepted risk, and the first thing you'd validate.</p>
+        <div class="blank" style="display:block;width:100%;height:4.5em;border-bottom:1.5px dotted var(--muted)"></div>
+      </div>
+
+      <details class="self-check">
+        <summary>Self-check — open only after attempting</summary>
+        <p style="font-size:.9rem;margin-bottom:.5rem">A strong Week 1 answer usually includes:</p>
+        <ul style="font-size:.9rem">
+          <li><b>Clarified the metric first</b> — "improve discovery" → CTR, conversion, or revenue per session.</li>
+          <li><b>Named NFR numbers</b> — availability (e.g. 99.9%), freshness (near-real-time vs daily), cost ceiling.</li>
+          <li><b>Separated homepage (low-latency, precomputed) from product page (similar items, cacheable).</b></li>
+          <li><b>A pragmatic v1</b> — candidate generation + cached ranking, or a managed service — not deep training from scratch with 1 DS.</li>
+          <li><b>Used precomputation aggressively</b> — 4k QPS × live inference is expensive.</li>
+          <li><b>Handled cold start</b> — popularity/trending fallback.</li>
+          <li><b>Closed the loop</b> — logging → feedback → retraining + drift monitoring.</li>
+          <li><b>Addressed GDPR</b> — minimization, consent, retention, EU residency, erasure.</li>
+          <li><b>Named a real trade-off</b> — freshness vs cost; personalization vs privacy; build vs buy because team is small.</li>
+          <li><b>Ended with a decision + validation step</b> — ship cached baseline, A/B test, expand if lift &gt; X%.</li>
+        </ul>
+        <p style="font-size:.85rem;color:var(--muted);margin-bottom:.9rem">Missed 3+? That's your Weak-Spot Log for Week 1.</p>
+      </details>
+    </section>
+
+    <!-- QUESTION BANK -->
+    <section id="questions">
+      <div class="eyebrow">Build as you go</div>
+      <h2>Question Bank</h2>
+      <p class="lede">Maintain 5–8 bullet answers in one doc. These are the highest-probability prompts.</p>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>ML system design</h3>
+          <ul style="font-size:.9rem;margin:0;padding-left:1.1rem">
+            <li>Design a real-time fraud detection system</li>
+            <li>Design a recommendation engine for a marketplace</li>
+            <li>Design an ML platform for 50 data scientists</li>
+            <li>Batch vs real-time: how do you choose?</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>GenAI / LLM</h3>
+          <ul style="font-size:.9rem;margin:0;padding-left:1.1rem">
+            <li>Design enterprise RAG with access control</li>
+            <li>RAG vs fine-tuning vs prompting — choose and justify</li>
+            <li>Design a support agent with tools and guardrails</li>
+            <li>How do you evaluate an LLM feature in production?</li>
+            <li>How do you defend against prompt injection?</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Architecture / platform</h3>
+          <ul style="font-size:.9rem;margin:0;padding-left:1.1rem">
+            <li>Multi-tenant inference platform with cost attribution</li>
+            <li>Build vs buy for vector DB / model serving / eval</li>
+            <li>Handle GPU capacity and cost spikes</li>
+            <li>Migrate a legacy ML pipeline to a modern platform</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Governance / enterprise</h3>
+          <ul style="font-size:.9rem;margin:0;padding-left:1.1rem">
+            <li>Design GenAI for a regulated bank</li>
+            <li>How do you ensure auditability and reproducibility?</li>
+            <li>Data residency and PII in an LLM pipeline</li>
+          </ul>
+        </div>
+        <div class="card" style="grid-column:1/-1">
+          <h3>Behavioral (STAR)</h3>
+          <ul style="font-size:.9rem;margin:0;padding-left:1.1rem;columns:2;column-gap:2rem">
+            <li>A hard architecture decision and its trade-off</li>
+            <li>A time you pushed back on stakeholders</li>
+            <li>A production incident you led</li>
+            <li>A system you designed that scaled (or didn't) and what you learned</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESOURCES -->
+    <section id="resources">
+      <div class="eyebrow">Curated, not exhaustive</div>
+      <h2>Resources</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Books</h3>
+          <ul style="font-size:.92rem;margin:0;padding-left:1.1rem">
+            <li><i>Designing Machine Learning Systems</i> — Chip Huyen <span class="why" style="color:var(--muted)">(core)</span></li>
+            <li><i>AI Engineering</i> — Chip Huyen <span class="why" style="color:var(--muted)">(GenAI/LLM)</span></li>
+            <li><i>Machine Learning System Design Interview</i> — Ali Aminian</li>
+            <li><i>Fundamentals of Software Architecture</i> — Richards &amp; Ford</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Courses / certs (one max)</h3>
+          <ul style="font-size:.92rem;margin:0;padding-left:1.1rem">
+            <li>DeepLearning.AI short courses (RAG, agents, evals)</li>
+            <li>One hyperscaler cert: AWS ML Specialty / Azure AI Engineer / GCP Professional ML Engineer</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Practice</h3>
+          <ul style="font-size:.92rem;margin:0;padding-left:1.1rem">
+            <li>System Design Primer (GitHub)</li>
+            <li>Exponent · interviewing.io · Pramp</li>
+            <li>Company engineering blogs &amp; whitepapers</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Newsletters (15 min/week)</h3>
+          <ul style="font-size:.92rem;margin:0;padding-left:1.1rem">
+            <li>Ahead of AI</li>
+            <li>The Batch</li>
+            <li>Latent Space</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRESS -->
+    <section id="progress">
+      <div class="eyebrow">Readiness scorecard</div>
+      <h2>Progress — target by Jan 31</h2>
+      <p class="lede">Tick items as you go. Saved on this device.</p>
+      <div class="card">
+        <ul class="checklist" id="scorecard">
+          <li><input type="checkbox" id="p1"><label for="p1">6+ written one-page designs across ML, LLM, platform, governance</label></li>
+          <li><input type="checkbox" id="p2"><label for="p2">5 designs deliverable in 45 min with named trade-offs</label></li>
+          <li><input type="checkbox" id="p3"><label for="p3">Can estimate cost &amp; GPU capacity within 2×</label></li>
+          <li><input type="checkbox" id="p4"><label for="p4">10 STAR stories rehearsed</label></li>
+          <li><input type="checkbox" id="p5"><label for="p5">1 hyperscaler mapped end-to-end for AI workloads</label></li>
+          <li><input type="checkbox" id="p6"><label for="p6">30+ question-bank entries with structured answers</label></li>
+          <li><input type="checkbox" id="p7"><label for="p7">3+ full mocks completed and reviewed</label></li>
+          <li><input type="checkbox" id="p8"><label for="p8">Weak-Spot Log empty or explicitly accepted</label></li>
+          <li><input type="checkbox" id="p9"><label for="p9">Week 1 Role Map read</label></li>
+          <li><input type="checkbox" id="p10"><label for="p10">Week 1 glossary studied</label></li>
+          <li><input type="checkbox" id="p11"><label for="p11">Week 1 design prompt attempted</label></li>
+          <li><input type="checkbox" id="p12"><label for="p12">Hyperscaler chosen (AWS / Azure / GCP)</label></li>
+        </ul>
+      </div>
+      <div class="callout" style="margin-top:1rem"><b>Interview-week routine:</b> night before, re-read your cheat sheet + 2 designs, not new material. In the room: clarify first, state assumptions, design top-down, name trade-offs aloud, reserve 5 min for failure modes. End with: "Given more time I'd validate X by doing Y."</div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  AI Technical Architect — 8-Week Prep · Built for study across devices · Dec 2026
+</footer>
+
+<script>
+  // Theme
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('themeBtn');
+  const savedTheme = localStorage.getItem('aia-theme');
+  if (savedTheme) root.setAttribute('data-theme', savedTheme);
+  else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) root.setAttribute('data-theme', 'dark');
+  themeBtn.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('aia-theme', next);
+  });
+
+  // Glossary search
+  const search = document.getElementById('glossSearch');
+  const terms = Array.from(document.querySelectorAll('.term'));
+  const noResults = document.getElementById('noResults');
+  if (search) {
+    search.addEventListener('input', () => {
+      const q = search.value.trim().toLowerCase();
+      let visible = 0;
+      terms.forEach(t => {
+        const hay = (t.dataset.k + ' ' + t.textContent).toLowerCase();
+        const show = !q || hay.includes(q);
+        t.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+      // hide empty groups
+      document.querySelectorAll('.gloss-group').forEach(g => {
+        const any = Array.from(g.querySelectorAll('.term')).some(t => t.style.display !== 'none');
+        g.style.display = any ? '' : 'none';
+      });
+      noResults.hidden = visible !== 0;
+    });
+  }
+
+  // Scorecard persistence
+  const boxes = Array.from(document.querySelectorAll('#scorecard input[type=checkbox]'));
+  const mini = document.getElementById('progressMini');
+  function updateMini() {
+    const done = boxes.filter(b => b.checked).length;
+    mini.textContent = done + '/' + boxes.length + ' done';
+  }
+  boxes.forEach(b => {
+    const key = 'aia-' + b.id;
+    if (localStorage.getItem(key) === '1') b.checked = true;
+    b.addEventListener('change', () => {
+      localStorage.setItem(key, b.checked ? '1' : '0');
+      updateMini();
+    });
+  });
+  updateMini();
+
+  // Active nav on scroll
+  const sections = Array.from(document.querySelectorAll('main section[id]'));
+  const navLinks = Array.from(document.querySelectorAll('#sideNav a'));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  sections.forEach(s => io.observe(s));
+</script>
+</body>
+</html>
