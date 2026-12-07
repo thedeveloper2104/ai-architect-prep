@@ -11,7 +11,7 @@
     --bg:#faf9f7;--surface:#ffffff;--surface-2:#f4f2ee;--ink:#1c1b19;
     --muted:#6b6862;--line:#e4e1da;--accent:#0f766e;--accent-soft:#e6f4f1;
     --radius:14px;--shadow:0 1px 2px rgba(28,27,25,.04),0 8px 24px rgba(28,27,25,.05);
-    --maxw:900px;
+    --maxw:1080px;
   }
   html[data-theme="dark"]{
     --bg:#141312;--surface:#1d1c1a;--surface-2:#26241f;--ink:#f0eee9;
@@ -67,6 +67,23 @@
   .submenu a.active{background:var(--accent-soft);color:var(--accent)}
 
   .layout{max-width:var(--maxw);margin:0 auto;padding:2.5rem 1.25rem 3rem}
+  /* Side menu */
+  html{scroll-padding-top:80px}
+  .layout{display:grid;grid-template-columns:200px 1fr;gap:2rem;align-items:start}
+  main{min-width:0}
+  nav.side{position:sticky;top:70px;align-self:start;font-size:.88rem}
+  .side-label{font-size:.68rem;text-transform:uppercase;letter-spacing:.11em;color:var(--muted);font-weight:700;padding:0 .65rem .5rem}
+  nav.side a{display:block;padding:.4rem .65rem;border-radius:8px;color:var(--muted);border-left:2px solid transparent;line-height:1.35}
+  nav.side a:hover{background:var(--surface-2);color:var(--ink);text-decoration:none}
+  nav.side a.active{color:var(--accent);border-left-color:var(--accent);background:var(--accent-soft);font-weight:600}
+  main [id]{scroll-margin-top:80px}
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr;gap:1rem}
+    nav.side{position:static;display:flex;gap:.4rem;overflow-x:auto;padding-bottom:.4rem;font-size:.8rem}
+    nav.side a{white-space:nowrap;border-left:none;border-bottom:2px solid transparent;border-radius:8px;padding:.4rem .6rem}
+    nav.side a.active{border-left:none;border-bottom-color:var(--accent)}
+    .side-label{display:none}
+  }
   .eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);font-weight:700;margin-bottom:.4rem}
   .lede{color:var(--muted);font-size:1.05rem}
   .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
@@ -91,7 +108,8 @@
     .spacer{width:100%}
   }
   @media print{
-    header.top,.icon-btn{display:none!important}
+    header.top,.icon-btn,nav.side{display:none!important}
+    .layout{display:block;max-width:none;padding:0}
     body{background:#fff;color:#000}
     .card{box-shadow:none;border-color:#ccc;break-inside:avoid}
   }
@@ -131,9 +149,23 @@
   </nav>
 
 <div class="layout">
+  <nav class="side" id="sideNav">
+    <div class="side-label">On this page</div>
+    <a href="#overview" class="active">Overview</a>
+    <a href="#clarify">1. Clarify</a>
+    <a href="#nfrs">2. NFRs</a>
+    <a href="#approach">3. Approach</a>
+    <a href="#flow">4. Data flow</a>
+    <a href="#tradeoffs">5. Trade-offs</a>
+    <a href="#risks">6. Risks</a>
+    <a href="#decision">7. Decision</a>
+    <a href="#phrases">Cheat phrases</a>
+  </nav>
+
+  <main>
   <section>
     <div class="eyebrow">Week 1+ · reusable tool</div>
-    <h1>AI System Design Template — One Pager</h1>
+    <h1 id="overview">AI System Design Template — One Pager</h1>
     <p class="lede">Use for ML, GenAI, LLM, recommendation, fraud, platform design questions. Fits on one page / whiteboard.</p>
 
     <div class="chips">
@@ -142,7 +174,7 @@
       <span class="chip"><b>Output:</b> One page / whiteboard</span>
     </div>
 
-    <div class="card">
+    <div class="card" id="clarify">
       <h2 style="font-size:1.15rem">1. Clarify — Ask before you design</h2>
       <table>
         <thead><tr><th style="width:25%">Area</th><th>Questions to ask</th></tr></thead>
@@ -158,7 +190,7 @@
       <blockquote>Write down <b>5–8 clarifying questions</b> before drawing anything.</blockquote>
     </div>
 
-    <div class="card">
+    <div class="card" id="nfrs">
       <h2 style="font-size:1.15rem">2. Define NFRs — Quantify</h2>
       <table>
         <thead><tr><th style="width:20%">NFR</th><th style="width:35%">Target</th><th>Why</th></tr></thead>
@@ -174,7 +206,7 @@
       </table>
     </div>
 
-    <div class="card">
+    <div class="card" id="approach">
       <h2 style="font-size:1.15rem">3. Choose Approach</h2>
       <table>
         <thead><tr><th>Decision</th><th>Option A</th><th>Option B</th><th>You chose</th><th>Because</th></tr></thead>
@@ -188,7 +220,7 @@
       </table>
     </div>
 
-    <div class="card">
+    <div class="card" id="flow">
       <h2 style="font-size:1.15rem">4. Components &amp; Data Flow</h2>
       <pre>[ Client / Event ] → [ Ingestion / API Gateway ] → [ Feature / Retrieval ]
                                                         ↓
@@ -205,7 +237,7 @@
       </ul>
     </div>
 
-    <div class="card">
+    <div class="card" id="tradeoffs">
       <h2 style="font-size:1.15rem">5. Trade-offs — Name at Least 3</h2>
       <table>
         <thead><tr><th>Decision</th><th>Chose</th><th>Rejected</th><th>Because (cost vs benefit)</th></tr></thead>
@@ -218,7 +250,7 @@
       <div class="golden"><b>Golden rule:</b> Every "chose" needs a "because" that names what you gave up.</div>
     </div>
 
-    <div class="card">
+    <div class="card" id="risks">
       <h2 style="font-size:1.15rem">6. Risks &amp; Failure Modes</h2>
       <ul>
         <li><b>At scale:</b> What breaks at peak QPS?</li>
@@ -229,7 +261,7 @@
       </ul>
     </div>
 
-    <div class="card">
+    <div class="card" id="decision">
       <h2 style="font-size:1.15rem">7. Decision — One Paragraph</h2>
       <blockquote>
         <b>v1:</b> Build <span class="blank"></span> using <span class="blank"></span>, serve via <span class="blank"></span>, store in <span class="blank"></span>.<br>
@@ -238,7 +270,7 @@
       </blockquote>
     </div>
 
-    <div class="card">
+    <div class="card" id="phrases">
       <h2 style="font-size:1.15rem">Interview Cheat Phrases</h2>
       <ul>
         <li>"Given the team size, I'd choose <span class="blank"></span> over <span class="blank"></span> because <span class="blank"></span>."</li>
@@ -250,6 +282,7 @@
 
     <div class="callout"><b>Copy this</b> into your notes doc and fill it for every practice design.</div>
   </section>
+  </main>
 </div>
 
 <footer>
@@ -286,6 +319,22 @@
         navDropBtn.setAttribute('aria-expanded', 'false');
       }
     });
+  }
+
+  // Side menu active state
+  var sideLinks = Array.from(document.querySelectorAll('#sideNav a'));
+  var sideTargets = sideLinks.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if (sideTargets.length && 'IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          sideLinks.forEach(function (a) {
+            a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id);
+          });
+        }
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    sideTargets.forEach(function (t) { spy.observe(t); });
   }
 </script>
 </body>

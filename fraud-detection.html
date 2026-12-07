@@ -11,7 +11,7 @@
     --bg:#faf9f7;--surface:#ffffff;--surface-2:#f4f2ee;--ink:#1c1b19;
     --muted:#6b6862;--line:#e4e1da;--accent:#0f766e;--accent-soft:#e6f4f1;
     --radius:14px;--shadow:0 1px 2px rgba(28,27,25,.04),0 8px 24px rgba(28,27,25,.05);
-    --maxw:900px;
+    --maxw:1080px;
   }
   html[data-theme="dark"]{
     --bg:#141312;--surface:#1d1c1a;--surface-2:#26241f;--ink:#f0eee9;
@@ -67,6 +67,23 @@
   .submenu a.active{background:var(--accent-soft);color:var(--accent)}
 
   .layout{max-width:var(--maxw);margin:0 auto;padding:2.5rem 1.25rem 3rem}
+  /* Side menu */
+  html{scroll-padding-top:80px}
+  .layout{display:grid;grid-template-columns:200px 1fr;gap:2rem;align-items:start}
+  main{min-width:0}
+  nav.side{position:sticky;top:70px;align-self:start;font-size:.88rem}
+  .side-label{font-size:.68rem;text-transform:uppercase;letter-spacing:.11em;color:var(--muted);font-weight:700;padding:0 .65rem .5rem}
+  nav.side a{display:block;padding:.4rem .65rem;border-radius:8px;color:var(--muted);border-left:2px solid transparent;line-height:1.35}
+  nav.side a:hover{background:var(--surface-2);color:var(--ink);text-decoration:none}
+  nav.side a.active{color:var(--accent);border-left-color:var(--accent);background:var(--accent-soft);font-weight:600}
+  main [id]{scroll-margin-top:80px}
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr;gap:1rem}
+    nav.side{position:static;display:flex;gap:.4rem;overflow-x:auto;padding-bottom:.4rem;font-size:.8rem}
+    nav.side a{white-space:nowrap;border-left:none;border-bottom:2px solid transparent;border-radius:8px;padding:.4rem .6rem}
+    nav.side a.active{border-left:none;border-bottom-color:var(--accent)}
+    .side-label{display:none}
+  }
   .eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);font-weight:700;margin-bottom:.4rem}
   .lede{color:var(--muted);font-size:1.05rem}
   .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
@@ -91,7 +108,8 @@
     .spacer{width:100%}
   }
   @media print{
-    header.top,.icon-btn{display:none!important}
+    header.top,.icon-btn,nav.side{display:none!important}
+    .layout{display:block;max-width:none;padding:0}
     body{background:#fff;color:#000}
     .card{box-shadow:none;border-color:#ccc;break-inside:avoid}
   }
@@ -131,9 +149,23 @@
   </nav>
 
 <div class="layout">
+  <nav class="side" id="sideNav">
+    <div class="side-label">On this page</div>
+    <a href="#overview" class="active">Overview</a>
+    <a href="#clarify">1. Clarify</a>
+    <a href="#nfrs">2. NFRs</a>
+    <a href="#approach">3. Approach</a>
+    <a href="#flow">4. Data flow</a>
+    <a href="#tradeoffs">5. Trade-offs</a>
+    <a href="#risks">6. Risks</a>
+    <a href="#decision">7. Decision</a>
+    <a href="#phrases">Cheat phrases</a>
+  </nav>
+
+  <main>
   <section>
     <div class="eyebrow">Week 1+ · worked example</div>
-    <h1>Design: Real-Time Fraud Detection System</h1>
+    <h1 id="overview">Design: Real-Time Fraud Detection System</h1>
     <p class="lede">Template used: AI System Design Template — One Pager. Context: ML Engineer / Data Scientist → AI Architect. Time: 45 min drill.</p>
 
     <div class="chips">
@@ -142,7 +174,7 @@
       <span class="chip"><b>Time:</b> 45 min drill</span>
     </div>
 
-    <div class="card">
+    <div class="card" id="clarify">
       <h2 style="font-size:1.15rem">1. Clarify — Questions I'd Ask (before designing)</h2>
       <table>
         <thead><tr><th style="width:5%">#</th><th>Question</th><th>Why it matters</th></tr></thead>
@@ -159,7 +191,7 @@
       </table>
     </div>
 
-    <div class="card">
+    <div class="card" id="nfrs">
       <h2 style="font-size:1.15rem">2. NFRs — Quantified</h2>
       <table>
         <thead><tr><th style="width:25%">NFR</th><th style="width:40%">Target</th><th>Why</th></tr></thead>
@@ -176,7 +208,7 @@
       </table>
     </div>
 
-    <div class="card">
+    <div class="card" id="approach">
       <h2 style="font-size:1.15rem">3. Choose Approach</h2>
       <table>
         <thead><tr><th>Decision</th><th>Option A</th><th>Option B</th><th>Chose</th><th>Because</th></tr></thead>
@@ -220,7 +252,7 @@
       </table>
     </div>
 
-    <div class="card">
+    <div class="card" id="flow">
       <h2 style="font-size:1.15rem">4. Components &amp; Data Flow</h2>
       <pre>[ Client / POS / App ] → [ API Gateway / Auth ] → [ Ingestion (Kafka / Kinesis) ]
                                                            ↓
@@ -252,7 +284,7 @@
       </ul>
     </div>
 
-    <div class="card">
+    <div class="card" id="tradeoffs">
       <h2 style="font-size:1.15rem">5. Trade-offs — Name at Least 3</h2>
       <table>
         <thead><tr><th>Decision</th><th>Chose</th><th>Rejected</th><th>Because (cost vs benefit)</th></tr></thead>
@@ -286,7 +318,7 @@
       <div class="golden"><b>Golden rule check:</b> Every "chose" names what was given up (DL accuracy → explainability/latency; pure batch → freshness; buying → cost control/IP).</div>
     </div>
 
-    <div class="card">
+    <div class="card" id="risks">
       <h2 style="font-size:1.15rem">6. Risks &amp; Failure Modes</h2>
       <ul>
         <li><b>At scale:</b> Redis feature store becomes hotspot at 5k QPS → shard by user_id, add read replicas, or move hot keys to local in-memory cache.</li>
@@ -299,14 +331,14 @@
       </ul>
     </div>
 
-    <div class="card">
+    <div class="card" id="decision">
       <h2 style="font-size:1.15rem">7. Decision — One Paragraph</h2>
       <blockquote>
         <b>v1:</b> Build a hybrid real-time fraud detection system: transaction events ingested via Kafka, real-time velocity features computed with Flink into a Redis feature store, scored by an XGBoost model combined with a lightweight rules engine via a scoring aggregator, and routed to approve/review/decline decisions. Feedback from chargebacks and manual review labels feeds a weekly batch retraining pipeline. <b>Biggest accepted risk:</b> Cold-start for new users/merchants with no history — mitigated by default risk scoring and manual review. <b>First validation:</b> Run in shadow mode (score but don't block) for 2–4 weeks against current rules-only baseline; measure lift in fraud dollars caught and false positive rate before enabling auto-decline.
       </blockquote>
     </div>
 
-    <div class="card">
+    <div class="card" id="phrases">
       <h2 style="font-size:1.15rem">Interview Cheat Phrases (for this design)</h2>
       <ul>
         <li>"Given the team has data scientists but limited ML ops, I'd build the model in-house but use a managed feature store to reduce ops overhead."</li>
@@ -319,6 +351,7 @@
 
     <div class="callout"><b>Next:</b> Fill this same template for "Design a recommendation engine" or "Design enterprise RAG" in your Week 1–2 drills.</div>
   </section>
+  </main>
 </div>
 
 <footer>
@@ -355,6 +388,22 @@
         navDropBtn.setAttribute('aria-expanded', 'false');
       }
     });
+  }
+
+  // Side menu active state
+  var sideLinks = Array.from(document.querySelectorAll('#sideNav a'));
+  var sideTargets = sideLinks.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if (sideTargets.length && 'IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          sideLinks.forEach(function (a) {
+            a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id);
+          });
+        }
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    sideTargets.forEach(function (t) { spy.observe(t); });
   }
 </script>
 </body>

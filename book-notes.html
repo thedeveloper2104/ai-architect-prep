@@ -11,7 +11,7 @@
     --bg:#faf9f7;--surface:#ffffff;--surface-2:#f4f2ee;--ink:#1c1b19;
     --muted:#6b6862;--line:#e4e1da;--accent:#0f766e;--accent-soft:#e6f4f1;
     --radius:14px;--shadow:0 1px 2px rgba(28,27,25,.04),0 8px 24px rgba(28,27,25,.05);
-    --maxw:900px;
+    --maxw:980px;
   }
   html[data-theme="dark"]{
     --bg:#141312;--surface:#1d1c1a;--surface-2:#26241f;--ink:#f0eee9;
@@ -68,6 +68,23 @@
   .submenu a.active{background:var(--accent-soft);color:var(--accent)}
 
   .layout{max-width:var(--maxw);margin:0 auto;padding:2.5rem 1.25rem 3rem}
+  /* Side menu */
+  html{scroll-padding-top:80px}
+  .layout{display:grid;grid-template-columns:200px 1fr;gap:2rem;align-items:start}
+  main{min-width:0}
+  nav.side{position:sticky;top:70px;align-self:start;font-size:.88rem}
+  .side-label{font-size:.68rem;text-transform:uppercase;letter-spacing:.11em;color:var(--muted);font-weight:700;padding:0 .65rem .5rem}
+  nav.side a{display:block;padding:.4rem .65rem;border-radius:8px;color:var(--muted);border-left:2px solid transparent;line-height:1.35}
+  nav.side a:hover{background:var(--surface-2);color:var(--ink);text-decoration:none}
+  nav.side a.active{color:var(--accent);border-left-color:var(--accent);background:var(--accent-soft);font-weight:600}
+  main [id]{scroll-margin-top:80px}
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr;gap:1rem}
+    nav.side{position:static;display:flex;gap:.4rem;overflow-x:auto;padding-bottom:.4rem;font-size:.8rem}
+    nav.side a{white-space:nowrap;border-left:none;border-bottom:2px solid transparent;border-radius:8px;padding:.4rem .6rem}
+    nav.side a.active{border-left:none;border-bottom-color:var(--accent)}
+    .side-label{display:none}
+  }
   .eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);font-weight:700;margin-bottom:.4rem}
   .lede{color:var(--muted);font-size:1.05rem}
   .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
@@ -97,7 +114,8 @@
     .spacer{width:100%}
   }
   @media print{
-    header.top,.icon-btn,.progress-mini{display:none!important}
+    header.top,.icon-btn,.progress-mini,nav.side{display:none!important}
+    .layout{display:block;max-width:none;padding:0}
     body{background:#fff;color:#000}
     .card,.chapter{box-shadow:none;border-color:#ccc;break-inside:avoid}
   }
@@ -137,9 +155,24 @@
   </nav>
 
 <div class="layout">
+  <nav class="side" id="sideNav">
+    <div class="side-label">On this page</div>
+    <a href="#overview" class="active">Overview</a>
+    <a href="#ch1">Ch 1 · Introduction</a>
+    <a href="#ch2">Ch 2 · Thinking</a>
+    <a href="#ch3">Ch 3 · Modularity</a>
+    <a href="#ch4">Ch 4 · Characteristics</a>
+    <a href="#ch5">Ch 5 · Identifying</a>
+    <a href="#ch6">Ch 6 · Measuring</a>
+    <a href="#ch7">Ch 7 · Scope</a>
+    <a href="#revision">Revision card</a>
+    <a href="#traps">Interview traps</a>
+  </nav>
+
+  <main>
   <section>
     <div class="eyebrow">Week 1 · study companion</div>
-    <h1>Fundamentals of Software Architecture — Ch 1–7 Notes</h1>
+    <h1 id="overview">Fundamentals of Software Architecture — Ch 1–7 Notes</h1>
     <p class="lede">Source: Mark Richards &amp; Neal Ford, O’Reilly 2020. Local copy in <code>books/</code> (private, not deployed). These are original interview-ready summaries — no verbatim copyright text.</p>
 
     <div class="chips">
@@ -150,7 +183,7 @@
 
     <div class="callout"><b>How to use:</b> 15 min per chapter. Memorize the <b>interview line</b>; skim the PDF only if something is unclear. Bring these lines into your Week 1–2 design drills.</div>
 
-    <div class="chapter">
+    <div class="chapter" id="ch1">
       <h3>Chapter 1 — Introduction</h3>
       <p class="gist"><b>Gist:</b> Architecture = structure + characteristics + decisions + principles. It’s the set of decisions that are expensive to change — not just diagrams.</p>
       <ul>
@@ -164,7 +197,7 @@
       <div class="say-this"><b>Say this in interview:</b> “I treat architecture as the set of decisions that are costly to undo — structure, characteristics, and principles — not just boxes and lines.”</div>
     </div>
 
-    <div class="chapter">
+    <div class="chapter" id="ch2">
       <h3>Chapter 2 — Architectural Thinking</h3>
       <p class="gist"><b>Gist:</b> Architects think in trade-offs, assumptions, and first principles — never blindly copy a pattern.</p>
       <ul>
@@ -179,7 +212,7 @@
       <div class="say-this"><b>Say this in interview:</b> “Before choosing a pattern, I list the characteristics that matter most and the trade-offs I’m willing to accept.”</div>
     </div>
 
-    <div class="chapter">
+    <div class="chapter" id="ch3">
       <h3>Chapter 3 — Modularity</h3>
       <p class="gist"><b>Gist:</b> Break the system into modules that are easy to understand, change, and reuse — high cohesion inside, low coupling outside.</p>
       <ul>
@@ -193,7 +226,7 @@
       <div class="say-this"><b>Say this in interview:</b> “I’d split by business capability, not by technical layer, so each module owns its data and behavior.”</div>
     </div>
 
-    <div class="chapter">
+    <div class="chapter" id="ch4">
       <h3>Chapter 4 — Architecture Characteristics Defined</h3>
       <p class="gist"><b>Gist:</b> Characteristics are the cross-cutting quality constraints (NFRs) that shape every design decision.</p>
       <ul>
@@ -207,7 +240,7 @@
       <div class="say-this"><b>Say this in interview:</b> “A feature is a user story; a characteristic is an SLO we must defend under load.”</div>
     </div>
 
-    <div class="chapter">
+    <div class="chapter" id="ch5">
       <h3>Chapter 5 — Identifying Architecture Characteristics</h3>
       <p class="gist"><b>Gist:</b> Elicit, quantify, and prioritize characteristics from stakeholders before designing anything.</p>
       <ul>
@@ -222,7 +255,7 @@
       <div class="say-this"><b>Say this in interview:</b> “I’d ask leadership to rank the top three characteristics, then design around those first.”</div>
     </div>
 
-    <div class="chapter">
+    <div class="chapter" id="ch6">
       <h3>Chapter 6 — Measuring and Governing Architecture Characteristics</h3>
       <p class="gist"><b>Gist:</b> You can’t govern what you can’t measure — use fitness functions to verify characteristics continuously.</p>
       <ul>
@@ -237,7 +270,7 @@
       <div class="say-this"><b>Say this in interview:</b> “I’d encode our SLOs as fitness functions in CI so violations fail the build, not production.”</div>
     </div>
 
-    <div class="chapter">
+    <div class="chapter" id="ch7">
       <h3>Chapter 7 — Scope of Architecture Characteristics</h3>
       <p class="gist"><b>Gist:</b> Characteristics have different scopes — broad ones govern the whole system, narrow ones live inside a component — and scope decides who owns the decision.</p>
       <ul>
@@ -251,7 +284,7 @@
       <div class="say-this"><b>Say this in interview:</b> “I’d centralize security and availability guardrails, but let teams own internal data models.”</div>
     </div>
 
-    <div class="card">
+    <div class="card" id="revision">
       <h3 style="font-size:1rem">Quick revision card (memorize before interviews)</h3>
       <table>
         <thead><tr><th style="width:40%">Concept</th><th>One-liner</th></tr></thead>
@@ -267,7 +300,7 @@
       </table>
     </div>
 
-    <div class="card">
+    <div class="card" id="traps">
       <h3 style="font-size:1rem">Common interview traps to avoid</h3>
       <ol>
         <li>Choosing microservices “for scalability” without naming the cost (operational complexity, distributed transactions).</li>
@@ -280,6 +313,7 @@
 
     <div class="callout" style="margin-top:1rem"><b>Next step:</b> Use these lines in your Week 1 &amp; Week 2 design drills (fraud scoring, churn batch, retailer recommendations).</div>
   </section>
+  </main>
 </div>
 
 <footer>
@@ -316,6 +350,22 @@
         navDropBtn.setAttribute('aria-expanded', 'false');
       }
     });
+  }
+
+  // Side menu active state
+  var sideLinks = Array.from(document.querySelectorAll('#sideNav a'));
+  var sideTargets = sideLinks.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if (sideTargets.length && 'IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          sideLinks.forEach(function (a) {
+            a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id);
+          });
+        }
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    sideTargets.forEach(function (t) { spy.observe(t); });
   }
 </script>
 </body>
