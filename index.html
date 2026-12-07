@@ -202,6 +202,7 @@
     <a href="#overview" class="active">Overview</a>
     <a href="#what">What it tests</a>
     <a href="#plan">8-Week Plan</a>
+    <a href="#chapters">Chapter Map</a>
     <a href="#week1">Week 1 Kit</a>
     <a href="#glossary">Glossary</a>
     <a href="#prompt">Design Prompt</a>
@@ -269,7 +270,7 @@
       <div class="week"><div class="num">1<small>Dec 7–13</small></div><div>
         <h3>Architect mindset &amp; foundations</h3>
         <div class="meta">Role map · NFRs · pick one hyperscaler</div>
-        <ul><li>Read <i>Fundamentals of Software Architecture</i> ch. 1–7</li><li>Map one cloud's managed AI services + IAM</li><li>Build 1-page role map &amp; 30-term glossary</li></ul>
+        <ul><li>Read <a href="https://www.amazon.com/dp/1492043451" target="_blank" rel="noopener"><i>Fundamentals of Software Architecture</i></a> ch. 1–7 <span style="color:var(--muted)">— O'Reilly / Amazon / library</span></li><li>Map one cloud's managed AI services + IAM</li><li>Build 1-page role map &amp; 30-term glossary</li></ul>
         <div class="tags"><span class="tag">NFRs</span><span class="tag">ADR</span><span class="tag">Cloud map</span></div>
       </div></div>
 
@@ -321,6 +322,45 @@
         <ul><li>Mock: ML design, LLM design, architecture/behavioral</li><li>Clear your Weak-Spot Log</li><li>Publish 1–2 design write-ups (blog/repo)</li></ul>
         <div class="tags"><span class="tag">Mocks</span><span class="tag">Portfolio</span><span class="tag amber">Cheat sheet</span></div>
       </div></div>
+    </section>
+
+    <!-- CHAPTER MAP -->
+    <section id="chapters">
+      <div class="eyebrow">Exact reading</div>
+      <h2>Chapter Map by Week</h2>
+      <p class="lede">Match chapters to each week's focus. Short on time? Read the free chapter summaries.</p>
+
+      <div class="tbl-wrap">
+        <table style="min-width:820px">
+          <thead><tr><th>Week</th><th>Fundamentals of Software Architecture</th><th>Designing ML Systems</th><th>AI Engineering</th><th>ML System Design Interview</th></tr></thead>
+          <tbody>
+            <tr><td><b>1</b></td><td>ch 1–7</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td><b>2</b></td><td>ch 8, 9, 18, 19, 21</td><td>ch 2</td><td>—</td><td>ch 1 + ch 2 (Visual Search)</td></tr>
+            <tr><td><b>3</b></td><td>—</td><td>ch 5–9 (skim 3–4)</td><td>—</td><td>ch 5 (Harmful Content) + ch 6 (Video Rec)</td></tr>
+            <tr><td><b>4</b></td><td>—</td><td>—</td><td>ch 1–5 + ch 6 (RAG half)</td><td>ch 9 (Similar Listings)</td></tr>
+            <tr><td><b>5</b></td><td>—</td><td>—</td><td>ch 6 (Agents) – 8</td><td>ch 10 (Personalized News Feed)</td></tr>
+            <tr><td><b>6</b></td><td>ch 20</td><td>ch 7, 10</td><td>ch 9</td><td>ch 7 (Event Rec) + ch 8 (Ad Click)</td></tr>
+            <tr><td><b>7</b></td><td>ch 19–24</td><td>ch 11</td><td>ch 10</td><td>ch 11 (People You May Know)</td></tr>
+            <tr><td><b>8</b></td><td>revisit 19–20</td><td>revisit 8</td><td>revisit 3–4, 10</td><td>all (mock)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid grid-2" style="margin-top:1rem">
+        <div class="card">
+          <h3>Free TOCs &amp; summaries</h3>
+          <ul style="font-size:.9rem;margin:0;padding-left:1.1rem">
+            <li><a href="https://github.com/chiphuyen/dmls-book/blob/main/summary.md" target="_blank" rel="noopener">Designing ML Systems — chapter summaries</a></li>
+            <li><a href="https://github.com/chiphuyen/aie-book/blob/main/ToC.md" target="_blank" rel="noopener">AI Engineering — full TOC</a></li>
+            <li><a href="https://github.com/chiphuyen/aie-book/blob/main/chapter-summaries.md" target="_blank" rel="noopener">AI Engineering — chapter summaries</a></li>
+            <li><a href="https://bytebytego.com/courses/machine-learning-system-design-interview" target="_blank" rel="noopener">ML System Design Interview — course</a></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Why this order</h3>
+          <p style="font-size:.9rem;color:var(--muted);margin:0">Weeks 1–2 build the architect lens (characteristics, decisions, styles) · Week 3 is the production-ML core · Weeks 4–5 are the LLM stack · Week 6 is ops &amp; cost · Week 7 is governance &amp; soft skills · Week 8 is recall only.</p>
+        </div>
+      </div>
     </section>
 
     <!-- WEEK 1 -->
@@ -636,11 +676,12 @@
         <div class="card">
           <h3>Books</h3>
           <ul style="font-size:.92rem;margin:0;padding-left:1.1rem">
-            <li><i>Designing Machine Learning Systems</i> — Chip Huyen <span class="why" style="color:var(--muted)">(core)</span></li>
-            <li><i>AI Engineering</i> — Chip Huyen <span class="why" style="color:var(--muted)">(GenAI/LLM)</span></li>
-            <li><i>Machine Learning System Design Interview</i> — Ali Aminian</li>
-            <li><i>Fundamentals of Software Architecture</i> — Richards &amp; Ford</li>
+            <li><a href="https://www.amazon.com/dp/1098107969" target="_blank" rel="noopener"><i>Designing Machine Learning Systems</i></a> — Chip Huyen <span class="why" style="color:var(--muted)">(core)</span></li>
+            <li><a href="https://www.amazon.com/dp/1098166302" target="_blank" rel="noopener"><i>AI Engineering</i></a> — Chip Huyen <span class="why" style="color:var(--muted)">(GenAI/LLM)</span></li>
+            <li><a href="https://www.amazon.com/s?k=machine+learning+system+design+interview+aminian" target="_blank" rel="noopener"><i>Machine Learning System Design Interview</i></a> — Ali Aminian</li>
+            <li><a href="https://www.amazon.com/dp/1492043451" target="_blank" rel="noopener"><i>Fundamentals of Software Architecture</i></a> — Richards &amp; Ford</li>
           </ul>
+          <p style="font-size:.8rem;color:var(--muted);margin:.7rem 0 0">Get via <b>O'Reilly Learning</b> (often free through work/university), <b>Amazon</b>, or your library (Libby/OverDrive).</p>
         </div>
         <div class="card">
           <h3>Courses / certs (one max)</h3>
