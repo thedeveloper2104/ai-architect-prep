@@ -106,6 +106,20 @@ npx --yes vercel deploy --prod --yes
 
 ---
 
+## Local reference books (private)
+
+`books/` holds local PDF copies for study, e.g.:
+
+- `books/fundamentals-of-software-architecture-an-engineering-approach-...pdf`
+  (422 pages, *Fundamentals of Software Architecture* — Richards & Ford, verified TOC)
+
+These files are **copyrighted**, so they are excluded from both Git (`.gitignore`) and
+Vercel deployments (`.vercelignore`). Keep them local or in **private** storage.
+
+If you want to read them from other devices via Git, keep `books/` in a **private** repo:
+remove `books/` from `.gitignore` but keep it in `.vercelignore` so it never appears on
+the public site.
+
 ## Editing content
 
 Everything lives in `index.html`. Search for the section you want (e.g. `id="glossary"`)

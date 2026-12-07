@@ -204,6 +204,7 @@
     <a href="#plan">8-Week Plan</a>
     <a href="#chapters">Chapter Map</a>
     <a href="#week1">Week 1 Kit</a>
+    <a href="#booknotes">Book Notes</a>
     <a href="#glossary">Glossary</a>
     <a href="#prompt">Design Prompt</a>
     <a href="#questions">Question Bank</a>
@@ -611,6 +612,123 @@
         </ul>
         <p style="font-size:.85rem;color:var(--muted);margin-bottom:.9rem">Missed 3+? That's your Weak-Spot Log for Week 1.</p>
       </details>
+    </section>
+
+    <!-- WEEK 1 BOOK NOTES -->
+    <section id="booknotes">
+      <div class="eyebrow">Week 1 · study companion</div>
+      <h2>Fundamentals of Software Architecture — Ch 1–7 Notes</h2>
+      <p class="lede">Source: Mark Richards &amp; Neal Ford, O’Reilly 2020. Local copy in <code>books/</code> (private, not deployed). These are original interview-ready summaries — no verbatim copyright text.</p>
+
+      <div class="callout"><b>How to use:</b> 15 min per chapter. Memorize the <b>interview line</b>; skim the PDF only if something is unclear. Bring these lines into your Week 1–2 design drills.</div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <h3 style="font-size:1rem">Ch 1 — Introduction</h3>
+          <p style="font-size:.9rem"><b>Gist:</b> Architecture = structure + characteristics + decisions + principles. It’s the set of decisions that are expensive to change — not just diagrams.</p>
+          <ul style="font-size:.88rem;margin:.4rem 0 0;padding-left:1.1rem">
+            <li>Architects own breadth; developers own depth.</li>
+            <li>Expensive-to-reverse decisions are architectural.</li>
+            <li>Touches engineering practices, operations/DevOps, and design.</li>
+          </ul>
+          <div class="callout" style="font-size:.85rem"><b>Say this:</b> “I treat architecture as decisions that are costly to undo — structure, characteristics, principles — not just boxes and lines.”</div>
+        </div>
+        <div class="card">
+          <h3 style="font-size:1rem">Ch 2 — Architectural Thinking</h3>
+          <p style="font-size:.9rem"><b>Gist:</b> Think in trade-offs, assumptions, and first principles — never copy a pattern because it’s trendy.</p>
+          <ul style="font-size:.88rem;margin:.4rem 0 0;padding-left:1.1rem">
+            <li>Every benefit has a cost; trade-offs are the core.</li>
+            <li>Avoid “architecture by buzzword” (e.g., microservices for the sake of it).</li>
+            <li>NFRs drive technical decisions.</li>
+            <li>Coupling = dependency between modules; cohesion = how well a module holds together.</li>
+          </ul>
+          <div class="callout" style="font-size:.85rem"><b>Say this:</b> “Before choosing a pattern, I list the characteristics that matter most and the trade-offs I’m willing to accept.”</div>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <h3 style="font-size:1rem">Ch 3 — Modularity</h3>
+          <p style="font-size:.9rem"><b>Gist:</b> Break into modules with high cohesion inside, low coupling outside.</p>
+          <ul style="font-size:.88rem;margin:.4rem 0 0;padding-left:1.1rem">
+            <li>Cohesion: functional → coincidental (worst to best).</li>
+            <li>Coupling: content → data (worst to best).</li>
+            <li>Too coarse = monolith; too fine = distributed mess.</li>
+            <li>Split by business capability, not technical layer.</li>
+          </ul>
+          <div class="callout" style="font-size:.85rem"><b>Say this:</b> “I’d split by business capability so each module owns its data and behavior.”</div>
+        </div>
+        <div class="card">
+          <h3 style="font-size:1rem">Ch 4 — Architecture Characteristics Defined</h3>
+          <p style="font-size:.9rem"><b>Gist:</b> Characteristics are cross-cutting quality constraints (NFRs) that shape every decision.</p>
+          <ul style="font-size:.88rem;margin:.4rem 0 0;padding-left:1.1rem">
+            <li>Operational: availability, performance, scalability, reliability, recoverability, observability.</li>
+            <li>Structural: configurability, extensibility, installability, portability.</li>
+            <li>Domain requirements = what; characteristics = how well.</li>
+          </ul>
+          <div class="callout" style="font-size:.85rem"><b>Say this:</b> “A feature is a user story; a characteristic is an SLO we defend under load.”</div>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <h3 style="font-size:1rem">Ch 5 — Identifying Architecture Characteristics</h3>
+          <p style="font-size:.9rem"><b>Gist:</b> Elicit, quantify, and prioritize NFRs before designing.</p>
+          <ul style="font-size:.88rem;margin:.4rem 0 0;padding-left:1.1rem">
+            <li>Sources: stakeholder interviews, existing systems, business goals, regulations, SLAs.</li>
+            <li>Quantify: “fast” → p99 &lt; 200ms; “reliable” → 99.9% uptime.</li>
+            <li>Prioritize ruthlessly — you can’t maximize everything.</li>
+            <li>Document assumptions explicitly.</li>
+          </ul>
+          <div class="callout" style="font-size:.85rem"><b>Say this:</b> “I’d ask leadership to rank the top three characteristics, then design around those first.”</div>
+        </div>
+        <div class="card">
+          <h3 style="font-size:1rem">Ch 6 — Measuring &amp; Governing</h3>
+          <p style="font-size:.9rem"><b>Gist:</b> You can’t govern what you can’t measure — use fitness functions.</p>
+          <ul style="font-size:.88rem;margin:.4rem 0 0;padding-left:1.1rem">
+            <li>Fitness function = automated test for a characteristic (e.g., “p99 &lt; 200ms @ 1k RPS”).</li>
+            <li>Types: atomic/holistic, triggered/continuous, static/dynamic.</li>
+            <li>Govern via ADRs, reviews, guardrails — not bottlenecks.</li>
+          </ul>
+          <div class="callout" style="font-size:.85rem"><b>Say this:</b> “I’d encode SLOs as fitness functions in CI so violations fail the build, not production.”</div>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <h3 style="font-size:1rem">Ch 7 — Scope of Characteristics</h3>
+          <p style="font-size:.9rem"><b>Gist:</b> Broad characteristics govern the whole system; narrow ones live inside a component — scope decides who decides.</p>
+          <ul style="font-size:.88rem;margin:.4rem 0 0;padding-left:1.1rem">
+            <li>Broad: security, availability, performance — centralized governance.</li>
+            <li>Narrow: DB naming, API versioning, logging format — team-level ownership.</li>
+            <li>Misaligned scope = bottlenecks or chaos.</li>
+          </ul>
+          <div class="callout" style="font-size:.85rem"><b>Say this:</b> “I’d centralize security and availability guardrails, but let teams own internal data models.”</div>
+        </div>
+        <div class="card">
+          <h3 style="font-size:1rem">Revision Card</h3>
+          <table style="font-size:.85rem;margin-top:.5rem">
+            <tr><td style="width:40%"><b>Architecture</b></td><td>Decisions hard to reverse</td></tr>
+            <tr><td><b>Thinking</b></td><td>Trade-offs first, patterns second</td></tr>
+            <tr><td><b>Modularity</b></td><td>High cohesion, low coupling</td></tr>
+            <tr><td><b>Characteristics</b></td><td>Cross-cutting NFRs, not features</td></tr>
+            <tr><td><b>Identifying</b></td><td>Quantify or discard</td></tr>
+            <tr><td><b>Measuring</b></td><td>Fitness functions in CI</td></tr>
+            <tr><td><b>Scope</b></td><td>Broad = architect, narrow = team</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:1rem">
+        <h3 style="font-size:1rem">Interview traps to avoid</h3>
+        <ul style="font-size:.9rem">
+          <li>Microservices “for scalability” without naming the cost (operational complexity, distributed transactions).</li>
+          <li>“99.9% availability” without defining measurement or cost owner.</li>
+          <li>“Perfect” system a 3-person team can’t operate.</li>
+          <li>Skipping failure modes — always name what breaks first.</li>
+          <li>Compliance as checkbox instead of design constraint (GDPR, residency, audit).</li>
+        </ul>
+      </div>
     </section>
 
     <!-- QUESTION BANK -->
