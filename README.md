@@ -115,6 +115,7 @@ npx --yes vercel deploy --prod --yes
 | File | Purpose |
 |---|---|
 | `index.html` | Hub page — lists all study pages |
+| `study-plan.html` | 8-week plan, chapter map, Week 1 kit, glossary, question bank, scorecard |
 | `book-notes.html` | Week 1 book notes (FSA ch 1–7) |
 | `design-template.html` | Reusable one-page system design template |
 | `fraud-detection.html` | Worked example: real-time fraud detection (under System Designs) |
