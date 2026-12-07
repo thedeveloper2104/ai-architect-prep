@@ -98,6 +98,7 @@
   /* Layout */
   .layout{max-width:var(--maxw);margin:0 auto;padding:2.5rem 1.25rem 4rem;display:grid;grid-template-columns:220px 1fr;gap:2rem}
   nav.side{position:sticky;top:70px;align-self:start;font-size:.9rem}
+  .side-label{font-size:.68rem;text-transform:uppercase;letter-spacing:.11em;color:var(--muted);font-weight:700;padding:0 .7rem .5rem}
   nav.side a{display:block;padding:.45rem .7rem;border-radius:8px;color:var(--muted);border-left:2px solid transparent}
   nav.side a:hover{background:var(--surface-2);color:var(--ink);text-decoration:none}
   nav.side a.active{color:var(--accent);border-left-color:var(--accent);background:var(--accent-soft);font-weight:600}
@@ -182,6 +183,7 @@
   @media (max-width:860px){
     .layout{grid-template-columns:1fr;gap:1rem;padding-top:1rem}
     nav.side{position:static;display:flex;gap:.4rem;overflow-x:auto;padding-bottom:.4rem;font-size:.82rem}
+    .side-label{display:none}
     nav.side a{white-space:nowrap;border-left:none;border-bottom:2px solid transparent;border-radius:8px}
     nav.side a.active{border-left:none;border-bottom-color:var(--accent)}
     .grid-2,.grid-3{grid-template-columns:1fr}
@@ -237,13 +239,12 @@
 
 <div class="layout">
   <nav class="side" id="sideNav">
+    <div class="side-label">On this page</div>
     <a href="#overview" class="active">Overview</a>
     <a href="#what">What it tests</a>
     <a href="#plan">8-Week Plan</a>
     <a href="#chapters">Chapter Map</a>
     <a href="#week1">Week 1 Kit</a>
-    <a href="book-notes.html">Book Notes ↗</a>
-    <a href="design-template.html">Design Template ↗</a>
     <a href="#glossary">Glossary</a>
     <a href="#prompt">Design Prompt</a>
     <a href="#questions">Question Bank</a>
