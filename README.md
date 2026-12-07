@@ -8,6 +8,37 @@ A single-file, self-contained study site for the 8-week AI Technical Architect i
 
 ---
 
+## Rule for new study content
+
+Every `.md` file created as part of this study must follow this structure:
+
+```
+site-content/
+├── manifest.json          # master index of all study files
+├── 01-week1-book-notes.md
+├── 02-design-template.md
+├── 03-design-fraud-detection.md
+└── NN-<slug>.md           # future files go here
+```
+
+**Naming:** `NN-<slug>.md` (two-digit prefix + descriptive slug).  
+**Manifest:** Add an entry to `site-content/manifest.json` with `id`, `file`, `page`, `title`, `section`, and `status`.  
+**Publishing:** Each markdown file becomes its **own HTML page** in the site root (e.g. `site-content/04-design-rag.md` → `rag-design.html`), linked from the hub and from the navigation bar.
+
+**Navigation rule:** Every page carries the same sticky nav bar:
+
+```
+🏠 Hub · Book Notes · Design Template · System Designs ▾ · [theme] [print]
+```
+
+- Non-design study pages (book notes, templates, cheatsheets) get a **top-level** nav link.
+- System design write-ups (fraud detection, recommendation engine, RAG, etc.) go under the **System Designs** dropdown on *every* page.
+- When adding a page, update the nav block in all existing HTML pages so they stay in sync.
+
+This keeps source content version-controlled in Markdown while each topic stays a standalone, linkable page.
+
+---
+
 ## Local preview
 
 Double-click `index.html`, or serve the folder:
@@ -83,13 +114,18 @@ npx --yes vercel deploy --prod --yes
 
 | File | Purpose |
 |---|---|
-| `index.html` | The whole study site |
+| `index.html` | Hub page — lists all study pages |
+| `book-notes.html` | Week 1 book notes (FSA ch 1–7) |
+| `design-template.html` | Reusable one-page system design template |
+| `fraud-detection.html` | Worked example: real-time fraud detection (under System Designs) |
 | `404.html` | Custom not-found page (used automatically by Vercel) |
 | `favicon.svg` | Site icon |
 | `robots.txt` | Allow indexing |
 | `vercel.json` | Static-site config (optional) |
 | `README.md` | This guide |
-| `.gitignore` | Ignores `.vercel/` and env files |
+| `.gitignore` | Ignores `.vercel/`, env files, and `books/` |
+| `.vercelignore` | Ignores `books/` on Vercel deploy |
+| `site-content/` | Source markdown files + manifest |
 
 ---
 
@@ -122,7 +158,13 @@ the public site.
 
 ## Editing content
 
-Everything lives in `index.html`. Search for the section you want (e.g. `id="glossary"`)
-and edit the HTML text directly. Refresh to see changes.
+Source content lives in `site-content/*.md`. To add a new study item:
+
+1. Create `site-content/NN-<slug>.md`.
+2. Add an entry to `site-content/manifest.json`.
+3. Create a new `<slug>.html` page (copy an existing page, e.g. `fraud-detection.html`, and replace its `<section>` content).
+4. Add the nav link on **every** page — top-level, or under **System Designs** if it is a design write-up.
+5. Add a card/link to the hub (`index.html`).
+6. Commit and push; Vercel redeploys automatically.
 
 Press the **⤓** button (or `Ctrl/Cmd + P`) to print or save as PDF; print styles hide the nav.

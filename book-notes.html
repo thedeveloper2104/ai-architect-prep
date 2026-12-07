@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Book Notes — Fundamentals of Software Architecture (Ch 1–7)</title>
+<meta name="description" content="Week 1 book notes: Fundamentals of Software Architecture chapters 1–7 by Mark Richards & Neal Ford. Interview-ready summaries." />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<style>
+  :root{
+    --bg:#faf9f7;--surface:#ffffff;--surface-2:#f4f2ee;--ink:#1c1b19;
+    --muted:#6b6862;--line:#e4e1da;--accent:#0f766e;--accent-soft:#e6f4f1;
+    --radius:14px;--shadow:0 1px 2px rgba(28,27,25,.04),0 8px 24px rgba(28,27,25,.05);
+    --maxw:900px;
+  }
+  html[data-theme="dark"]{
+    --bg:#141312;--surface:#1d1c1a;--surface-2:#26241f;--ink:#f0eee9;
+    --muted:#a8a49c;--line:#33312c;--accent:#5eead4;--accent-soft:#12332e;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    line-height:1.6}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  h1,h2,h3{line-height:1.25;margin:0 0 .6em}
+  h1{font-size:clamp(1.8rem,4vw,2.4rem)}
+  h2{font-size:clamp(1.3rem,3vw,1.6rem)}
+  p{margin:0 0 1em}
+  ul,ol{margin:0 0 1em;padding-left:1.25em}
+  li{margin:.25em 0}
+  code{background:var(--surface-2);padding:.1em .35em;border-radius:5px;font-size:.9em}
+  blockquote{border-left:3px solid var(--accent);margin:.5rem 0;padding:.4rem 1rem;color:var(--muted);font-style:italic;background:var(--surface-2);border-radius:0 8px 8px 0}
+  hr{border:none;border-top:1px solid var(--line);margin:1.5rem 0}
+  .chip{font-size:.78rem;padding:.25rem .6rem;border-radius:999px;background:var(--surface-2);
+    border:1px solid var(--line);color:var(--muted);display:inline-block;margin:.2rem .2rem 0 0}
+
+  header.top{position:relative;z-index:50;background:color-mix(in srgb,var(--bg) 88%, transparent);
+    backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .top-inner{max-width:var(--maxw);margin:0 auto;padding:.8rem 1.25rem;
+    display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:.6rem;font-weight:700;letter-spacing:-.02em}
+  .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);
+    box-shadow:0 0 0 4px var(--accent-soft)}
+  .brand small{display:block;font-weight:500;color:var(--muted);font-size:.72rem}
+  .spacer{flex:1}
+  .icon-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);
+    width:38px;height:38px;border-radius:10px;cursor:pointer;font-size:1rem;
+    display:grid;place-items:center;transition:.15s}
+  .icon-btn:hover{background:var(--surface-2)}
+  .progress-mini{font-size:.75rem;color:var(--muted);white-space:nowrap}
+  .site-nav{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:1px solid var(--line)}
+  .nav-inner{max-width:var(--maxw);margin:0 auto;padding:.5rem 1.25rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+  .nav-brand{font-weight:700;letter-spacing:-.02em;color:var(--ink);font-size:1rem;white-space:nowrap}
+  .nav-links{display:flex;gap:.4rem;flex:1;flex-wrap:wrap;align-items:center}
+  .nav-links a,.nav-drop-btn{font-size:.88rem;padding:.45rem .8rem;border-radius:8px;color:var(--muted);white-space:nowrap;border:1px solid transparent;background:none;font-family:inherit;cursor:pointer}
+  .nav-links a:hover,.nav-drop-btn:hover{background:var(--surface-2);color:var(--ink);text-decoration:none}
+  .nav-links a.active,.nav-drop-btn.active{background:color-mix(in srgb,var(--accent) 12%, transparent);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%, transparent)}
+  .nav-drop{position:relative}
+  .nav-drop-btn{display:inline-flex;align-items:center;gap:.3rem}
+  .nav-drop-btn .caret{font-size:.7rem;transition:transform .15s;display:inline-block}
+  .nav-drop.open .nav-drop-btn .caret{transform:rotate(180deg)}
+  .submenu{display:none;position:absolute;top:calc(100% + .35rem);left:0;min-width:210px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:.35rem;z-index:60}
+  .nav-drop.open .submenu{display:block}
+  .submenu a{display:block;font-size:.88rem;padding:.5rem .6rem;border-radius:7px;color:var(--ink);border:none}
+  .submenu a:hover{background:var(--surface-2);color:var(--accent);text-decoration:none}
+  .submenu a.active{background:var(--accent-soft);color:var(--accent)}
+
+  .layout{max-width:var(--maxw);margin:0 auto;padding:2.5rem 1.25rem 3rem}
+  .eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);font-weight:700;margin-bottom:.4rem}
+  .lede{color:var(--muted);font-size:1.05rem}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.25rem;box-shadow:var(--shadow);margin-bottom:1rem}
+  .callout{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);
+    padding:.9rem 1.1rem;font-size:.9rem;margin:1rem 0}
+  pre{background:var(--surface-2);padding:1rem;border-radius:10px;font-size:.82rem;overflow-x:auto;margin:1rem 0}
+  table{width:100%;border-collapse:collapse;font-size:.92rem;margin:1rem 0}
+  th,td{text-align:left;padding:.6rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+  tr:last-child td{border-bottom:none}
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0 1rem}
+  footer{max-width:var(--maxw);margin:0 auto;padding:2rem 1.25rem 3rem;color:var(--muted);
+    font-size:.8rem;border-top:1px solid var(--line)}
+
+  /* Chapter styling */
+  .chapter{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);
+    padding:1.25rem;margin-bottom:1.5rem;box-shadow:var(--shadow)}
+  .chapter h3{font-size:1.15rem;margin-bottom:.4rem}
+  .chapter .gist{font-size:1.05rem;color:var(--muted);margin-bottom:.6rem}
+  .chapter .say-this{background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 25%, transparent);
+    border-radius:8px;padding:.7rem 1rem;font-size:.9rem;margin-top:.6rem}
+  .say-this b{color:var(--accent)}
+
+  @media (max-width:560px){
+    .top-inner{flex-direction:column;align-items:flex-start;gap:.6rem}
+    .spacer{width:100%}
+  }
+  @media print{
+    header.top,.icon-btn,.progress-mini{display:none!important}
+    body{background:#fff;color:#000}
+    .card,.chapter{box-shadow:none;border-color:#ccc;break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <span class="dot" aria-hidden="true"></span>
+      <span>AI Architect Prep<small>8-week interview plan</small></span>
+    </div>
+    <div class="spacer"></div>
+    <a href="index.html" class="icon-btn" title="Back to hub">↩</a>
+    <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">◐</button>
+    <button class="icon-btn" onclick="window.print()" title="Print / Save as PDF" aria-label="Print">⤓</button>
+  </div>
+</header>
+
+<nav class="site-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">AI Architect Prep</a>
+      <div class="nav-links">
+        <a href="index.html">🏠 Hub</a>
+        <a href="book-notes.html" class="active">Book Notes</a>
+        <a href="design-template.html">Design Template</a>
+        <div class="nav-drop" id="navDrop">
+          <button class="nav-drop-btn" id="navDropBtn" aria-expanded="false" aria-haspopup="true">System Designs <span class="caret">▾</span></button>
+          <div class="submenu" role="menu">
+            <a href="fraud-detection.html" role="menuitem">Fraud Detection</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+<div class="layout">
+  <section>
+    <div class="eyebrow">Week 1 · study companion</div>
+    <h1>Fundamentals of Software Architecture — Ch 1–7 Notes</h1>
+    <p class="lede">Source: Mark Richards &amp; Neal Ford, O’Reilly 2020. Local copy in <code>books/</code> (private, not deployed). These are original interview-ready summaries — no verbatim copyright text.</p>
+
+    <div class="chips">
+      <span class="chip"><b>Source:</b> book notes</span>
+      <span class="chip"><b>Chapters:</b> 1–7</span>
+      <span class="chip"><b>Time:</b> 15 min / chapter</span>
+    </div>
+
+    <div class="callout"><b>How to use:</b> 15 min per chapter. Memorize the <b>interview line</b>; skim the PDF only if something is unclear. Bring these lines into your Week 1–2 design drills.</div>
+
+    <div class="chapter">
+      <h3>Chapter 1 — Introduction</h3>
+      <p class="gist"><b>Gist:</b> Architecture = structure + characteristics + decisions + principles. It’s the set of decisions that are expensive to change — not just diagrams.</p>
+      <ul>
+        <li><b>Architecture = structure + characteristics + decisions + principles</b></li>
+        <li>An architect owns <b>breadth</b>, not just depth; developers own depth.</li>
+        <li>Decisions that are <b>expensive to change later</b> are architectural.</li>
+        <li>An architect touches: engineering practices, operations/DevOps, and design.</li>
+      </ul>
+      <p><b>Memory hook:</b></p>
+      <blockquote>If reversing it takes a sprint or more, it’s architecture.</blockquote>
+      <div class="say-this"><b>Say this in interview:</b> “I treat architecture as the set of decisions that are costly to undo — structure, characteristics, and principles — not just boxes and lines.”</div>
+    </div>
+
+    <div class="chapter">
+      <h3>Chapter 2 — Architectural Thinking</h3>
+      <p class="gist"><b>Gist:</b> Architects think in trade-offs, assumptions, and first principles — never blindly copy a pattern.</p>
+      <ul>
+        <li><b>Trade-offs are the core of architecture.</b> Every benefit has a cost.</li>
+        <li>Avoid “architecture by buzzword” (e.g., “we need microservices because everyone has them”).</li>
+        <li><b>Architecture characteristics</b> (NFRs) drive technical decisions.</li>
+        <li>Distinguish <b>architectural</b> decisions (hard to reverse) from <b>design</b> decisions (easy to reverse).</li>
+        <li>Think in <b>coupling</b> (dependency between modules) and <b>cohesion</b> (how well a module holds together).</li>
+      </ul>
+      <p><b>Memory hook:</b></p>
+      <blockquote>Pattern first = cargo cult. Principle first = architecture.</blockquote>
+      <div class="say-this"><b>Say this in interview:</b> “Before choosing a pattern, I list the characteristics that matter most and the trade-offs I’m willing to accept.”</div>
+    </div>
+
+    <div class="chapter">
+      <h3>Chapter 3 — Modularity</h3>
+      <p class="gist"><b>Gist:</b> Break the system into modules that are easy to understand, change, and reuse — high cohesion inside, low coupling outside.</p>
+      <ul>
+        <li><b>Cohesion:</b> elements within a module belong together (functional, sequential, communicational, temporal, procedural, logical, coincidental — worst to best).</li>
+        <li><b>Coupling:</b> how tightly modules depend on each other (content, common, external, control, stamp, data — worst to best).</li>
+        <li><b>Granularity:</b> too coarse = monolith; too fine = distributed mess.</li>
+        <li>Modules should be <b>composable</b> and <b>reusable</b>, not just split for the sake of splitting.</li>
+      </ul>
+      <p><b>Memory hook:</b></p>
+      <blockquote>High cohesion, low coupling — everything else is commentary.</blockquote>
+      <div class="say-this"><b>Say this in interview:</b> “I’d split by business capability, not by technical layer, so each module owns its data and behavior.”</div>
+    </div>
+
+    <div class="chapter">
+      <h3>Chapter 4 — Architecture Characteristics Defined</h3>
+      <p class="gist"><b>Gist:</b> Characteristics are the cross-cutting quality constraints (NFRs) that shape every design decision.</p>
+      <ul>
+        <li><b>Operational characteristics:</b> availability, performance, scalability, reliability, recoverability, observability.</li>
+        <li><b>Structural characteristics:</b> configurability, extensibility, installability, portability, etc.</li>
+        <li><b>Domain requirements</b> = what the system does; <b>characteristics</b> = how well it does it.</li>
+        <li>Characteristics are <b>cross-cutting</b> — they touch many components, not one feature.</li>
+      </ul>
+      <p><b>Memory hook:</b></p>
+      <blockquote>Features deliver value. Characteristics protect value.</blockquote>
+      <div class="say-this"><b>Say this in interview:</b> “A feature is a user story; a characteristic is an SLO we must defend under load.”</div>
+    </div>
+
+    <div class="chapter">
+      <h3>Chapter 5 — Identifying Architecture Characteristics</h3>
+      <p class="gist"><b>Gist:</b> Elicit, quantify, and prioritize characteristics from stakeholders before designing anything.</p>
+      <ul>
+        <li>Sources: stakeholder interviews, existing systems, business goals, regulations, SLAs.</li>
+        <li><b>Quantify everything:</b> “fast” → p99 < 200ms; “reliable” → 99.9% monthly uptime.</li>
+        <li>Prioritize ruthlessly — you cannot maximize all characteristics simultaneously.</li>
+        <li>Map characteristics to specific <b>architecture decisions</b> (database, sync/async, monolith vs services).</li>
+        <li>Document assumptions explicitly.</li>
+      </ul>
+      <p><b>Memory hook:</b></p>
+      <blockquote>Unquantified = not a requirement, just a wish.</blockquote>
+      <div class="say-this"><b>Say this in interview:</b> “I’d ask leadership to rank the top three characteristics, then design around those first.”</div>
+    </div>
+
+    <div class="chapter">
+      <h3>Chapter 6 — Measuring and Governing Architecture Characteristics</h3>
+      <p class="gist"><b>Gist:</b> You can’t govern what you can’t measure — use fitness functions to verify characteristics continuously.</p>
+      <ul>
+        <li><b>Fitness function:</b> an automated test/assertion that verifies an architecture characteristic (e.g., “p99 latency < 200ms under 1k RPS”).</li>
+        <li>Types: atomic vs holistic; triggered vs continuous; static vs dynamic.</li>
+        <li><b>Governance:</b> enforce standards without becoming a bottleneck (ADRs, architecture reviews, guardrails).</li>
+        <li>Monitoring + alerting + dashboards = observable characteristics.</li>
+        <li>Governance should say “here’s the guardrail,” not “wait for my approval on every PR.”</li>
+      </ul>
+      <p><b>Memory hook:</b></p>
+      <blockquote>Fitness function = unit test for architecture.</blockquote>
+      <div class="say-this"><b>Say this in interview:</b> “I’d encode our SLOs as fitness functions in CI so violations fail the build, not production.”</div>
+    </div>
+
+    <div class="chapter">
+      <h3>Chapter 7 — Scope of Architecture Characteristics</h3>
+      <p class="gist"><b>Gist:</b> Characteristics have different scopes — broad ones govern the whole system, narrow ones live inside a component — and scope decides who owns the decision.</p>
+      <ul>
+        <li><b>Broad scope:</b> security, availability, performance — affect the whole system; need centralized governance.</li>
+        <li><b>Narrow scope:</b> database naming, API versioning style, logging format — affect one component; team-level ownership.</li>
+        <li>Scope determines <b>decision rights</b>: broad = architect/lead; narrow = team.</li>
+        <li>Misaligning scope causes bottlenecks (architect reviewing every SQL query) or chaos (every team picking its own auth).</li>
+      </ul>
+      <p><b>Memory hook:</b></p>
+      <blockquote>Broad = system-wide = architect decides. Narrow = component = team decides.</blockquote>
+      <div class="say-this"><b>Say this in interview:</b> “I’d centralize security and availability guardrails, but let teams own internal data models.”</div>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size:1rem">Quick revision card (memorize before interviews)</h3>
+      <table>
+        <thead><tr><th style="width:40%">Concept</th><th>One-liner</th></tr></thead>
+        <tbody>
+          <tr><td>Architecture</td><td>Decisions hard to reverse</td></tr>
+          <tr><td>Architectural thinking</td><td>Trade-offs first, patterns second</td></tr>
+          <tr><td>Modularity</td><td>High cohesion, low coupling</td></tr>
+          <tr><td>Characteristics</td><td>Cross-cutting NFRs, not features</td></tr>
+          <tr><td>Identifying</td><td>Quantify or discard</td></tr>
+          <tr><td>Measuring</td><td>Fitness functions in CI</td></tr>
+          <tr><td>Scope</td><td>Broad = architect, narrow = team</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size:1rem">Common interview traps to avoid</h3>
+      <ol>
+        <li>Choosing microservices “for scalability” without naming the cost (operational complexity, distributed transactions).</li>
+        <li>Saying “99.9% availability” without defining how it’s measured or who pays for it.</li>
+        <li>Designing a “perfect” system a 3-person team can’t operate.</li>
+        <li>Skipping failure modes — always name what breaks first.</li>
+        <li>Treating compliance as a checkbox instead of a design constraint (GDPR, residency, audit).</li>
+      </ol>
+    </div>
+
+    <div class="callout" style="margin-top:1rem"><b>Next step:</b> Use these lines in your Week 1 &amp; Week 2 design drills (fraud scoring, churn batch, retailer recommendations).</div>
+  </section>
+</div>
+
+<footer>
+  AI Technical Architect — 8-Week Prep · Book Notes · Dec 2026
+</footer>
+
+<script>
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('themeBtn');
+  const savedTheme = localStorage.getItem('aia-theme');
+  if (savedTheme) root.setAttribute('data-theme', savedTheme);
+  else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) root.setAttribute('data-theme', 'dark');
+  themeBtn.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('aia-theme', next);
+  });
+
+  const navDrop = document.getElementById('navDrop');
+  const navDropBtn = document.getElementById('navDropBtn');
+  if (navDrop && navDropBtn) {
+    navDropBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = navDrop.classList.toggle('open');
+      navDropBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('click', () => {
+      navDrop.classList.remove('open');
+      navDropBtn.setAttribute('aria-expanded', 'false');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        navDrop.classList.remove('open');
+        navDropBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+</script>
+</body>
+</html>

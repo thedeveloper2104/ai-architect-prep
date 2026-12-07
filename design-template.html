@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI System Design Template — One Pager</title>
+<meta name="description" content="Reusable one-page design template for ML, GenAI, LLM, recommendation, fraud, and platform design questions." />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<style>
+  :root{
+    --bg:#faf9f7;--surface:#ffffff;--surface-2:#f4f2ee;--ink:#1c1b19;
+    --muted:#6b6862;--line:#e4e1da;--accent:#0f766e;--accent-soft:#e6f4f1;
+    --radius:14px;--shadow:0 1px 2px rgba(28,27,25,.04),0 8px 24px rgba(28,27,25,.05);
+    --maxw:900px;
+  }
+  html[data-theme="dark"]{
+    --bg:#141312;--surface:#1d1c1a;--surface-2:#26241f;--ink:#f0eee9;
+    --muted:#a8a49c;--line:#33312c;--accent:#5eead4;--accent-soft:#12332e;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    line-height:1.6}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  h1,h2,h3{line-height:1.25;margin:0 0 .6em}
+  h1{font-size:clamp(1.8rem,4vw,2.4rem)}
+  h2{font-size:clamp(1.3rem,3vw,1.6rem)}
+  p{margin:0 0 1em}
+  ul,ol{margin:0 0 1em;padding-left:1.25em}
+  li{margin:.25em 0}
+  code{background:var(--surface-2);padding:.1em .35em;border-radius:5px;font-size:.9em}
+  blockquote{border-left:3px solid var(--accent);margin:.5rem 0;padding:.4rem 1rem;color:var(--muted);font-style:italic;background:var(--surface-2);border-radius:0 8px 8px 0}
+  hr{border:none;border-top:1px solid var(--line);margin:1.5rem 0}
+  .chip{font-size:.78rem;padding:.25rem .6rem;border-radius:999px;background:var(--surface-2);
+    border:1px solid var(--line);color:var(--muted);display:inline-block;margin:.2rem .2rem 0 0}
+
+  header.top{position:relative;z-index:50;background:color-mix(in srgb,var(--bg) 88%, transparent);
+    backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .top-inner{max-width:var(--maxw);margin:0 auto;padding:.8rem 1.25rem;
+    display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:.6rem;font-weight:700;letter-spacing:-.02em}
+  .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);
+    box-shadow:0 0 0 4px var(--accent-soft)}
+  .brand small{display:block;font-weight:500;color:var(--muted);font-size:.72rem}
+  .spacer{flex:1}
+  .icon-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);
+    width:38px;height:38px;border-radius:10px;cursor:pointer;font-size:1rem;
+    display:grid;place-items:center;transition:.15s}
+  .icon-btn:hover{background:var(--surface-2)}
+  .site-nav{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:1px solid var(--line)}
+  .nav-inner{max-width:var(--maxw);margin:0 auto;padding:.5rem 1.25rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+  .nav-brand{font-weight:700;letter-spacing:-.02em;color:var(--ink);font-size:1rem;white-space:nowrap}
+  .nav-links{display:flex;gap:.4rem;flex:1;flex-wrap:wrap;align-items:center}
+  .nav-links a,.nav-drop-btn{font-size:.88rem;padding:.45rem .8rem;border-radius:8px;color:var(--muted);white-space:nowrap;border:1px solid transparent;background:none;font-family:inherit;cursor:pointer}
+  .nav-links a:hover,.nav-drop-btn:hover{background:var(--surface-2);color:var(--ink);text-decoration:none}
+  .nav-links a.active,.nav-drop-btn.active{background:color-mix(in srgb,var(--accent) 12%, transparent);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%, transparent)}
+  .nav-drop{position:relative}
+  .nav-drop-btn{display:inline-flex;align-items:center;gap:.3rem}
+  .nav-drop-btn .caret{font-size:.7rem;transition:transform .15s;display:inline-block}
+  .nav-drop.open .nav-drop-btn .caret{transform:rotate(180deg)}
+  .submenu{display:none;position:absolute;top:calc(100% + .35rem);left:0;min-width:210px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:.35rem;z-index:60}
+  .nav-drop.open .submenu{display:block}
+  .submenu a{display:block;font-size:.88rem;padding:.5rem .6rem;border-radius:7px;color:var(--ink);border:none}
+  .submenu a:hover{background:var(--surface-2);color:var(--accent);text-decoration:none}
+  .submenu a.active{background:var(--accent-soft);color:var(--accent)}
+
+  .layout{max-width:var(--maxw);margin:0 auto;padding:2.5rem 1.25rem 3rem}
+  .eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);font-weight:700;margin-bottom:.4rem}
+  .lede{color:var(--muted);font-size:1.05rem}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.25rem;box-shadow:var(--shadow);margin-bottom:1rem}
+  .callout{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);
+    padding:.9rem 1.1rem;font-size:.9rem;margin:1rem 0}
+  pre{background:var(--surface-2);padding:1rem;border-radius:10px;font-size:.82rem;overflow-x:auto;margin:1rem 0}
+  table{width:100%;border-collapse:collapse;font-size:.92rem;margin:1rem 0}
+  th,td{text-align:left;padding:.6rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+  tr:last-child td{border-bottom:none}
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0 1rem}
+  footer{max-width:var(--maxw);margin:0 auto;padding:2rem 1.25rem 3rem;color:var(--muted);
+    font-size:.8rem;border-top:1px solid var(--line)}
+
+  .blank{display:inline-block;min-width:160px;border-bottom:1.5px dotted var(--muted);height:1.2em;vertical-align:bottom}
+  .golden{background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 25%, transparent);
+    border-radius:8px;padding:.7rem 1rem;font-size:.9rem;margin-top:.6rem}
+
+  @media (max-width:560px){
+    .top-inner{flex-direction:column;align-items:flex-start;gap:.6rem}
+    .spacer{width:100%}
+  }
+  @media print{
+    header.top,.icon-btn{display:none!important}
+    body{background:#fff;color:#000}
+    .card{box-shadow:none;border-color:#ccc;break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <span class="dot" aria-hidden="true"></span>
+      <span>AI Architect Prep<small>8-week interview plan</small></span>
+    </div>
+    <div class="spacer"></div>
+    <a href="index.html" class="icon-btn" title="Back to hub">↩</a>
+    <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">◐</button>
+    <button class="icon-btn" onclick="window.print()" title="Print / Save as PDF" aria-label="Print">⤓</button>
+  </div>
+</header>
+
+<nav class="site-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">AI Architect Prep</a>
+      <div class="nav-links">
+        <a href="index.html">🏠 Hub</a>
+        <a href="book-notes.html">Book Notes</a>
+        <a href="design-template.html" class="active">Design Template</a>
+        <div class="nav-drop" id="navDrop">
+          <button class="nav-drop-btn" id="navDropBtn" aria-expanded="false" aria-haspopup="true">System Designs <span class="caret">▾</span></button>
+          <div class="submenu" role="menu">
+            <a href="fraud-detection.html" role="menuitem">Fraud Detection</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+<div class="layout">
+  <section>
+    <div class="eyebrow">Week 1+ · reusable tool</div>
+    <h1>AI System Design Template — One Pager</h1>
+    <p class="lede">Use for ML, GenAI, LLM, recommendation, fraud, platform design questions. Fits on one page / whiteboard.</p>
+
+    <div class="chips">
+      <span class="chip"><b>Time:</b> 45 min total</span>
+      <span class="chip"><b>Flow:</b> Clarify → NFRs → Design → Trade-offs → Decision</span>
+      <span class="chip"><b>Output:</b> One page / whiteboard</span>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:1.15rem">1. Clarify — Ask before you design</h2>
+      <table>
+        <thead><tr><th style="width:25%">Area</th><th>Questions to ask</th></tr></thead>
+        <tbody>
+          <tr><td><b>Goal</b></td><td>What business metric moves? (CTR, conversion, revenue, fraud caught, latency)</td></tr>
+          <tr><td><b>Scale</b></td><td>QPS, DAU/MAU, data volume, peak vs average</td></tr>
+          <tr><td><b>Latency</b></td><td>p50 / p99 target? Real-time or batch?</td></tr>
+          <tr><td><b>Data</b></td><td>What exists? Labels? History? PII? EU residency?</td></tr>
+          <tr><td><b>Team &amp; Budget</b></td><td>Headcount, skills, spend ceiling, build vs buy appetite</td></tr>
+          <tr><td><b>Constraints</b></td><td>Compliance, latency, cost, vendor limits, cold start</td></tr>
+        </tbody>
+      </table>
+      <blockquote>Write down <b>5–8 clarifying questions</b> before drawing anything.</blockquote>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:1.15rem">2. Define NFRs — Quantify</h2>
+      <table>
+        <thead><tr><th style="width:20%">NFR</th><th style="width:35%">Target</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Latency</td><td>p99 <span class="blank"></span> ms</td><td>User feel / SLA</td></tr>
+          <tr><td>Availability</td><td>99.____ %</td><td>Cost of downtime</td></tr>
+          <tr><td>Freshness</td><td>Real-time / hourly / daily</td><td>Staleness cost</td></tr>
+          <tr><td>Cost</td><td>$___ / month</td><td>Budget ceiling</td></tr>
+          <tr><td>Privacy / compliance</td><td>GDPR / residency / PII</td><td>Legal risk</td></tr>
+          <tr><td>Scalability</td><td>___ QPS / ___ users</td><td>Growth headroom</td></tr>
+          <tr><td>Accuracy</td><td>AUC / F1 / hit-rate @ K</td><td>Business value</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:1.15rem">3. Choose Approach</h2>
+      <table>
+        <thead><tr><th>Decision</th><th>Option A</th><th>Option B</th><th>You chose</th><th>Because</th></tr></thead>
+        <tbody>
+          <tr><td>Model type</td><td>Rules / classical ML</td><td>LLM / fine-tune</td><td></td><td></td></tr>
+          <tr><td>Serving</td><td>Batch</td><td>Real-time / streaming</td><td></td><td></td></tr>
+          <tr><td>Build vs buy</td><td>Custom</td><td>Managed service (SageMaker / Vertex / RAG-as-service)</td><td></td><td></td></tr>
+          <tr><td>Data</td><td>Feature store</td><td>Raw DB / vector DB</td><td></td><td></td></tr>
+          <tr><td colspan="5"><b>Don't build in v1:</b> <span class="blank"></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:1.15rem">4. Components &amp; Data Flow</h2>
+      <pre>[ Client / Event ] → [ Ingestion / API Gateway ] → [ Feature / Retrieval ]
+                                                        ↓
+                                             [ Model / LLM / Agent ]
+                                                        ↓
+                                             [ Serving / Cache ] → [ User ]
+                                                        ↓
+                                             [ Feedback / Logging ] → [ Monitor / Retrain ]</pre>
+      <ul>
+        <li><b>Ingestion:</b> <span class="blank"></span></li>
+        <li><b>Feature / Retrieval:</b> <span class="blank"></span></li>
+        <li><b>Model / Serving:</b> <span class="blank"></span></li>
+        <li><b>Feedback loop:</b> <span class="blank"></span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:1.15rem">5. Trade-offs — Name at Least 3</h2>
+      <table>
+        <thead><tr><th>Decision</th><th>Chose</th><th>Rejected</th><th>Because (cost vs benefit)</th></tr></thead>
+        <tbody>
+          <tr><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+      <div class="golden"><b>Golden rule:</b> Every "chose" needs a "because" that names what you gave up.</div>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:1.15rem">6. Risks &amp; Failure Modes</h2>
+      <ul>
+        <li><b>At scale:</b> What breaks at peak QPS?</li>
+        <li><b>Cold start:</b> New users / new items / new model version?</li>
+        <li><b>Silent failure:</b> Model degrades, drift, bad embeddings — how detected?</li>
+        <li><b>Compliance:</b> PII, residency, audit trail, right to erasure.</li>
+        <li><b>Vendor / lock-in:</b> Single cloud? Proprietary model? Exit cost?</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:1.15rem">7. Decision — One Paragraph</h2>
+      <blockquote>
+        <b>v1:</b> Build <span class="blank"></span> using <span class="blank"></span>, serve via <span class="blank"></span>, store in <span class="blank"></span>.<br>
+        <b>Biggest accepted risk:</b> <span class="blank"></span>.<br>
+        <b>First validation:</b> Ship <span class="blank"></span>, measure <span class="blank"></span>, expand if <span class="blank"></span>.
+      </blockquote>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:1.15rem">Interview Cheat Phrases</h2>
+      <ul>
+        <li>"Given the team size, I'd choose <span class="blank"></span> over <span class="blank"></span> because <span class="blank"></span>."</li>
+        <li>"The trade-off here is <span class="blank"></span> vs <span class="blank"></span>; I accept <span class="blank"></span> because <span class="blank"></span>."</li>
+        <li>"If we had more time, I'd validate <span class="blank"></span> by doing <span class="blank"></span>."</li>
+        <li>"The biggest risk is <span class="blank"></span>; I'd monitor it with <span class="blank"></span>."</li>
+      </ul>
+    </div>
+
+    <div class="callout"><b>Copy this</b> into your notes doc and fill it for every practice design.</div>
+  </section>
+</div>
+
+<footer>
+  AI Technical Architect — 8-Week Prep · Design Template · Dec 2026
+</footer>
+
+<script>
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('themeBtn');
+  const savedTheme = localStorage.getItem('aia-theme');
+  if (savedTheme) root.setAttribute('data-theme', savedTheme);
+  else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) root.setAttribute('data-theme', 'dark');
+  themeBtn.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('aia-theme', next);
+  });
+
+  const navDrop = document.getElementById('navDrop');
+  const navDropBtn = document.getElementById('navDropBtn');
+  if (navDrop && navDropBtn) {
+    navDropBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = navDrop.classList.toggle('open');
+      navDropBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('click', () => {
+      navDrop.classList.remove('open');
+      navDropBtn.setAttribute('aria-expanded', 'false');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        navDrop.classList.remove('open');
+        navDropBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "lastUpdated": "2026-12-07",
+  "rule": "Every study markdown file created as part of this interview prep lives in site-content/ with prefix NN-<slug>.md AND is published as its own HTML page in the site root. Add an entry to this manifest.json with id, file (md source), page (published HTML), title, section, and status.",
+  "files": [
+    { "id": "01", "file": "week1-book-notes.md", "page": "book-notes.html", "title": "Week 1 — Fundamentals of Software Architecture (Ch 1–7)", "section": "book-notes.html", "status": "published" },
+    { "id": "02", "file": "design-template.md", "page": "design-template.html", "title": "AI System Design Template — One Pager", "section": "design-template.html", "status": "published" },
+    { "id": "03", "file": "design-fraud-detection.md", "page": "fraud-detection.html", "title": "Design — Real-Time Fraud Detection System", "section": "fraud-detection.html", "status": "published" }
+  ]
+}

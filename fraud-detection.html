@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Design — Real-Time Fraud Detection System</title>
+<meta name="description" content="Worked example of the AI System Design Template applied to a real-time fraud detection system." />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<style>
+  :root{
+    --bg:#faf9f7;--surface:#ffffff;--surface-2:#f4f2ee;--ink:#1c1b19;
+    --muted:#6b6862;--line:#e4e1da;--accent:#0f766e;--accent-soft:#e6f4f1;
+    --radius:14px;--shadow:0 1px 2px rgba(28,27,25,.04),0 8px 24px rgba(28,27,25,.05);
+    --maxw:900px;
+  }
+  html[data-theme="dark"]{
+    --bg:#141312;--surface:#1d1c1a;--surface-2:#26241f;--ink:#f0eee9;
+    --muted:#a8a49c;--line:#33312c;--accent:#5eead4;--accent-soft:#12332e;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    line-height:1.6}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  h1,h2,h3{line-height:1.25;margin:0 0 .6em}
+  h1{font-size:clamp(1.8rem,4vw,2.4rem)}
+  h2{font-size:clamp(1.3rem,3vw,1.6rem)}
+  p{margin:0 0 1em}
+  ul,ol{margin:0 0 1em;padding-left:1.25em}
+  li{margin:.25em 0}
+  code{background:var(--surface-2);padding:.1em .35em;border-radius:5px;font-size:.9em}
+  blockquote{border-left:3px solid var(--accent);margin:.5rem 0;padding:.4rem 1rem;color:var(--muted);font-style:italic;background:var(--surface-2);border-radius:0 8px 8px 0}
+  hr{border:none;border-top:1px solid var(--line);margin:1.5rem 0}
+  .chip{font-size:.78rem;padding:.25rem .6rem;border-radius:999px;background:var(--surface-2);
+    border:1px solid var(--line);color:var(--muted);display:inline-block;margin:.2rem .2rem 0 0}
+
+  header.top{position:relative;z-index:50;background:color-mix(in srgb,var(--bg) 88%, transparent);
+    backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .top-inner{max-width:var(--maxw);margin:0 auto;padding:.8rem 1.25rem;
+    display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:.6rem;font-weight:700;letter-spacing:-.02em}
+  .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);
+    box-shadow:0 0 0 4px var(--accent-soft)}
+  .brand small{display:block;font-weight:500;color:var(--muted);font-size:.72rem}
+  .spacer{flex:1}
+  .icon-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);
+    width:38px;height:38px;border-radius:10px;cursor:pointer;font-size:1rem;
+    display:grid;place-items:center;transition:.15s}
+  .icon-btn:hover{background:var(--surface-2)}
+  .site-nav{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:1px solid var(--line)}
+  .nav-inner{max-width:var(--maxw);margin:0 auto;padding:.5rem 1.25rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+  .nav-brand{font-weight:700;letter-spacing:-.02em;color:var(--ink);font-size:1rem;white-space:nowrap}
+  .nav-links{display:flex;gap:.4rem;flex:1;flex-wrap:wrap;align-items:center}
+  .nav-links a,.nav-drop-btn{font-size:.88rem;padding:.45rem .8rem;border-radius:8px;color:var(--muted);white-space:nowrap;border:1px solid transparent;background:none;font-family:inherit;cursor:pointer}
+  .nav-links a:hover,.nav-drop-btn:hover{background:var(--surface-2);color:var(--ink);text-decoration:none}
+  .nav-links a.active,.nav-drop-btn.active{background:color-mix(in srgb,var(--accent) 12%, transparent);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%, transparent)}
+  .nav-drop{position:relative}
+  .nav-drop-btn{display:inline-flex;align-items:center;gap:.3rem}
+  .nav-drop-btn .caret{font-size:.7rem;transition:transform .15s;display:inline-block}
+  .nav-drop.open .nav-drop-btn .caret{transform:rotate(180deg)}
+  .submenu{display:none;position:absolute;top:calc(100% + .35rem);left:0;min-width:210px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:.35rem;z-index:60}
+  .nav-drop.open .submenu{display:block}
+  .submenu a{display:block;font-size:.88rem;padding:.5rem .6rem;border-radius:7px;color:var(--ink);border:none}
+  .submenu a:hover{background:var(--surface-2);color:var(--accent);text-decoration:none}
+  .submenu a.active{background:var(--accent-soft);color:var(--accent)}
+
+  .layout{max-width:var(--maxw);margin:0 auto;padding:2.5rem 1.25rem 3rem}
+  .eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);font-weight:700;margin-bottom:.4rem}
+  .lede{color:var(--muted);font-size:1.05rem}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.25rem;box-shadow:var(--shadow);margin-bottom:1rem}
+  .callout{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);
+    padding:.9rem 1.1rem;font-size:.9rem;margin:1rem 0}
+  pre{background:var(--surface-2);padding:1rem;border-radius:10px;font-size:.82rem;overflow-x:auto;margin:1rem 0}
+  table{width:100%;border-collapse:collapse;font-size:.92rem;margin:1rem 0}
+  th,td{text-align:left;padding:.6rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+  tr:last-child td{border-bottom:none}
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0 1rem}
+  footer{max-width:var(--maxw);margin:0 auto;padding:2rem 1.25rem 3rem;color:var(--muted);
+    font-size:.8rem;border-top:1px solid var(--line)}
+
+  .chose{font-weight:600;color:var(--accent)}
+  .golden{background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 25%, transparent);
+    border-radius:8px;padding:.7rem 1rem;font-size:.9rem;margin-top:.6rem}
+
+  @media (max-width:560px){
+    .top-inner{flex-direction:column;align-items:flex-start;gap:.6rem}
+    .spacer{width:100%}
+  }
+  @media print{
+    header.top,.icon-btn{display:none!important}
+    body{background:#fff;color:#000}
+    .card{box-shadow:none;border-color:#ccc;break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <span class="dot" aria-hidden="true"></span>
+      <span>AI Architect Prep<small>8-week interview plan</small></span>
+    </div>
+    <div class="spacer"></div>
+    <a href="index.html" class="icon-btn" title="Back to hub">↩</a>
+    <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">◐</button>
+    <button class="icon-btn" onclick="window.print()" title="Print / Save as PDF" aria-label="Print">⤓</button>
+  </div>
+</header>
+
+<nav class="site-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">AI Architect Prep</a>
+      <div class="nav-links">
+        <a href="index.html">🏠 Hub</a>
+        <a href="book-notes.html">Book Notes</a>
+        <a href="design-template.html">Design Template</a>
+        <div class="nav-drop" id="navDrop">
+          <button class="nav-drop-btn active" id="navDropBtn" aria-expanded="false" aria-haspopup="true">System Designs <span class="caret">▾</span></button>
+          <div class="submenu" role="menu">
+            <a href="fraud-detection.html" role="menuitem" class="active">Fraud Detection</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+<div class="layout">
+  <section>
+    <div class="eyebrow">Week 1+ · worked example</div>
+    <h1>Design: Real-Time Fraud Detection System</h1>
+    <p class="lede">Template used: AI System Design Template — One Pager. Context: ML Engineer / Data Scientist → AI Architect. Time: 45 min drill.</p>
+
+    <div class="chips">
+      <span class="chip"><b>Template:</b> one-pager</span>
+      <span class="chip"><b>Question:</b> real-time fraud detection</span>
+      <span class="chip"><b>Time:</b> 45 min drill</span>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:1.15rem">1. Clarify — Questions I'd Ask (before designing)</h2>
+      <table>
+        <thead><tr><th style="width:5%">#</th><th>Question</th><th>Why it matters</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>What fraud type? (payment transaction, account takeover, promo abuse, merchant fraud)</td><td>Different signals, models, and SLAs</td></tr>
+          <tr><td>2</td><td>What is peak QPS and average transaction volume?</td><td>Sizing the serving infrastructure</td></tr>
+          <tr><td>3</td><td>What is the latency SLA? (p50 / p99)</td><td>Payment authorization can't wait; drives architecture</td></tr>
+          <tr><td>4</td><td>What data is available? (user, device, location, merchant, transaction history, past chargebacks)</td><td>Feature set and cold-start strategy</td></tr>
+          <tr><td>5</td><td>What is the cost of a false positive vs false negative?</td><td>Precision/recall tuning and business logic</td></tr>
+          <tr><td>6</td><td>Is this for fintech, e-commerce, or banking?</td><td>Regulatory context (PCI-DSS, explainability, residency)</td></tr>
+          <tr><td>7</td><td>What is the current fraud detection approach? (rules-only? nothing?)</td><td>Migration path and baseline for comparison</td></tr>
+          <tr><td>8</td><td>Team size and ML/DSE skills?</td><td>Build vs buy and model complexity ceiling</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:1.15rem">2. NFRs — Quantified</h2>
+      <table>
+        <thead><tr><th style="width:25%">NFR</th><th style="width:40%">Target</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Latency</td><td>p99 < 200 ms end-to-end</td><td>Transaction authorization timeout</td></tr>
+          <tr><td>Availability</td><td>99.99%</td><td>Payments cannot be down</td></tr>
+          <tr><td>Throughput</td><td>5,000 QPS peak</td><td>Black Friday / sale traffic</td></tr>
+          <tr><td>Feature freshness</td><td>&lt; 60 seconds for velocity features</td><td>Fraudsters move fast</td></tr>
+          <tr><td>Cost</td><td>&lt; $5K / month at MVP scale</td><td>Startup budget</td></tr>
+          <tr><td>Detection recall</td><td>&gt; 85% of fraud dollars caught</td><td>Business loss</td></tr>
+          <tr><td>Precision</td><td>&gt; 60% of flags are true fraud</td><td>False positives annoy customers</td></tr>
+          <tr><td>Explainability</td><td>Reason codes for every declined txn</td><td>Customer support + compliance</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:1.15rem">3. Choose Approach</h2>
+      <table>
+        <thead><tr><th>Decision</th><th>Option A</th><th>Option B</th><th>Chose</th><th>Because</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Model type</td>
+            <td>Rules-only</td>
+            <td>Gradient Boosting (XGBoost/LightGBM) + rules</td>
+            <td class="chose">Hybrid (Model + Rules)</td>
+            <td>Rules catch known patterns instantly; model catches novel patterns. Pure model too slow to explain; pure rules miss new fraud types.</td>
+          </tr>
+          <tr>
+            <td>Serving</td>
+            <td>Batch scoring nightly</td>
+            <td>Real-time online inference</td>
+            <td class="chose">Real-time</td>
+            <td>Fraud happens at transaction time; batch is too late.</td>
+          </tr>
+          <tr>
+            <td>Build vs buy</td>
+            <td>Build custom scoring</td>
+            <td>Buy Stripe Radar / Sift / Forter</td>
+            <td class="chose">Build model, buy managed feature store (optional)</td>
+            <td>Fraud patterns are domain-specific; we have DS team. Managed feature store saves ops; model is our IP.</td>
+          </tr>
+          <tr>
+            <td>Data store</td>
+            <td>Postgres for features</td>
+            <td>Redis / DynamoDB / Feature Store</td>
+            <td class="chose">Redis for hot features + Postgres for history</td>
+            <td>Sub-millisecond feature lookup at inference time.</td>
+          </tr>
+          <tr>
+            <td colspan="4">What we don't build in v1</td>
+            <td class="chose">LLM-based fraud narrative, real-time graph ML, dark web monitoring</td>
+          </tr>
+          <tr>
+            <td colspan="5">Because: Over-engineered for v1; add later if recall needs improvement.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:1.15rem">4. Components &amp; Data Flow</h2>
+      <pre>[ Client / POS / App ] → [ API Gateway / Auth ] → [ Ingestion (Kafka / Kinesis) ]
+                                                           ↓
+                                                [ Stream Processing (Flink / Spark Streaming) ]
+                                                           ↓
+                                                [ Feature Store (Redis hot store) ]
+                                                           ↓
+                                                [ Rules Engine (known fraud patterns) ]
+                                                           ↓
+                                                [ Model Server (XGBoost / Triton / FastAPI) ]
+                                                           ↓
+                                                [ Scoring Aggregator (Model + Rules) ]
+                                                           ↓
+                                                [ Decision: Approve / Review / Decline ] → [ User ]
+                                                           ↓
+                                                [ Feedback: Chargebacks, Manual Review Labels ] → [ Batch Retraining ]
+                                                           ↓
+                                                [ Monitoring: Drift, FP/FN, Latency ]</pre>
+      <ul>
+        <li><b>Ingestion:</b> Kafka topic for raw transaction events (auth requests)</li>
+        <li><b>Stream Processing:</b> Flink/Spark Streaming computes real-time features — velocity (txns in last 1h/24h by user/device/merchant), geo mismatch, new device flag</li>
+        <li><b>Feature Store:</b> Redis cluster for sub-ms lookup of hot features; Postgres for historical user/merchant profiles</li>
+        <li><b>Rules Engine:</b> Lightweight rule checks — velocity spikes, blocked countries, high-risk MCC codes, velocity on new card</li>
+        <li><b>Model Server:</b> XGBoost/LightGBM model loaded in memory; served via Triton Inference Server or custom FastAPI with GPU/CPU batching</li>
+        <li><b>Scoring Aggregator:</b> Weighted combination of rules score + model probability; outputs final risk score + reason codes</li>
+        <li><b>Decision Service:</b> Apply business thresholds — auto-approve, auto-decline, or send to manual review queue</li>
+        <li><b>Feedback Loop:</b> Chargeback webhooks + manual review outcomes stored in data warehouse; weekly batch retraining</li>
+        <li><b>Monitoring:</b> Drift detection on input features, false positive/negative rates, p99 latency dashboard</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:1.15rem">5. Trade-offs — Name at Least 3</h2>
+      <table>
+        <thead><tr><th>Decision</th><th>Chose</th><th>Rejected</th><th>Because (cost vs benefit)</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Model type</td>
+            <td class="chose">XGBoost + rules</td>
+            <td>Deep Learning (DNN / Transformer)</td>
+            <td>XGBoost gives sub-10ms inference, feature importance (explainability), and works well on tabular transaction data. DL is slower, harder to explain, and overkill for structured tabular fraud data.</td>
+          </tr>
+          <tr>
+            <td>Features</td>
+            <td class="chose">Streaming (Flink) + batch profile</td>
+            <td>Pure batch precomputation</td>
+            <td>Streaming catches fraud within minutes; batch is cheaper but stale. Hybrid keeps cost low (batch for user profile) while keeping velocity fresh.</td>
+          </tr>
+          <tr>
+            <td>Build vs buy</td>
+            <td class="chose">Build scoring model</td>
+            <td>Buy Stripe Radar / Sift</td>
+            <td>Building gives us IP tailored to our merchant mix and data. Buying is faster but expensive per-transaction and black-box (hard to tune recall for our business).</td>
+          </tr>
+          <tr>
+            <td>Serving</td>
+            <td class="chose">Single model endpoint</td>
+            <td>Ensemble of multiple models</td>
+            <td>Single model keeps latency predictable and ops simple. Ensemble adds accuracy but complexity and latency risk at 5k QPS.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="golden"><b>Golden rule check:</b> Every "chose" names what was given up (DL accuracy → explainability/latency; pure batch → freshness; buying → cost control/IP).</div>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:1.15rem">6. Risks &amp; Failure Modes</h2>
+      <ul>
+        <li><b>At scale:</b> Redis feature store becomes hotspot at 5k QPS → shard by user_id, add read replicas, or move hot keys to local in-memory cache.</li>
+        <li><b>Cold start:</b> New users/merchants have no history → fall back to device-level rules, default risk score, and manual review queue for first N transactions.</li>
+        <li><b>Silent failure:</b> Concept drift — fraudsters change tactics, model recall drops silently → monitor chargeback rate and feature distribution drift; alert if recall < threshold for 3 days; trigger retraining.</li>
+        <li><b>False positives:</b> Legitimate transactions declined → customers churn, support tickets spike → tune threshold per merchant segment, provide appeal/manual review path.</li>
+        <li><b>Adversarial probing:</b> Fraudsters send small transactions to test boundaries → rate-limit per device/IP, monitor velocity anomalies.</li>
+        <li><b>Data quality:</b> Missing device_id or geo at inference → default to "unknown" feature bucket, downgrade confidence, route to manual review.</li>
+        <li><b>Compliance:</b> PCI-DSS scope, data residency (EU transactions stay in EU), right to explanation → tokenize PAN, regional deployment, store reason codes.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:1.15rem">7. Decision — One Paragraph</h2>
+      <blockquote>
+        <b>v1:</b> Build a hybrid real-time fraud detection system: transaction events ingested via Kafka, real-time velocity features computed with Flink into a Redis feature store, scored by an XGBoost model combined with a lightweight rules engine via a scoring aggregator, and routed to approve/review/decline decisions. Feedback from chargebacks and manual review labels feeds a weekly batch retraining pipeline. <b>Biggest accepted risk:</b> Cold-start for new users/merchants with no history — mitigated by default risk scoring and manual review. <b>First validation:</b> Run in shadow mode (score but don't block) for 2–4 weeks against current rules-only baseline; measure lift in fraud dollars caught and false positive rate before enabling auto-decline.
+      </blockquote>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:1.15rem">Interview Cheat Phrases (for this design)</h2>
+      <ul>
+        <li>"Given the team has data scientists but limited ML ops, I'd build the model in-house but use a managed feature store to reduce ops overhead."</li>
+        <li>"The trade-off here is recall vs precision — I'd tune for higher recall because fraud dollars lost are more expensive than a few annoyed customers."</li>
+        <li>"p99 latency &lt; 200 ms is non-negotiable; that's why I chose XGBoost over a deep ensemble."</li>
+        <li>"If we had more time, I'd add graph ML to detect fraud rings sharing devices or addresses."</li>
+        <li>"The biggest risk is concept drift; I'd monitor chargeback rates and retrain weekly."</li>
+      </ul>
+    </div>
+
+    <div class="callout"><b>Next:</b> Fill this same template for "Design a recommendation engine" or "Design enterprise RAG" in your Week 1–2 drills.</div>
+  </section>
+</div>
+
+<footer>
+  AI Technical Architect — 8-Week Prep · Fraud Detection Design · Dec 2026
+</footer>
+
+<script>
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('themeBtn');
+  const savedTheme = localStorage.getItem('aia-theme');
+  if (savedTheme) root.setAttribute('data-theme', savedTheme);
+  else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) root.setAttribute('data-theme', 'dark');
+  themeBtn.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('aia-theme', next);
+  });
+
+  const navDrop = document.getElementById('navDrop');
+  const navDropBtn = document.getElementById('navDropBtn');
+  if (navDrop && navDropBtn) {
+    navDropBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = navDrop.classList.toggle('open');
+      navDropBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('click', () => {
+      navDrop.classList.remove('open');
+      navDropBtn.setAttribute('aria-expanded', 'false');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        navDrop.classList.remove('open');
+        navDropBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+</script>
+</body>
+</html>
