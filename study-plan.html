@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Study Plan & Week 1 Kit — AI Architect Prep</title>
-<meta name="description" content="8-week AI Technical Architect interview plan with week-by-week chapter map, Week 1 starter kit, glossary, question bank, and readiness scorecard." />
+<meta name="description" content="12-week AI Technical Architect interview plan: 8 weeks of study, then 4 weeks of mocks and applications. Week-by-week chapter map, Week 1 starter kit, glossary, question bank and readiness scorecard." />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <style>
   :root{
@@ -140,6 +140,12 @@
   .tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.4rem}
   .tag{font-size:.7rem;padding:.16rem .5rem;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-weight:600}
   .tag.amber{background:var(--accent-2-soft);color:var(--accent-2)}
+  .phase-label{display:flex;justify-content:space-between;align-items:baseline;gap:.75rem;flex-wrap:wrap;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700;margin:1.5rem 0 .7rem;padding-bottom:.4rem;border-bottom:1px solid var(--line)}
+  .phase-label span{font-weight:600;letter-spacing:.04em;color:var(--accent)}
+  .week-check h4{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin:0 0 .4rem}
+  .week-check .checklist li{padding:.32rem 0}
+  .week-check .checklist label{font-size:.88rem}
+  .week-check.done{border-color:color-mix(in srgb,var(--accent) 45%, transparent)}
 
   /* Glossary */
   .search-wrap{position:relative;margin-bottom:1rem}
@@ -209,10 +215,10 @@
   <div class="top-inner">
     <div class="brand">
       <span class="dot" aria-hidden="true"></span>
-      <span>AI Architect Prep<small>8-week interview plan</small></span>
+      <span>AI Architect Prep<small>12-week interview plan</small></span>
     </div>
     <div class="spacer"></div>
-    <span class="progress-mini" id="progressMini">0/12 done</span>
+    <span class="progress-mini" id="progressMini">Ready 0/8 · Weeks 0/12</span>
     <a href="index.html" class="icon-btn" title="Back to hub">↩</a>
     <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">◐</button>
     <button class="icon-btn" onclick="window.print()" title="Print / Save as PDF" aria-label="Print">⤓</button>
@@ -242,7 +248,7 @@
     <div class="side-label">On this page</div>
     <a href="#overview" class="active">Overview</a>
     <a href="#what">What it tests</a>
-    <a href="#plan">8-Week Plan</a>
+    <a href="#plan">12-Week Plan</a>
     <a href="#chapters">Chapter Map</a>
     <a href="#week1">Week 1 Kit</a>
     <a href="#glossary">Glossary</a>
@@ -256,15 +262,15 @@
 
     <!-- OVERVIEW -->
     <section id="overview">
-      <div class="eyebrow">Dec 7, 2026 → Jan 31, 2027</div>
-      <h1>AI Technical Architect in 8 Weeks</h1>
-      <p class="lede">From ML engineer / data scientist to architect who makes decisions under constraints. Interviews begin February 2027.</p>
+      <div class="eyebrow">Dec 7, 2026 → Feb 28, 2027</div>
+      <h1>AI Technical Architect in 12 Weeks</h1>
+      <p class="lede">From ML engineer / data scientist to architect who makes decisions under constraints. Eight weeks of study, four weeks of mocks and applications. Interviews begin end of February 2027.</p>
 
       <div class="chips">
         <span class="chip"><b>Profile:</b> ML Engineer / Data Scientist</span>
         <span class="chip"><b>Targets:</b> Big tech · Startups · Enterprise</span>
         <span class="chip"><b>Time:</b> 5–10 hrs / week</span>
-        <span class="chip"><b>Window:</b> 8 weeks</span>
+        <span class="chip"><b>Window:</b> 12 weeks · 8 study + 4 mock &amp; apply</span>
       </div>
 
       <div class="grid grid-3">
@@ -304,9 +310,11 @@
 
     <!-- PLAN -->
     <section id="plan">
-      <div class="eyebrow">The roadmap</div>
-      <h2>8-Week Plan</h2>
-      <p class="lede">Each week: read, drill, build, review. One written one-pager minimum.</p>
+      <div class="eyebrow">Two phases · 12 weeks</div>
+      <h2>12-Week Plan — Study, Then Mock &amp; Apply</h2>
+      <p class="lede">Weeks 1–8 build the skill. Weeks 9–12 are mock-and-apply, with interviews expected end of February. Each study week: read, drill, build, review — one written one-pager minimum.</p>
+
+      <div class="phase-label">Phase 1 · Build the foundation <span>Dec 7 → Jan 31</span></div>
 
       <div class="week"><div class="num">1<small>Dec 7–13</small></div><div>
         <h3>Architect mindset &amp; foundations</h3>
@@ -318,50 +326,80 @@
       <div class="week"><div class="num">2<small>Dec 14–20</small></div><div>
         <h3>System design method</h3>
         <div class="meta">Requirements → constraints → components → trade-offs → decision</div>
-        <ul><li>Read <i>ML System Design Interview</i> ch. 1–3</li><li>Drill: real-time fraud scoring; batch churn</li><li>Create your reusable one-page design template</li></ul>
-        <div class="tags"><span class="tag">Design template</span><span class="tag amber">2 written designs</span></div>
+        <ul><li>Read <i>ML System Design Interview</i> ch. 1–3</li><li>Drill: real-time fraud scoring; batch churn</li><li>Create your reusable one-page design template</li><li><b>30-min spoken mock</b> at the end of the week — no notes, out loud</li></ul>
+        <div class="tags"><span class="tag">Design template</span><span class="tag amber">2 written designs</span><span class="tag">Mock #1</span></div>
       </div></div>
 
       <div class="week"><div class="num">3<small>Dec 21–27</small></div><div>
         <h3>ML system design deep dive</h3>
-        <div class="meta">Feature stores · serving · drift · retraining</div>
-        <ul><li>Read <i>Designing Machine Learning Systems</i> (Huyen)</li><li>Drill: recommendation system; classification + drift monitoring</li><li>Write an "ML production readiness" checklist</li></ul>
+        <div class="meta">Data engineering · feature stores · deployment · monitoring</div>
+        <ul><li>Read <i>Designing ML Systems</i> ch. 3 (data engineering), 5 (features), 7 (deployment), 8 (drift &amp; monitoring), 10 (MLOps infra) — skim 4, 6, 9</li><li>Drill: recommendation system; classification + drift monitoring</li><li>Write an "ML production readiness" checklist</li></ul>
         <div class="tags"><span class="tag">Feature store</span><span class="tag">Drift</span><span class="tag">Registry</span></div>
       </div></div>
 
       <div class="week"><div class="num">4<small>Dec 28–Jan 3</small></div><div>
-        <h3>LLM / GenAI stack — part 1</h3>
-        <div class="meta">RAG · embeddings · prompting vs fine-tuning</div>
-        <ul><li>Read <i>AI Engineering</i> ch. 1–5 + one DL.AI short course</li><li>Drill: enterprise RAG over internal documents</li><li>Build tiny RAG demo + 20-question eval set</li></ul>
-        <div class="tags"><span class="tag">RAG</span><span class="tag">Vector DB</span><span class="tag">Eval</span></div>
+        <h3>RAG &amp; retrieval</h3>
+        <div class="meta">Chunking · embeddings · hybrid search · reranking · citations</div>
+        <ul><li>Read <i>AI Engineering</i> ch. 2 (foundation models), 5 (prompt engineering), 6 first half (RAG); skim ch. 1</li><li>Drill: enterprise RAG over internal documents with access control</li><li>Build a tiny RAG demo + 20-question eval set</li><li><b>30-min spoken mock</b> at the end of the week — no notes</li></ul>
+        <div class="tags"><span class="tag">RAG</span><span class="tag">Hybrid search</span><span class="tag">Reranking</span><span class="tag amber">Mock #2</span></div>
       </div></div>
 
       <div class="week"><div class="num">5<small>Jan 4–10</small></div><div>
-        <h3>LLM / GenAI stack — part 2</h3>
-        <div class="meta">Agents · guardrails · evals · observability</div>
-        <ul><li>Drill: agentic workflow with tools + escalation + audit</li><li>Add guardrails + tracing to your RAG demo</li><li>Defend "agent vs deterministic workflow"</li></ul>
-        <div class="tags"><span class="tag">Agents</span><span class="tag">Guardrails</span><span class="tag">LLM-as-judge</span></div>
+        <h3>Agents, tools &amp; MCP</h3>
+        <div class="meta">Tool use · planning · MCP · human-in-the-loop · tracing</div>
+        <ul><li>Read <i>AI Engineering</i> ch. 6 second half (agents) + ch. 10 (architecture); skim the MCP spec</li><li>Drill: support agent with tools, an MCP server, escalation + audit trail</li><li>Add guardrails + tracing to your RAG demo</li></ul>
+        <div class="tags"><span class="tag">Agents</span><span class="tag">MCP</span><span class="tag">HITL</span><span class="tag">Tracing</span></div>
       </div></div>
 
       <div class="week"><div class="num">6<small>Jan 11–17</small></div><div>
-        <h3>MLOps, platform, cost &amp; latency</h3>
-        <div class="meta">CI/CD · Kubernetes · serving · GPU economics</div>
-        <ul><li>Drill: multi-tenant AI platform with quotas &amp; cost attribution</li><li>Build a cost model (tokens × volume × price)</li><li>Estimate GPU capacity for a workload</li></ul>
-        <div class="tags"><span class="tag">vLLM/Triton</span><span class="tag">FinOps</span><span class="tag amber">Cost model</span></div>
+        <h3>Evaluation, security &amp; guardrails</h3>
+        <div class="meta">Eval sets · LLM-as-judge · prompt injection · OWASP LLM Top 10</div>
+        <ul><li>Read <i>AI Engineering</i> ch. 3 (eval methodology) + ch. 4 (evaluate AI systems); OWASP LLM Top 10</li><li>Drill: build an eval harness — offline set + LLM-as-judge + human spot checks</li><li>Threat-model prompt injection, data exfiltration and unsafe tool calls</li><li><b>30-min spoken mock</b> at the end of the week — no notes</li></ul>
+        <div class="tags"><span class="tag">LLM-as-judge</span><span class="tag">Red teaming</span><span class="tag">OWASP</span><span class="tag amber">Mock #3</span></div>
       </div></div>
 
       <div class="week"><div class="num">7<small>Jan 18–24</small></div><div>
-        <h3>Enterprise, governance &amp; communication</h3>
-        <div class="meta">Security · compliance · auditability · STAR stories</div>
-        <ul><li>Drill: regulated-industry GenAI deployment</li><li>Study company blogs / whitepapers</li><li>Craft 8–10 STAR stories</li></ul>
-        <div class="tags"><span class="tag">GDPR / EU AI Act</span><span class="tag">Governance</span><span class="tag">STAR</span></div>
+        <h3>Platform, MLOps, cost &amp; latency</h3>
+        <div class="meta">Serving · Kubernetes · GPU economics · multi-tenancy</div>
+        <ul><li>Read <i>Designing ML Systems</i> ch. 7 (deployment), 10 (MLOps infra), 11; <i>FSA</i> ch. 20; <i>AI Engineering</i> ch. 9 (inference optimization)</li><li>Drill: multi-tenant AI platform with quotas &amp; cost attribution</li><li>Build a cost model (tokens × volume × price) + GPU capacity estimate</li></ul>
+        <div class="tags"><span class="tag">vLLM/Triton</span><span class="tag">FinOps</span><span class="tag">Multi-tenancy</span><span class="tag amber">Cost model</span></div>
       </div></div>
 
       <div class="week"><div class="num">8<small>Jan 25–31</small></div><div>
-        <h3>Integration, mocks &amp; polish</h3>
-        <div class="meta">3–4 full mocks · weak-spot cleanup · company research</div>
-        <ul><li>Mock: ML design, LLM design, architecture/behavioral</li><li>Clear your Weak-Spot Log</li><li>Publish 1–2 design write-ups (blog/repo)</li></ul>
-        <div class="tags"><span class="tag">Mocks</span><span class="tag">Portfolio</span><span class="tag amber">Cheat sheet</span></div>
+        <h3>Enterprise, governance &amp; integration</h3>
+        <div class="meta">Security · compliance · auditability · STAR stories · 2 mocks</div>
+        <ul><li>Read <i>FSA</i> ch. 19, 21–24; <i>AI Engineering</i> ch. 10; <i>ML System Design Interview</i> ch. 11</li><li>Drill: regulated-industry GenAI deployment (healthcare or banking)</li><li>Craft 8–10 STAR stories, run 2 full mocks (ML + LLM), clear your Weak-Spot Log</li></ul>
+        <div class="tags"><span class="tag">GDPR / EU AI Act</span><span class="tag">Governance</span><span class="tag">STAR</span><span class="tag amber">Mocks #4–5</span></div>
+      </div></div>
+
+      <div class="phase-label">Phase 2 · Mock &amp; apply <span>Feb 1 → Feb 28</span></div>
+
+      <div class="week"><div class="num">9<small>Feb 1–7</small></div><div>
+        <h3>Mock &amp; apply — round 1</h3>
+        <div class="meta">3 mocks · resume rewrite · 5 target companies</div>
+        <ul><li>Run <b>3 mocks</b> this week: ML design, LLM design, behavioral — record and review each</li><li>Rewrite your resume around architecture outcomes and named trade-offs</li><li>Research 5 target companies: AI products, scale, interview loop, likely domain</li><li>Send first referral requests; apply to the 3 strongest fits</li></ul>
+        <div class="tags"><span class="tag amber">3 mocks</span><span class="tag">Resume</span><span class="tag">Referrals</span></div>
+      </div></div>
+
+      <div class="week"><div class="num">10<small>Feb 8–14</small></div><div>
+        <h3>Mock &amp; apply — round 2</h3>
+        <div class="meta">2–3 mocks · tailored applications · referrals</div>
+        <ul><li><b>2–3 mocks</b>, at least one with a stranger (interviewing.io / Pramp / Exponent)</li><li>Tailor one-page designs to each company's domain before applying</li><li>Follow up on referrals; apply to 3–5 more roles</li><li>Rehearse 10 STAR stories out loud, 2 minutes each</li></ul>
+        <div class="tags"><span class="tag amber">2–3 mocks</span><span class="tag">Applications</span><span class="tag">STAR</span></div>
+      </div></div>
+
+      <div class="week"><div class="num">11<small>Feb 15–21</small></div><div>
+        <h3>Mock &amp; apply — round 3</h3>
+        <div class="meta">2–3 timed mocks · weak-spot close · logistics</div>
+        <ul><li><b>2–3 mocks</b> under real timing: 45 min design + 5 min questions</li><li>Close every open item in the Weak-Spot Log; explicitly accept the rest</li><li>Prep logistics: video setup, whiteboard tool, time zones, travel</li><li>Deep-dive the 2 companies with interviews already scheduled</li></ul>
+        <div class="tags"><span class="tag amber">2–3 mocks</span><span class="tag">Weak-Spot Log</span><span class="tag">Logistics</span></div>
+      </div></div>
+
+      <div class="week"><div class="num">12<small>Feb 22–28</small></div><div>
+        <h3>Light final week</h3>
+        <div class="meta">One rehearsal · rest · no new material</div>
+        <ul><li>One 30-min light rehearsal of your two strongest designs — then stop</li><li>Re-read the cheat sheet and 3 STAR stories; no new books or courses</li><li>Prepare 3 questions per company and your fixed closing line</li><li>Protect sleep; interviews start end of February</li></ul>
+        <div class="tags"><span class="tag">Rest</span><span class="tag">Cheat sheet</span><span class="tag">Questions to ask</span></div>
       </div></div>
     </section>
 
@@ -369,7 +407,7 @@
     <section id="chapters">
       <div class="eyebrow">Exact reading</div>
       <h2>Chapter Map by Week</h2>
-      <p class="lede">Match chapters to each week's focus. Short on time? Read the free chapter summaries.</p>
+      <p class="lede">Exact chapters for weeks 1–8. Weeks 9–12 are review only — no new reading. Short on time? Read the free chapter summaries.</p>
 
       <div class="tbl-wrap">
         <table style="min-width:820px">
@@ -377,12 +415,13 @@
           <tbody>
             <tr><td><b>1</b></td><td>ch 1–7</td><td>—</td><td>—</td><td>—</td></tr>
             <tr><td><b>2</b></td><td>ch 8, 9, 18, 19, 21</td><td>ch 2</td><td>—</td><td>ch 1 + ch 2 (Visual Search)</td></tr>
-            <tr><td><b>3</b></td><td>—</td><td>ch 5–9 (skim 3–4)</td><td>—</td><td>ch 5 (Harmful Content) + ch 6 (Video Rec)</td></tr>
-            <tr><td><b>4</b></td><td>—</td><td>—</td><td>ch 1–5 + ch 6 (RAG half)</td><td>ch 9 (Similar Listings)</td></tr>
-            <tr><td><b>5</b></td><td>—</td><td>—</td><td>ch 6 (Agents) – 8</td><td>ch 10 (Personalized News Feed)</td></tr>
-            <tr><td><b>6</b></td><td>ch 20</td><td>ch 7, 10</td><td>ch 9</td><td>ch 7 (Event Rec) + ch 8 (Ad Click)</td></tr>
-            <tr><td><b>7</b></td><td>ch 19–24</td><td>ch 11</td><td>ch 10</td><td>ch 11 (People You May Know)</td></tr>
-            <tr><td><b>8</b></td><td>revisit 19–20</td><td>revisit 8</td><td>revisit 3–4, 10</td><td>all (mock)</td></tr>
+            <tr><td><b>3</b></td><td>—</td><td>ch 3, 5, 7, 8, 10 (skim 4, 6, 9)</td><td>—</td><td>ch 5 (Harmful Content) + ch 6 (Video Rec)</td></tr>
+            <tr><td><b>4</b></td><td>—</td><td>—</td><td>ch 2, 5, 6 (RAG half)</td><td>ch 9 (Similar Listings)</td></tr>
+            <tr><td><b>5</b></td><td>—</td><td>—</td><td>ch 6 (agents half), 10</td><td>ch 10 (Personalized News Feed)</td></tr>
+            <tr><td><b>6</b></td><td>ch 20</td><td>—</td><td>ch 3, 4</td><td>ch 7 (Event Rec) + ch 8 (Ad Click)</td></tr>
+            <tr><td><b>7</b></td><td>—</td><td>ch 7, 10, 11</td><td>ch 9</td><td>ch 11 (People You May Know)</td></tr>
+            <tr><td><b>8</b></td><td>ch 19, 21–24</td><td>—</td><td>ch 10</td><td>all (mock)</td></tr>
+            <tr><td><b>9–12</b></td><td colspan="4">No new chapters — company research, mocks, resume and referrals. Re-read your own notes and designs only.</td></tr>
           </tbody>
         </table>
       </div>
@@ -399,7 +438,7 @@
         </div>
         <div class="card">
           <h3>Why this order</h3>
-          <p style="font-size:.9rem;color:var(--muted);margin:0">Weeks 1–2 build the architect lens (characteristics, decisions, styles) · Week 3 is the production-ML core · Weeks 4–5 are the LLM stack · Week 6 is ops &amp; cost · Week 7 is governance &amp; soft skills · Week 8 is recall only.</p>
+          <p style="font-size:.9rem;color:var(--muted);margin:0">Weeks 1–2 build the architect lens · Week 3 is the production-ML core · Week 4 is RAG · Week 5 is agents &amp; MCP · Week 6 is evaluation &amp; security · Week 7 is platform, cost &amp; MLOps · Week 8 is governance, integration and mocks · Weeks 9–12 are mock-and-apply.</p>
         </div>
       </div>
     </section>
@@ -479,7 +518,7 @@
     <!-- GLOSSARY -->
     <section id="glossary">
       <div class="eyebrow">Week 1 · vocabulary</div>
-      <h2>Glossary — 30 terms</h2>
+      <h2>Glossary — 36 terms</h2>
       <p class="lede">For each term, write: <i>"In a design, this shows up when ______."</i> That sentence is what you'll say in the room.</p>
 
       <div class="search-wrap">
@@ -531,7 +570,7 @@
         </div>
 
         <div class="gloss-group">
-          <h4>Platform &amp; cost (Week 6)</h4>
+          <h4>Platform &amp; cost (Week 7)</h4>
           <div class="term" data-k="multi-tenancy isolation customers"><b>Multi-tenancy</b> — one system serving many customers with isolation. <span class="why">Drives isolation, quotas, cost attribution.</span></div>
           <div class="term" data-k="autoscaling gpu capacity"><b>Autoscaling</b> — add/remove capacity with load; tricky with GPUs. <span class="why">Cost vs cold-start trade-off.</span></div>
           <div class="term" data-k="finops cost accountability"><b>FinOps</b> — financial accountability for cloud spend. <span class="why">Makes AI economics defensible.</span></div>
@@ -752,33 +791,98 @@
 
     <!-- PROGRESS -->
     <section id="progress">
-      <div class="eyebrow">Readiness scorecard</div>
-      <h2>Progress — target by Jan 31</h2>
-      <p class="lede">Tick items as you go. Saved on this device.</p>
+      <div class="eyebrow">Two separate trackers</div>
+      <h2>Progress — weekly tasks and readiness</h2>
+      <p class="lede">Weekly checklists track what you did. The readiness scorecard tracks what you can do by Jan 31. Both save only on this device.</p>
+
+      <h3>Readiness scorecard — target by Jan 31</h3>
+      <p style="font-size:.9rem;color:var(--muted);margin-top:-.4rem">End-of-core-study outcomes, not weekly tasks. If these are true, you are ready to interview.</p>
       <div class="card">
         <ul class="checklist" id="scorecard">
-          <li><input type="checkbox" id="p1"><label for="p1">6+ written one-page designs across ML, LLM, platform, governance</label></li>
+          <li><input type="checkbox" id="p1"><label for="p1">6+ written one-page designs across ML, RAG, agents, platform, governance</label></li>
           <li><input type="checkbox" id="p2"><label for="p2">5 designs deliverable in 45 min with named trade-offs</label></li>
           <li><input type="checkbox" id="p3"><label for="p3">Can estimate cost &amp; GPU capacity within 2×</label></li>
-          <li><input type="checkbox" id="p4"><label for="p4">10 STAR stories rehearsed</label></li>
+          <li><input type="checkbox" id="p4"><label for="p4">10 STAR stories rehearsed out loud</label></li>
           <li><input type="checkbox" id="p5"><label for="p5">1 hyperscaler mapped end-to-end for AI workloads</label></li>
           <li><input type="checkbox" id="p6"><label for="p6">30+ question-bank entries with structured answers</label></li>
-          <li><input type="checkbox" id="p7"><label for="p7">3+ full mocks completed and reviewed</label></li>
+          <li><input type="checkbox" id="p7"><label for="p7">5 mocks done by Jan 31 — weeks 2, 4, 6 (30-min) + 2 full in week 8</label></li>
           <li><input type="checkbox" id="p8"><label for="p8">Weak-Spot Log empty or explicitly accepted</label></li>
-          <li><input type="checkbox" id="p9"><label for="p9">Week 1 Role Map read</label></li>
-          <li><input type="checkbox" id="p10"><label for="p10">Week 1 glossary studied</label></li>
-          <li><input type="checkbox" id="p11"><label for="p11">Week 1 design prompt attempted</label></li>
-          <li><input type="checkbox" id="p12"><label for="p12">Hyperscaler chosen (AWS / Azure / GCP)</label></li>
         </ul>
       </div>
-      <div class="callout" style="margin-top:1rem"><b>Interview-week routine:</b> night before, re-read your cheat sheet + 2 designs, not new material. In the room: clarify first, state assumptions, design top-down, name trade-offs aloud, reserve 5 min for failure modes. End with: "Given more time I'd validate X by doing Y."</div>
+
+      <h3 style="margin-top:1.7rem">Week-by-week checklists</h3>
+      <p style="font-size:.9rem;color:var(--muted);margin-top:-.4rem">Tick items as you finish each week. A week counts as done when all its items are ticked.</p>
+      <div class="grid grid-2">
+        <div class="card week-check"><h4>Week 1 · Foundations</h4><ul class="checklist">
+          <li><input type="checkbox" id="w1a"><label for="w1a">Role map written</label></li>
+          <li><input type="checkbox" id="w1b"><label for="w1b">30-term glossary studied</label></li>
+          <li><input type="checkbox" id="w1c"><label for="w1c">Hyperscaler chosen and AI services mapped</label></li>
+        </ul></div>
+        <div class="card week-check"><h4>Week 2 · Design method</h4><ul class="checklist">
+          <li><input type="checkbox" id="w2a"><label for="w2a">One-page design template created</label></li>
+          <li><input type="checkbox" id="w2b"><label for="w2b">2 written designs completed</label></li>
+          <li><input type="checkbox" id="w2c"><label for="w2c">30-min spoken mock done + notes logged</label></li>
+        </ul></div>
+        <div class="card week-check"><h4>Week 3 · ML deep dive</h4><ul class="checklist">
+          <li><input type="checkbox" id="w3a"><label for="w3a">DMLS ch 3, 5, 7, 8, 10 read</label></li>
+          <li><input type="checkbox" id="w3b"><label for="w3b">Recommendation + drift design written</label></li>
+          <li><input type="checkbox" id="w3c"><label for="w3c">ML production-readiness checklist written</label></li>
+        </ul></div>
+        <div class="card week-check"><h4>Week 4 · RAG</h4><ul class="checklist">
+          <li><input type="checkbox" id="w4a"><label for="w4a">RAG chapters read + demo built</label></li>
+          <li><input type="checkbox" id="w4b"><label for="w4b">20-question eval set created</label></li>
+          <li><input type="checkbox" id="w4c"><label for="w4c">30-min spoken mock done + notes logged</label></li>
+        </ul></div>
+        <div class="card week-check"><h4>Week 5 · Agents &amp; MCP</h4><ul class="checklist">
+          <li><input type="checkbox" id="w5a"><label for="w5a">Agent + MCP drill completed</label></li>
+          <li><input type="checkbox" id="w5b"><label for="w5b">Guardrails + tracing added</label></li>
+          <li><input type="checkbox" id="w5c"><label for="w5c">"Agent vs deterministic workflow" answer rehearsed</label></li>
+        </ul></div>
+        <div class="card week-check"><h4>Week 6 · Eval &amp; security</h4><ul class="checklist">
+          <li><input type="checkbox" id="w6a"><label for="w6a">Eval harness built</label></li>
+          <li><input type="checkbox" id="w6b"><label for="w6b">Prompt-injection threat model written</label></li>
+          <li><input type="checkbox" id="w6c"><label for="w6c">30-min spoken mock done + notes logged</label></li>
+        </ul></div>
+        <div class="card week-check"><h4>Week 7 · Platform &amp; cost</h4><ul class="checklist">
+          <li><input type="checkbox" id="w7a"><label for="w7a">Multi-tenant platform drill completed</label></li>
+          <li><input type="checkbox" id="w7b"><label for="w7b">Cost model + GPU capacity estimate built</label></li>
+          <li><input type="checkbox" id="w7c"><label for="w7c">Capacity answer within 2× rehearsed</label></li>
+        </ul></div>
+        <div class="card week-check"><h4>Week 8 · Governance &amp; mocks</h4><ul class="checklist">
+          <li><input type="checkbox" id="w8a"><label for="w8a">Regulated-industry GenAI drill completed</label></li>
+          <li><input type="checkbox" id="w8b"><label for="w8b">8–10 STAR stories written</label></li>
+          <li><input type="checkbox" id="w8c"><label for="w8c">2 full mocks + Weak-Spot Log cleanup</label></li>
+        </ul></div>
+        <div class="card week-check"><h4>Week 9 · Apply round 1</h4><ul class="checklist">
+          <li><input type="checkbox" id="w9a"><label for="w9a">3 mocks completed and reviewed</label></li>
+          <li><input type="checkbox" id="w9b"><label for="w9b">Resume rewritten around architecture outcomes</label></li>
+          <li><input type="checkbox" id="w9c"><label for="w9c">5 companies researched + first applications/referrals</label></li>
+        </ul></div>
+        <div class="card week-check"><h4>Week 10 · Apply round 2</h4><ul class="checklist">
+          <li><input type="checkbox" id="w10a"><label for="w10a">2–3 mocks completed, one external</label></li>
+          <li><input type="checkbox" id="w10b"><label for="w10b">3–5 tailored applications sent</label></li>
+          <li><input type="checkbox" id="w10c"><label for="w10c">10 STAR stories rehearsed out loud</label></li>
+        </ul></div>
+        <div class="card week-check"><h4>Week 11 · Apply round 3</h4><ul class="checklist">
+          <li><input type="checkbox" id="w11a"><label for="w11a">2–3 timed mocks completed</label></li>
+          <li><input type="checkbox" id="w11b"><label for="w11b">Weak-Spot Log closed or accepted</label></li>
+          <li><input type="checkbox" id="w11c"><label for="w11c">Logistics sorted + 2 company deep dives</label></li>
+        </ul></div>
+        <div class="card week-check"><h4>Week 12 · Light final week</h4><ul class="checklist">
+          <li><input type="checkbox" id="w12a"><label for="w12a">One light rehearsal only</label></li>
+          <li><input type="checkbox" id="w12b"><label for="w12b">Cheat sheet + 3 questions per company ready</label></li>
+          <li><input type="checkbox" id="w12c"><label for="w12c">Sleep and rest protected</label></li>
+        </ul></div>
+      </div>
+
+      <div class="callout" style="margin-top:1.2rem"><b>Interview-week routine:</b> night before, re-read your cheat sheet + 2 designs, not new material. In the room: <b>ask clarifying questions for the first 3–5 minutes, even if the prompt seems clear</b> — goals, users, scale, latency, data, constraints. Then state assumptions, design top-down, name trade-offs aloud, reserve 5 min for failure modes. Close every design with the same line: <b>"The biggest risk is X, and the first thing I'd validate is Y."</b></div>
     </section>
 
   </main>
 </div>
 
 <footer>
-  AI Technical Architect — 8-Week Prep · Study Plan · Dec 2026
+  AI Technical Architect — 12-Week Prep · Study Plan · Dec 2026 – Feb 2027
 </footer>
 
 <script>
@@ -817,21 +921,27 @@
     });
   }
 
-  // Scorecard persistence
-  const boxes = Array.from(document.querySelectorAll('#scorecard input[type=checkbox]'));
+  // Progress persistence: readiness scorecard + per-week checklists
+  const allBoxes = Array.from(document.querySelectorAll('.checklist input[type=checkbox]'));
+  const readyBoxes = Array.from(document.querySelectorAll('#scorecard input[type=checkbox]'));
+  const weekCards = Array.from(document.querySelectorAll('.week-check'));
   const mini = document.getElementById('progressMini');
   function updateMini() {
-    const done = boxes.filter(b => b.checked).length;
-    mini.textContent = done + '/' + boxes.length + ' done';
+    const ready = readyBoxes.filter(b => b.checked).length;
+    const weeks = weekCards.filter(c => Array.from(c.querySelectorAll('input')).every(b => b.checked)).length;
+    mini.textContent = 'Ready ' + ready + '/' + readyBoxes.length + ' · Weeks ' + weeks + '/' + weekCards.length;
   }
-  boxes.forEach(b => {
+  allBoxes.forEach(b => {
     const key = 'aia-' + b.id;
     if (localStorage.getItem(key) === '1') b.checked = true;
     b.addEventListener('change', () => {
       localStorage.setItem(key, b.checked ? '1' : '0');
+      const card = b.closest('.week-check');
+      if (card) card.classList.toggle('done', Array.from(card.querySelectorAll('input')).every(x => x.checked));
       updateMini();
     });
   });
+  weekCards.forEach(c => c.classList.toggle('done', Array.from(c.querySelectorAll('input')).every(b => b.checked)));
   updateMini();
 
   // Active nav on scroll

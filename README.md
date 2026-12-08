@@ -1,6 +1,6 @@
 # AI Architect Prep — Study Site
 
-A single-file, self-contained study site for the 8-week AI Technical Architect interview plan.
+A self-contained static study site for the 12-week AI Technical Architect interview plan (8 weeks of study + 4 weeks of mocks and applications).
 
 - **No build step, no dependencies.** The site is plain `index.html` + a few static assets.
 - Works offline, on any phone/laptop/browser.
@@ -116,7 +116,7 @@ npx --yes vercel deploy --prod --yes
 | File | Purpose |
 |---|---|
 | `index.html` | Hub page — lists all study pages |
-| `study-plan.html` | 8-week plan, chapter map, Week 1 kit, glossary, question bank, scorecard |
+| `study-plan.html` | 12-week plan, chapter map, Week 1 kit, glossary, question bank, weekly checklists + readiness scorecard |
 | `book-notes.html` | Week 1 book notes (FSA ch 1–7) |
 | `design-template.html` | Reusable one-page system design template |
 | `fraud-detection.html` | Worked example: real-time fraud detection (under System Designs) |
