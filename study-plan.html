@@ -231,6 +231,7 @@
     <div class="nav-links">
       <a href="index.html">🏠 Hub</a>
       <a href="study-plan.html" class="active">Study Plan</a>
+      <a href="study-plan.html#progress">Progress</a>
       <a href="book-notes.html">Book Notes</a>
       <a href="design-template.html">Design Template</a>
       <div class="nav-drop" id="navDrop">
@@ -974,6 +975,36 @@
         navDrop.classList.remove('open');
         navDropBtn.setAttribute('aria-expanded', 'false');
       }
+    });
+  }
+  // Top nav: Progress shortcut (active state + instant jump on this page)
+  const topProgress = document.querySelector('.nav-links a[href="study-plan.html#progress"]');
+  const topStudy = document.querySelector('.nav-links a[href="study-plan.html"]');
+  const progressSection = document.getElementById('progress');
+  if (topProgress && topStudy && progressSection) {
+    const topSpy = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        topProgress.classList.toggle('active', e.isIntersecting);
+        topStudy.classList.toggle('active', !e.isIntersecting);
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    topSpy.observe(progressSection);
+
+    function jumpToProgress() {
+      document.documentElement.style.scrollBehavior = 'auto';
+      progressSection.scrollIntoView({ block: 'start' });
+      document.documentElement.style.scrollBehavior = '';
+      topProgress.classList.add('active');
+      topStudy.classList.remove('active');
+    }
+
+    if (location.hash === '#progress') jumpToProgress();
+    window.addEventListener('hashchange', () => { if (location.hash === '#progress') jumpToProgress(); });
+
+    topProgress.addEventListener('click', (e) => {
+      e.preventDefault();
+      jumpToProgress();
+      history.replaceState(null, '', '#progress');
     });
   }
 </script>

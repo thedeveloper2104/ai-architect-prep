@@ -28,10 +28,11 @@ site-content/
 **Navigation rule:** Every page carries the same sticky nav bar:
 
 ```
-🏠 Hub · Book Notes · Design Template · System Designs ▾ · [theme] [print]
+🏠 Hub · Study Plan · Progress · Book Notes · Design Template · System Designs ▾ · [theme] [print]
 ```
 
 - Non-design study pages (book notes, templates, cheatsheets) get a **top-level** nav link.
+- **Progress** is a top-level shortcut to `study-plan.html#progress` on every page; the readiness scorecard and weekly checklists live there.
 - System design write-ups (fraud detection, recommendation engine, RAG, etc.) go under the **System Designs** dropdown on *every* page.
 - The **side menu ("On this page")** lists only sections of the current page. Never put page links (Book Notes, Design Template, etc.) in it — those belong in the top nav. Every content page (Study Plan, Book Notes, Design Template, Fraud Detection) has one; add it to any new page the same way.
 - When adding a page, update the nav block in all existing HTML pages so they stay in sync.
