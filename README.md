@@ -4,7 +4,7 @@ A self-contained static study site for the 12-week AI Technical Architect interv
 
 - **No build step, no dependencies.** The site is plain `index.html` + a few static assets.
 - Works offline, on any phone/laptop/browser.
-- Dark mode, glossary search, progress checkboxes (per device), print-to-PDF.
+- Dark mode, glossary search, progress page with per-device checkboxes, print-to-PDF.
 
 ---
 
@@ -32,9 +32,9 @@ site-content/
 ```
 
 - Non-design study pages (book notes, templates, cheatsheets) get a **top-level** nav link.
-- **Progress** is a top-level shortcut to `study-plan.html#progress` on every page; the readiness scorecard and weekly checklists live there.
+- **Progress** is its own top-level page (`progress.html`) on every page; the readiness scorecard and weekly checklists live there, separate from the Study Plan.
 - System design write-ups (fraud detection, recommendation engine, RAG, etc.) go under the **System Designs** dropdown on *every* page.
-- The **side menu ("On this page")** lists only sections of the current page. Never put page links (Book Notes, Design Template, etc.) in it — those belong in the top nav. Every content page (Study Plan, Book Notes, Design Template, Fraud Detection) has one; add it to any new page the same way.
+- The **side menu ("On this page")** lists only sections of the current page. Never put page links (Book Notes, Design Template, etc.) in it — those belong in the top nav. Every content page (Study Plan, Progress, Book Notes, Design Template, Fraud Detection) has one; add it to any new page the same way.
 - When adding a page, update the nav block in all existing HTML pages so they stay in sync.
 
 This keeps source content version-controlled in Markdown while each topic stays a standalone, linkable page.
@@ -117,7 +117,8 @@ npx --yes vercel deploy --prod --yes
 | File | Purpose |
 |---|---|
 | `index.html` | Hub page — lists all study pages |
-| `study-plan.html` | 12-week plan, chapter map, Week 1 kit, glossary, question bank, weekly checklists + readiness scorecard |
+| `study-plan.html` | 12-week plan, chapter map, Week 1 kit, glossary, per-week question bank, per-week resources |
+| `progress.html` | Readiness scorecard + 12 weekly checklists (saved per device) |
 | `book-notes.html` | Week 1 book notes (FSA ch 1–7) |
 | `design-template.html` | Reusable one-page system design template |
 | `fraud-detection.html` | Worked example: real-time fraud detection (under System Designs) |

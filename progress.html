@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Progress — Readiness & Weekly Checklists — AI Architect Prep</title>
+<meta name="description" content="Track readiness for the AI Technical Architect interview: 8-outcome scorecard and 12 weekly checklists. Saves only on this device." />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<style>
+  :root{
+    --bg:#faf9f7;
+    --surface:#ffffff;
+    --surface-2:#f4f2ee;
+    --ink:#1c1b19;
+    --muted:#6b6862;
+    --line:#e4e1da;
+    --accent:#0f766e;
+    --accent-soft:#e6f4f1;
+    --accent-2:#b45309;
+    --accent-2-soft:#fdf2e3;
+    --radius:14px;
+    --shadow:0 1px 2px rgba(28,27,25,.04),0 8px 24px rgba(28,27,25,.05);
+    --maxw:1080px;
+  }
+  html[data-theme="dark"]{
+    --bg:#141312;
+    --surface:#1d1c1a;
+    --surface-2:#26241f;
+    --ink:#f0eee9;
+    --muted:#a8a49c;
+    --line:#33312c;
+    --accent:#5eead4;
+    --accent-soft:#12332e;
+    --accent-2:#fbbf24;
+    --accent-2-soft:#3a2e14;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.6;-webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  h1,h2,h3,h4{line-height:1.25;letter-spacing:-.01em;margin:0 0 .5em}
+  h1{font-size:clamp(1.7rem,3.5vw,2.5rem)}
+  h2{font-size:clamp(1.35rem,2.5vw,1.7rem)}
+  h3{font-size:1.08rem}
+  p{margin:0 0 1em}
+  ul,ol{margin:0 0 1em;padding-left:1.25em}
+  li{margin:.25em 0}
+  code{background:var(--surface-2);padding:.1em .35em;border-radius:5px;font-size:.9em}
+
+  /* Header */
+  header.top{
+    position:relative;z-index:50;
+    background:color-mix(in srgb,var(--bg) 88%, transparent);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .top-inner{
+    max-width:var(--maxw);margin:0 auto;padding:.7rem 1.25rem;
+    display:flex;align-items:center;gap:1rem;
+  }
+  .brand{display:flex;align-items:center;gap:.6rem;font-weight:700;letter-spacing:-.02em}
+  .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+  .brand small{display:block;font-weight:500;color:var(--muted);font-size:.72rem;letter-spacing:0}
+  .spacer{flex:1}
+  .icon-btn{
+    border:1px solid var(--line);background:var(--surface);color:var(--ink);
+    width:38px;height:38px;border-radius:10px;cursor:pointer;font-size:1rem;
+    display:grid;place-items:center;transition:.15s;
+  }
+  .icon-btn:hover{background:var(--surface-2)}
+  .progress-mini{font-size:.75rem;color:var(--muted);white-space:nowrap}
+
+  /* Top navigation */
+  .site-nav{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:1px solid var(--line)}
+  .nav-inner{max-width:var(--maxw);margin:0 auto;padding:.5rem 1.25rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+  .nav-brand{font-weight:700;letter-spacing:-.02em;color:var(--ink);font-size:1rem;white-space:nowrap}
+  .nav-brand:hover{text-decoration:none}
+  .nav-links{display:flex;gap:.4rem;flex:1;flex-wrap:wrap;align-items:center}
+  .nav-links a,.nav-drop-btn{font-size:.88rem;padding:.45rem .8rem;border-radius:8px;color:var(--muted);white-space:nowrap;border:1px solid transparent;background:none;font-family:inherit;cursor:pointer}
+  .nav-links a:hover,.nav-drop-btn:hover{background:var(--surface-2);color:var(--ink);text-decoration:none}
+  .nav-links a.active,.nav-drop-btn.active{background:color-mix(in srgb,var(--accent) 12%, transparent);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%, transparent)}
+  .nav-drop{position:relative}
+  .nav-drop-btn{display:inline-flex;align-items:center;gap:.3rem}
+  .nav-drop-btn .caret{font-size:.7rem;transition:transform .15s;display:inline-block}
+  .nav-drop.open .nav-drop-btn .caret{transform:rotate(180deg)}
+  .submenu{display:none;position:absolute;top:calc(100% + .35rem);left:0;min-width:210px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:.35rem;z-index:60}
+  .nav-drop.open .submenu{display:block}
+  .submenu a{display:block;font-size:.88rem;padding:.5rem .6rem;border-radius:7px;color:var(--ink);border:none}
+  .submenu a:hover{background:var(--surface-2);color:var(--accent);text-decoration:none}
+  .submenu a.active{background:var(--accent-soft);color:var(--accent)}
+
+  /* Layout */
+  .layout{max-width:var(--maxw);margin:0 auto;padding:2.5rem 1.25rem 4rem;display:grid;grid-template-columns:220px 1fr;gap:2rem}
+  nav.side{position:sticky;top:70px;align-self:start;font-size:.9rem}
+  .side-label{font-size:.68rem;text-transform:uppercase;letter-spacing:.11em;color:var(--muted);font-weight:700;padding:0 .7rem .5rem}
+  nav.side a{display:block;padding:.45rem .7rem;border-radius:8px;color:var(--muted);border-left:2px solid transparent}
+  nav.side a:hover{background:var(--surface-2);color:var(--ink);text-decoration:none}
+  nav.side a.active{color:var(--accent);border-left-color:var(--accent);background:var(--accent-soft);font-weight:600}
+  main{min-width:0}
+
+  /* Sections */
+  section{margin-bottom:3rem;scroll-margin-top:80px}
+  .eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);font-weight:700;margin-bottom:.4rem}
+  .lede{color:var(--muted);font-size:1.05rem}
+
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem;box-shadow:var(--shadow)}
+  .grid{display:grid;gap:1rem}
+  .grid-2{grid-template-columns:repeat(2,1fr)}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0 1.25rem}
+  .chip{font-size:.8rem;padding:.3rem .7rem;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted)}
+  .chip b{color:var(--ink);font-weight:600}
+
+  table{width:100%;border-collapse:collapse;font-size:.92rem;margin:0 0 1rem}
+  th,td{text-align:left;padding:.6rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+  tr:last-child td{border-bottom:none}
+  .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+  .tbl-wrap table{margin:0;min-width:560px}
+  .tbl-wrap th{background:var(--surface-2)}
+
+  .weight-bar{height:6px;border-radius:999px;background:var(--surface-2);overflow:hidden;min-width:70px}
+  .weight-bar span{display:block;height:100%;background:var(--accent);border-radius:999px}
+
+  /* Week cards */
+  .week{display:grid;grid-template-columns:64px 1fr;gap:1rem;padding:1.1rem 1.25rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);margin-bottom:.8rem}
+  .week .num{font-weight:800;font-size:1.4rem;color:var(--accent);line-height:1;padding-top:.1rem}
+  .week .num small{display:block;font-size:.62rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:.25rem}
+  .week h3{margin-bottom:.2rem}
+  .week .meta{font-size:.78rem;color:var(--muted);margin-bottom:.5rem}
+  .week ul{margin:.2rem 0 .5rem;padding-left:1.1rem}
+  .week ul li{font-size:.9rem}
+  .tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.4rem}
+  .tag{font-size:.7rem;padding:.16rem .5rem;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-weight:600}
+  .tag.amber{background:var(--accent-2-soft);color:var(--accent-2)}
+  .phase-label{display:flex;justify-content:space-between;align-items:baseline;gap:.75rem;flex-wrap:wrap;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700;margin:1.5rem 0 .7rem;padding-bottom:.4rem;border-bottom:1px solid var(--line)}
+  .phase-label span{font-weight:600;letter-spacing:.04em;color:var(--accent)}
+  .week-check h4{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin:0 0 .4rem}
+  .week-check .checklist li{padding:.32rem 0}
+  .week-check .checklist label{font-size:.88rem}
+  .week-check.done{border-color:color-mix(in srgb,var(--accent) 45%, transparent)}
+  .res-line{font-size:.78rem;color:var(--muted);margin:.15rem 0 .35rem}
+  .res-line b{color:var(--ink);font-weight:600}
+
+  /* Per-week question bank */
+  .q-week{margin-bottom:1.6rem}
+  .q-head{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap;margin-bottom:.55rem;padding-bottom:.35rem;border-bottom:1px solid var(--line)}
+  .q-head h3{margin:0;font-size:1rem}
+  .q-badge{font-size:.68rem;font-weight:800;letter-spacing:.05em;color:var(--accent);background:var(--accent-soft);padding:.16rem .45rem;border-radius:6px}
+  .q-date{font-size:.72rem;color:var(--muted);margin-left:auto}
+  .q-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem}
+  .q-item{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.75rem .85rem}
+  .q-prompt{font-size:.86rem;font-weight:600;margin:0 0 .45rem;line-height:1.45}
+  .q-note{font-size:.76rem;color:var(--muted);margin:0 0 .22rem;line-height:1.45}
+  .q-note b{color:var(--ink);font-weight:600}
+
+  /* Glossary */
+  .search-wrap{position:relative;margin-bottom:1rem}
+  .search-wrap input{
+    width:100%;padding:.8rem 1rem .8rem 2.6rem;border-radius:12px;border:1px solid var(--line);
+    background:var(--surface);color:var(--ink);font-size:.95rem;outline:none;
+  }
+  .search-wrap input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .search-wrap .mag{position:absolute;left:.9rem;top:50%;transform:translateY(-50%);color:var(--muted)}
+  .gloss-group{margin-bottom:1.4rem}
+  .gloss-group h4{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:.6rem}
+  .term{padding:.55rem 0;border-bottom:1px dashed var(--line)}
+  .term:last-child{border-bottom:none}
+  .term b{font-weight:650}
+  .term .why{color:var(--muted);font-size:.88rem}
+  .no-results{color:var(--muted);font-size:.9rem;padding:1rem 0}
+
+  /* Prompt worksheet */
+  .prompt-box{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--radius);padding:1.1rem 1.25rem;margin-bottom:1.25rem}
+  .prompt-box .scenario{font-size:.95rem}
+  .blank{display:inline-block;min-width:180px;border-bottom:1.5px dotted var(--muted);height:1.2em;vertical-align:bottom}
+  .blanks p{font-size:.92rem;margin:.4rem 0}
+  details.self-check{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:0 1.1rem;margin-top:1rem}
+  details.self-check summary{cursor:pointer;padding:.9rem 0;font-weight:650}
+  details.self-check[open] summary{border-bottom:1px solid var(--line);margin-bottom:.8rem}
+
+  /* Checkboxes */
+  .checklist{list-style:none;padding:0;margin:0}
+  .checklist li{display:flex;gap:.65rem;align-items:flex-start;padding:.45rem 0;border-bottom:1px dashed var(--line)}
+  .checklist li:last-child{border-bottom:none}
+  .checklist input{margin-top:.35rem;width:17px;height:17px;accent-color:var(--accent);cursor:pointer;flex:none}
+  .checklist label{cursor:pointer;font-size:.93rem}
+  .checklist input:checked + label{color:var(--muted);text-decoration:line-through}
+
+  .callout{background:var(--accent-2-soft);border:1px solid color-mix(in srgb,var(--accent-2) 25%, transparent);border-radius:var(--radius);padding:.9rem 1.1rem;font-size:.9rem;margin:1rem 0}
+  .callout b{color:var(--accent-2)}
+
+  footer{max-width:var(--maxw);margin:0 auto;padding:2rem 1.25rem 3rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--line)}
+
+  /* Mobile */
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr;gap:1rem;padding-top:1rem}
+    nav.side{position:static;display:flex;gap:.4rem;overflow-x:auto;padding-bottom:.4rem;font-size:.82rem}
+    .side-label{display:none}
+    nav.side a{white-space:nowrap;border-left:none;border-bottom:2px solid transparent;border-radius:8px}
+    nav.side a.active{border-left:none;border-bottom-color:var(--accent)}
+    .grid-2,.grid-3{grid-template-columns:1fr}
+    .q-grid{grid-template-columns:1fr}
+    .brand small{display:none}
+  }
+  @media (max-width:520px){
+    .week{grid-template-columns:1fr}
+    .week .num{font-size:1.1rem}
+    .week .num small{display:inline;margin-left:.4rem}
+  }
+  @media print{
+    header.top,nav.side,.icon-btn,.progress-mini{display:none!important}
+    .layout{display:block;max-width:none;padding:0}
+    body{background:#fff;color:#000}
+    .card,.week,.prompt-box,.tbl-wrap{box-shadow:none;border-color:#ccc;break-inside:avoid}
+    section{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <span class="dot" aria-hidden="true"></span>
+      <span>AI Architect Prep<small>12-week interview plan</small></span>
+    </div>
+    <div class="spacer"></div>
+    <a href="progress.html" class="progress-mini" id="progressMini" title="Open progress">Ready 0/8 · Weeks 0/12</a>
+    <a href="index.html" class="icon-btn" title="Back to hub">↩</a>
+    <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">◐</button>
+    <button class="icon-btn" onclick="window.print()" title="Print / Save as PDF" aria-label="Print">⤓</button>
+  </div>
+</header>
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">AI Architect Prep</a>
+    <div class="nav-links">
+      <a href="index.html">🏠 Hub</a>
+      <a href="study-plan.html">Study Plan</a>
+      <a href="progress.html" class="active">Progress</a>
+      <a href="book-notes.html">Book Notes</a>
+      <a href="design-template.html">Design Template</a>
+      <div class="nav-drop" id="navDrop">
+        <button class="nav-drop-btn" id="navDropBtn" aria-expanded="false" aria-haspopup="true">System Designs <span class="caret">▾</span></button>
+        <div class="submenu" role="menu">
+          <a href="fraud-detection.html" role="menuitem">Fraud Detection</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="layout">
+  <nav class="side" id="sideNav">
+    <div class="side-label">On this page</div>
+    <a href="#readiness" class="active">Readiness scorecard</a>
+    <a href="#weeks">Weekly checklists</a>
+    <a href="#routine">Interview week routine</a>
+  </nav>
+
+  <main>
+
+    <section id="readiness">
+      <div class="eyebrow">Target by Jan 31, 2027</div>
+      <h1>Progress — readiness &amp; weekly checklists</h1>
+      <p class="lede">Weekly checklists track what you did. The readiness scorecard tracks what you can do by Jan 31. Both save only on this device.</p>
+
+      <h2>Readiness scorecard</h2>
+      <p style="font-size:.9rem;color:var(--muted);margin-top:-.4rem">End-of-core-study outcomes, not weekly tasks. If these are true, you are ready to interview.</p>
+      <div class="card">
+        <ul class="checklist" id="scorecard">
+          <li><input type="checkbox" id="p1"><label for="p1">6+ written one-page designs across ML, RAG, agents, platform, governance</label></li>
+          <li><input type="checkbox" id="p2"><label for="p2">5 designs deliverable in 45 min with named trade-offs</label></li>
+          <li><input type="checkbox" id="p3"><label for="p3">Can estimate cost &amp; GPU capacity within 2×</label></li>
+          <li><input type="checkbox" id="p4"><label for="p4">10 STAR stories rehearsed out loud</label></li>
+          <li><input type="checkbox" id="p5"><label for="p5">1 hyperscaler mapped end-to-end for AI workloads</label></li>
+          <li><input type="checkbox" id="p6"><label for="p6">30+ question-bank entries with structured answers</label></li>
+          <li><input type="checkbox" id="p7"><label for="p7">5 mocks done by Jan 31 — weeks 2, 4, 6 (30-min) + 2 full in week 8</label></li>
+          <li><input type="checkbox" id="p8"><label for="p8">Weak-Spot Log empty or explicitly accepted</label></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="weeks">
+      <div class="eyebrow">One card per week</div>
+      <h2>Week-by-week checklists</h2>
+      <p style="font-size:.9rem;color:var(--muted);margin-top:-.4rem">Tick items as you finish each week. A week counts as done when all its items are ticked. The top counter updates as you go.</p>
+      <div class="grid grid-2">
+        <div class="card week-check"><h4>Week 1 · Foundations</h4><ul class="checklist">
+          <li><input type="checkbox" id="w1a"><label for="w1a">Role map written</label></li>
+          <li><input type="checkbox" id="w1b"><label for="w1b">30-term glossary studied</label></li>
+          <li><input type="checkbox" id="w1c"><label for="w1c">Hyperscaler chosen and AI services mapped</label></li>
+        </ul></div>
+        <div class="card week-check"><h4>Week 2 · Design method</h4><ul class="checklist">
+          <li><input type="checkbox" id="w2a"><label for="w2a">One-page design template created</label></li>
+          <li><input type="checkbox" id="w2b"><label for="w2b">2 written designs completed</label></li>
+          <li><input type="checkbox" id="w2c"><label for="w2c">30-min spoken mock done + notes logged</label></li>
+        </ul></div>
+        <div class="card week-check"><h4>Week 3 · ML deep dive</h4><ul class="checklist">
+          <li><input type="checkbox" id="w3a"><label for="w3a">DMLS ch 3, 5, 7, 8, 10 read</label></li>
+          <li><input type="checkbox" id="w3b"><label for="w3b">Recommendation + drift design written</label></li>
+          <li><input type="checkbox" id="w3c"><label for="w3c">ML production-readiness checklist written</label></li>
+        </ul></div>
+        <div class="card week-check"><h4>Week 4 · RAG</h4><ul class="checklist">
+          <li><input type="checkbox" id="w4a"><label for="w4a">RAG chapters read + demo built</label></li>
+          <li><input type="checkbox" id="w4b"><label for="w4b">20-question eval set created</label></li>
+          <li><input type="checkbox" id="w4c"><label for="w4c">30-min spoken mock done + notes logged</label></li>
+        </ul></div>
+        <div class="card week-check"><h4>Week 5 · Agents &amp; MCP</h4><ul class="checklist">
+          <li><input type="checkbox" id="w5a"><label for="w5a">Agent + MCP drill completed</label></li>
+          <li><input type="checkbox" id="w5b"><label for="w5b">Guardrails + tracing added</label></li>
+          <li><input type="checkbox" id="w5c"><label for="w5c">"Agent vs deterministic workflow" answer rehearsed</label></li>
+        </ul></div>
+        <div class="card week-check"><h4>Week 6 · Eval &amp; security</h4><ul class="checklist">
+          <li><input type="checkbox" id="w6a"><label for="w6a">Eval harness built</label></li>
+          <li><input type="checkbox" id="w6b"><label for="w6b">Prompt-injection threat model written</label></li>
+          <li><input type="checkbox" id="w6c"><label for="w6c">30-min spoken mock done + notes logged</label></li>
+        </ul></div>
+        <div class="card week-check"><h4>Week 7 · Platform &amp; cost</h4><ul class="checklist">
+          <li><input type="checkbox" id="w7a"><label for="w7a">Multi-tenant platform drill completed</label></li>
+          <li><input type="checkbox" id="w7b"><label for="w7b">Cost model + GPU capacity estimate built</label></li>
+          <li><input type="checkbox" id="w7c"><label for="w7c">Capacity answer within 2× rehearsed</label></li>
+        </ul></div>
+        <div class="card week-check"><h4>Week 8 · Governance &amp; mocks</h4><ul class="checklist">
+          <li><input type="checkbox" id="w8a"><label for="w8a">Regulated-industry GenAI drill completed</label></li>
+          <li><input type="checkbox" id="w8b"><label for="w8b">8–10 STAR stories written</label></li>
+          <li><input type="checkbox" id="w8c"><label for="w8c">2 full mocks + Weak-Spot Log cleanup</label></li>
+        </ul></div>
+        <div class="card week-check"><h4>Week 9 · Apply round 1</h4><ul class="checklist">
+          <li><input type="checkbox" id="w9a"><label for="w9a">3 mocks completed and reviewed</label></li>
+          <li><input type="checkbox" id="w9b"><label for="w9b">Resume rewritten around architecture outcomes</label></li>
+          <li><input type="checkbox" id="w9c"><label for="w9c">5 companies researched + first applications/referrals</label></li>
+        </ul></div>
+        <div class="card week-check"><h4>Week 10 · Apply round 2</h4><ul class="checklist">
+          <li><input type="checkbox" id="w10a"><label for="w10a">2–3 mocks completed, one external</label></li>
+          <li><input type="checkbox" id="w10b"><label for="w10b">3–5 tailored applications sent</label></li>
+          <li><input type="checkbox" id="w10c"><label for="w10c">10 STAR stories rehearsed out loud</label></li>
+        </ul></div>
+        <div class="card week-check"><h4>Week 11 · Apply round 3</h4><ul class="checklist">
+          <li><input type="checkbox" id="w11a"><label for="w11a">2–3 timed mocks completed</label></li>
+          <li><input type="checkbox" id="w11b"><label for="w11b">Weak-Spot Log closed or accepted</label></li>
+          <li><input type="checkbox" id="w11c"><label for="w11c">Logistics sorted + 2 company deep dives</label></li>
+        </ul></div>
+        <div class="card week-check"><h4>Week 12 · Light final week</h4><ul class="checklist">
+          <li><input type="checkbox" id="w12a"><label for="w12a">One light rehearsal only</label></li>
+          <li><input type="checkbox" id="w12b"><label for="w12b">Cheat sheet + 3 questions per company ready</label></li>
+          <li><input type="checkbox" id="w12c"><label for="w12c">Sleep and rest protected</label></li>
+        </ul></div>
+      </div>
+      <p style="font-size:.82rem;color:var(--muted);margin-top:.9rem">Saved in this browser only. Clearing site data, using private mode, or switching devices resets the ticks.</p>
+    </section>
+
+    <section id="routine">
+      <div class="eyebrow">Final 48 hours</div>
+      <h2>Interview week routine</h2>
+      <div class="callout" style="margin-top:.2rem"><b>Night before:</b> re-read your cheat sheet + 2 designs, not new material. Sleep is part of the prep.</div>
+      <div class="callout"><b>In the room:</b> ask clarifying questions for the first 3–5 minutes, even if the prompt seems clear — goals, users, scale, latency, data, constraints. Then state assumptions, design top-down, name trade-offs aloud, and reserve 5 min for failure modes.</div>
+      <div class="callout"><b>Close every design the same way:</b> "The biggest risk is X, and the first thing I'd validate is Y."</div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  AI Technical Architect — 12-Week Prep · Progress · Dec 2026 – Feb 2027
+</footer>
+
+<script>
+  // Theme
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('themeBtn');
+  const savedTheme = localStorage.getItem('aia-theme');
+  if (savedTheme) root.setAttribute('data-theme', savedTheme);
+  else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) root.setAttribute('data-theme', 'dark');
+  themeBtn.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('aia-theme', next);
+  });
+
+  // Progress persistence: readiness scorecard + per-week checklists
+  const allBoxes = Array.from(document.querySelectorAll('.checklist input[type=checkbox]'));
+  const readyBoxes = Array.from(document.querySelectorAll('#scorecard input[type=checkbox]'));
+  const weekCards = Array.from(document.querySelectorAll('.week-check'));
+  const mini = document.getElementById('progressMini');
+  function updateMini() {
+    const ready = readyBoxes.filter(b => b.checked).length;
+    const weeks = weekCards.filter(c => Array.from(c.querySelectorAll('input')).every(b => b.checked)).length;
+    mini.textContent = 'Ready ' + ready + '/' + readyBoxes.length + ' · Weeks ' + weeks + '/' + weekCards.length;
+  }
+  allBoxes.forEach(b => {
+    const key = 'aia-' + b.id;
+    if (localStorage.getItem(key) === '1') b.checked = true;
+    b.addEventListener('change', () => {
+      localStorage.setItem(key, b.checked ? '1' : '0');
+      const card = b.closest('.week-check');
+      if (card) card.classList.toggle('done', Array.from(card.querySelectorAll('input')).every(x => x.checked));
+      updateMini();
+    });
+  });
+  weekCards.forEach(c => c.classList.toggle('done', Array.from(c.querySelectorAll('input')).every(b => b.checked)));
+  updateMini();
+
+  // Active nav on scroll
+  const sections = Array.from(document.querySelectorAll('main section[id]'));
+  const navLinks = Array.from(document.querySelectorAll('#sideNav a'));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  sections.forEach(s => io.observe(s));
+
+  // System Designs dropdown
+  const navDrop = document.getElementById('navDrop');
+  const navDropBtn = document.getElementById('navDropBtn');
+  if (navDrop && navDropBtn) {
+    navDropBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = navDrop.classList.toggle('open');
+      navDropBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('click', () => {
+      navDrop.classList.remove('open');
+      navDropBtn.setAttribute('aria-expanded', 'false');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        navDrop.classList.remove('open');
+        navDropBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+</script>
+</body>
+</html>
