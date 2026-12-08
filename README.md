@@ -117,7 +117,7 @@ npx --yes vercel deploy --prod --yes
 | File | Purpose |
 |---|---|
 | `index.html` | Hub page — lists all study pages |
-| `study-plan.html` | 12-week plan, chapter map, Week 1 kit, glossary, per-week question bank, per-week resources |
+| `study-plan.html` | 12-week plan, chapter map, Week 1 kit, glossary, estimation sheet, ADR/cloud/threat/influence drills, per-week question bank and resources |
 | `progress.html` | Readiness scorecard + 12 weekly checklists (saved per device) |
 | `book-notes.html` | Week 1 book notes (FSA ch 1–7) |
 | `design-template.html` | Reusable one-page system design template |
