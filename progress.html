@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Progress — Readiness & Weekly Checklists — AI Architect Prep</title>
-<meta name="description" content="Track readiness for the AI Technical Architect interview: 8-outcome scorecard and 12 weekly checklists. Saves only on this device." />
+<meta name="description" content="Track readiness for the AI Technical Architect interview: 8-outcome scorecard and 12 weekly checklists. Saves in your browser, with JSON export/import to move between devices." />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <style>
   :root{
@@ -149,18 +149,6 @@
   .res-line{font-size:.78rem;color:var(--muted);margin:.15rem 0 .35rem}
   .res-line b{color:var(--ink);font-weight:600}
 
-  /* Per-week question bank */
-  .q-week{margin-bottom:1.6rem}
-  .q-head{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap;margin-bottom:.55rem;padding-bottom:.35rem;border-bottom:1px solid var(--line)}
-  .q-head h3{margin:0;font-size:1rem}
-  .q-badge{font-size:.68rem;font-weight:800;letter-spacing:.05em;color:var(--accent);background:var(--accent-soft);padding:.16rem .45rem;border-radius:6px}
-  .q-date{font-size:.72rem;color:var(--muted);margin-left:auto}
-  .q-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem}
-  .q-item{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.75rem .85rem}
-  .q-prompt{font-size:.86rem;font-weight:600;margin:0 0 .45rem;line-height:1.45}
-  .q-note{font-size:.76rem;color:var(--muted);margin:0 0 .22rem;line-height:1.45}
-  .q-note b{color:var(--ink);font-weight:600}
-
   /* Glossary */
   .search-wrap{position:relative;margin-bottom:1rem}
   .search-wrap input{
@@ -197,6 +185,10 @@
   .callout{background:var(--accent-2-soft);border:1px solid color-mix(in srgb,var(--accent-2) 25%, transparent);border-radius:var(--radius);padding:.9rem 1.1rem;font-size:.9rem;margin:1rem 0}
   .callout b{color:var(--accent-2)}
 
+  .sync-row{display:flex;gap:.5rem;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:.55rem .85rem;border-radius:9px;font:inherit;font-size:.86rem;font-weight:600;cursor:pointer}
+  .btn:hover{background:var(--surface-2)}
+  .sync-msg{font-size:.82rem;color:var(--muted);margin:.6rem 0 0;min-height:1.2em}
   footer{max-width:var(--maxw);margin:0 auto;padding:2rem 1.25rem 3rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--line)}
 
   /* Mobile */
@@ -207,7 +199,6 @@
     nav.side a{white-space:nowrap;border-left:none;border-bottom:2px solid transparent;border-radius:8px}
     nav.side a.active{border-left:none;border-bottom-color:var(--accent)}
     .grid-2,.grid-3{grid-template-columns:1fr}
-    .q-grid{grid-template-columns:1fr}
     .brand small{display:none}
   }
   @media (max-width:520px){
@@ -272,7 +263,7 @@
     <section id="readiness">
       <div class="eyebrow">Target by Jan 31, 2027</div>
       <h1>Progress — readiness &amp; weekly checklists</h1>
-      <p class="lede">Weekly checklists track what you did. The readiness scorecard tracks what you can do by Jan 31. Both save only on this device.</p>
+      <p class="lede">Weekly checklists track what you did. The readiness scorecard tracks what you can do by Jan 31. Both save in this browser — use Export/Import to move them between devices.</p>
 
       <h2>Readiness scorecard</h2>
       <p style="font-size:.9rem;color:var(--muted);margin-top:-.4rem">End-of-core-study outcomes, not weekly tasks. If these are true, you are ready to interview.</p>
@@ -283,7 +274,7 @@
           <li><input type="checkbox" id="p3"><label for="p3">Can estimate cost &amp; GPU capacity within 2×</label></li>
           <li><input type="checkbox" id="p4"><label for="p4">10 STAR stories rehearsed out loud</label></li>
           <li><input type="checkbox" id="p5"><label for="p5">1 hyperscaler mapped end-to-end for AI workloads</label></li>
-          <li><input type="checkbox" id="p6"><label for="p6">30+ question-bank entries with structured answers</label></li>
+          <li><input type="checkbox" id="p6"><label for="p6">48 question-bank entries rehearsed with answer, trade-off, and probe</label></li>
           <li><input type="checkbox" id="p7"><label for="p7">5 mocks done by Jan 31 — weeks 2, 4, 6 (30-min) + 2 full in week 8</label></li>
           <li><input type="checkbox" id="p8"><label for="p8">Weak-Spot Log empty or explicitly accepted</label></li>
         </ul>
@@ -356,7 +347,17 @@
           <li><input type="checkbox" id="w12c"><label for="w12c">Sleep and rest protected</label></li>
         </ul></div>
       </div>
-      <p style="font-size:.82rem;color:var(--muted);margin-top:.9rem">Saved in this browser only. Clearing site data, using private mode, or switching devices resets the ticks.</p>
+      <p style="font-size:.82rem;color:var(--muted);margin-top:.9rem">Saved in this browser only. Clearing site data or using private mode resets the ticks; use Export/Import below to move them to another device.</p>
+      <div class="card" style="margin-top:1rem">
+        <h3>Move progress to another device</h3>
+        <p style="font-size:.88rem;color:var(--muted);margin:0 0 .8rem">Export writes a small JSON file with every tick. Import it on your other laptop or phone to restore the same state. The file contains no personal data beyond checkbox state.</p>
+        <div class="sync-row">
+          <button class="btn" id="exportBtn" type="button">⇩ Export progress</button>
+          <label class="btn" for="importFile">⇧ Import progress</label>
+          <input type="file" id="importFile" accept="application/json,.json" hidden />
+        </div>
+        <p class="sync-msg" id="syncMsg" role="status" aria-live="polite"></p>
+      </div>
     </section>
 
     <section id="routine">
@@ -409,6 +410,63 @@
   });
   weekCards.forEach(c => c.classList.toggle('done', Array.from(c.querySelectorAll('input')).every(b => b.checked)));
   updateMini();
+
+  // Export / import progress as JSON (per-device localStorage stays the source of truth)
+  const exportBtn = document.getElementById('exportBtn');
+  const importFile = document.getElementById('importFile');
+  const syncMsg = document.getElementById('syncMsg');
+  function setSyncMsg(text) { if (syncMsg) syncMsg.textContent = text; }
+  if (exportBtn) {
+    exportBtn.addEventListener('click', () => {
+      const values = {};
+      allBoxes.forEach(b => {
+        values['aia-' + b.id] = localStorage.getItem('aia-' + b.id) === '1' ? '1' : '0';
+      });
+      const payload = {
+        app: 'ai-architect-prep',
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        values: values
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'ai-architect-progress-' + new Date().toISOString().slice(0, 10) + '.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setSyncMsg('Exported ' + Object.keys(values).length + ' checkboxes. Keep the file private.');
+    });
+  }
+  if (importFile) {
+    importFile.addEventListener('change', async () => {
+      const file = importFile.files && importFile.files[0];
+      if (!file) return;
+      try {
+        const data = JSON.parse(await file.text());
+        const values = data && data.values;
+        if (!values || typeof values !== 'object') throw new Error('no values object in file');
+        let n = 0;
+        allBoxes.forEach(b => {
+          const key = 'aia-' + b.id;
+          if (values[key] === '1' || values[key] === '0') {
+            localStorage.setItem(key, values[key]);
+            b.checked = values[key] === '1';
+            n++;
+          }
+        });
+        weekCards.forEach(c => c.classList.toggle('done', Array.from(c.querySelectorAll('input')).every(x => x.checked)));
+        updateMini();
+        setSyncMsg('Imported ' + n + ' checkboxes from ' + file.name + '.');
+      } catch (err) {
+        setSyncMsg('Import failed: ' + err.message);
+      } finally {
+        importFile.value = '';
+      }
+    });
+  }
 
   // Active nav on scroll
   const sections = Array.from(document.querySelectorAll('main section[id]'));

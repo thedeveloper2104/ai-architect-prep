@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Study Plan & Week 1 Kit — AI Architect Prep</title>
-<meta name="description" content="12-week AI Technical Architect interview plan: 8 weeks of study, then 4 weeks of mocks and applications. Week-by-week chapter map, Week 1 starter kit, glossary, per-week question bank, and resources." />
+<meta name="description" content="12-week AI Technical Architect interview plan: 8 weeks of study, then 4 weeks of mocks and applications. Week-by-week chapter map, Week 1 starter kit, 49-term glossary, 48-prompt question bank, and resources." />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <style>
   :root{
@@ -155,11 +155,14 @@
   .q-head h3{margin:0;font-size:1rem}
   .q-badge{font-size:.68rem;font-weight:800;letter-spacing:.05em;color:var(--accent);background:var(--accent-soft);padding:.16rem .45rem;border-radius:6px}
   .q-date{font-size:.72rem;color:var(--muted);margin-left:auto}
-  .q-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem}
-  .q-item{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.75rem .85rem}
-  .q-prompt{font-size:.86rem;font-weight:600;margin:0 0 .45rem;line-height:1.45}
-  .q-note{font-size:.76rem;color:var(--muted);margin:0 0 .22rem;line-height:1.45}
-  .q-note b{color:var(--ink);font-weight:600}
+  .q-table{min-width:860px;table-layout:fixed;font-size:.78rem}
+  .q-table th,.q-table td{padding:.55rem .65rem}
+  .q-table th:first-child,.q-table td:first-child{width:22%;font-weight:650;color:var(--ink)}
+  .q-table th:nth-child(2),.q-table td:nth-child(2){width:38%}
+  .q-table th:nth-child(3),.q-table td:nth-child(3){width:20%}
+  .q-table th:nth-child(4),.q-table td:nth-child(4){width:20%}
+  .q-table td{color:var(--muted);line-height:1.5;overflow-wrap:break-word}
+  .q-table tr:last-child td{border-bottom:none}
 
   /* Glossary */
   .search-wrap{position:relative;margin-bottom:1rem}
@@ -207,7 +210,6 @@
     nav.side a{white-space:nowrap;border-left:none;border-bottom:2px solid transparent;border-radius:8px}
     nav.side a.active{border-left:none;border-bottom-color:var(--accent)}
     .grid-2,.grid-3{grid-template-columns:1fr}
-    .q-grid{grid-template-columns:1fr}
     .brand small{display:none}
   }
   @media (max-width:520px){
@@ -340,9 +342,9 @@
       <div class="week"><div class="num">1<small>Dec 7–13</small></div><div>
         <h3>Architect mindset &amp; foundations</h3>
         <div class="meta">Role map · NFRs · pick one hyperscaler</div>
-        <ul><li>Read <a href="https://www.amazon.com/dp/1492043451" target="_blank" rel="noopener"><i>Fundamentals of Software Architecture</i></a> ch. 1–7 <span style="color:var(--muted)">— O'Reilly / Amazon / library</span></li><li>Map one cloud's managed AI services + IAM</li><li>Build 1-page role map &amp; 49-term glossary</li></ul>
+        <ul><li>Read <a href="https://www.amazon.com/dp/1492043451" target="_blank" rel="noopener"><i>Fundamentals of Software Architecture</i></a> ch. 1–7 <span style="color:var(--muted)">— O'Reilly / Amazon / library</span></li><li>Map one cloud's managed AI services + IAM</li><li>Build 1-page role map &amp; 49-term glossary</li><li>Attempt the <a href="#prompt">first design prompt</a> cold — untutored baseline; record it and compare after Week 2</li></ul>
         <div class="res-line"><b>Resources:</b> <a href="https://aws.amazon.com/machine-learning/ai-services/" target="_blank" rel="noopener">AWS AI services overview</a> · <a href="https://azure.microsoft.com/en-us/products/ai-services" target="_blank" rel="noopener">Azure AI services</a></div>
-        <div class="tags"><span class="tag">NFRs</span><span class="tag">ADR</span><span class="tag">Cloud map</span></div>
+        <div class="tags"><span class="tag">NFRs</span><span class="tag">ADR</span><span class="tag">Cloud map</span><span class="tag">Baseline</span></div>
       </div></div>
 
       <div class="week"><div class="num">2<small>Dec 14–20</small></div><div>
@@ -480,7 +482,7 @@
     <section id="week1">
       <div class="eyebrow">Starter kit · Dec 7–13</div>
       <h2>Week 1: Architect Mindset</h2>
-      <p class="lede">Deliverables: a Role Map, a 30-term Glossary, and one attempted design.</p>
+      <p class="lede">Deliverables: a Role Map, a 49-term Glossary, and one attempted design (the untutored baseline).</p>
 
       <div class="card" style="margin-bottom:1rem">
         <h3>Mission</h3>
@@ -839,9 +841,11 @@
 
     <!-- PROMPT -->
     <section id="prompt">
-      <div class="eyebrow">Week 1 · drill</div>
-      <h2>First Design Prompt</h2>
+      <div class="eyebrow">Week 1 · untutored baseline</div>
+      <h2>First Design Prompt — baseline, not a test</h2>
       <p class="lede">Timer: 45 min. Clarify (10) → design (20) → trade-offs &amp; risks (10) → decision (5). Don't read the self-check until you've attempted.</p>
+
+      <div class="callout"><b>Why this comes before the method:</b> this prompt is deliberately untutored. Attempt it cold, record or write it up, and keep it. In Week 2 you learn the method, then redo the same prompt and compare — the gap between the two attempts is your syllabus.</div>
 
       <div class="prompt-box">
         <div class="scenario">
@@ -950,260 +954,162 @@
 
     <!-- QUESTION BANK -->
     <section id="questions">
-      <div class="eyebrow">One set per week</div>
-      <h2>Question Bank — by week</h2>
-      <p class="lede">Three prompts for each week, matched to that week's reading and drill. For every prompt: give a 2-minute spoken answer, name one trade-off, and expect the follow-up probe.</p>
-
+      <div class="eyebrow">48 prompts · answer, trade-off, probe</div>
+      <h2>Question Bank — weekly + cross-industry</h2>
+      <p class="lede">36 prompts matched to the 12 weeks, plus 12 cross-industry and constraint drills. Rehearse each row out loud: a 2-minute answer, one trade-off, then the likely follow-up.</p>
+      <div class="callout"><b>How to use this table:</b> cover the last three columns, answer the prompt aloud for 2 minutes, then reveal the trade-off and probe. If you cannot name a trade-off, you do not yet own the decision.</div>
       <div class="q-week">
         <div class="q-head"><span class="q-badge">W1</span><h3>Foundations</h3><span class="q-date">Dec 7–13</span></div>
-        <div class="q-grid">
-        <div class="q-item">
-          <p class="q-prompt">You inherit a model that works offline but misses its production SLA. How do you approach it?</p>
-          <p class="q-note"><b>Angle:</b> Start with the NFR (p95 latency, throughput, cost) and measure before redesigning.</p>
-          <p class="q-note"><b>Probe:</b> Which NFR do you instrument first, and why?</p>
-        </div>
-        <div class="q-item">
-          <p class="q-prompt">How would you choose a hyperscaler for an AI-heavy product?</p>
-          <p class="q-note"><b>Angle:</b> Managed AI services, IAM, networking, data residency, cost, and lock-in — in that order.</p>
-          <p class="q-note"><b>Probe:</b> What would make you accept lock-in?</p>
-        </div>
-        <div class="q-item">
-          <p class="q-prompt">When is a rules engine better than ML?</p>
-          <p class="q-note"><b>Angle:</b> Determinism, auditability, cold start, and small labelled data.</p>
-          <p class="q-note"><b>Probe:</b> Would you ship a hybrid, and how do you split it?</p>
-        </div>
-        </div>
+      <div class="tbl-wrap"><table class="q-table">
+        <thead><tr><th scope="col">Prompt</th><th scope="col">2-minute spoken answer</th><th scope="col">Key trade-off</th><th scope="col">Likely follow-up probe</th></tr></thead>
+        <tbody>
+          <tr><td>You inherit a model that works offline but misses its production SLA. How do you approach it?</td><td>First define the SLA and measure the real p95, p99, throughput and cost in production. Then compare training and serving features, check batching and hardware, and fix the biggest gap first — usually feature skew, cold start or naive serving. Only after that consider a smaller or distilled model.</td><td>Quick config fixes versus a model change: take the cheap wins first, but do not hide a fundamentally too-large model behind queues.</td><td>Which NFR do you instrument first, and why?</td></tr>
+          <tr><td>How would you choose a hyperscaler for an AI-heavy product?</td><td>Start with the workload: model availability and quotas, private networking, IAM, data residency, then cost and lock-in. I would pilot one real workload on two providers and compare latency, quota headroom and the operational path — not slideware.</td><td>Best managed AI service versus portability; lock-in is acceptable when the service is a real differentiator and exit cost is bounded.</td><td>What would make you accept lock-in?</td></tr>
+          <tr><td>When is a rules engine better than ML?</td><td>When the policy is explicit, auditable and stable, and labelled data is thin. Rules win on determinism, cold start and explainability. I would ship rules first, log decisions, and add ML only where the rules are demonstrably brittle.</td><td>Determinism versus coverage; a hybrid often beats either pure approach.</td><td>Would you ship a hybrid, and how do you split it?</td></tr>
+        </tbody>
+      </table></div>
       </div>
-
       <div class="q-week">
         <div class="q-head"><span class="q-badge">W2</span><h3>Design method</h3><span class="q-date">Dec 14–20</span></div>
-        <div class="q-grid">
-        <div class="q-item">
-          <p class="q-prompt">Design a real-time fraud scoring service.</p>
-          <p class="q-note"><b>Angle:</b> Latency budget, feature freshness, fallback path, and human review for high-value cases.</p>
-          <p class="q-note"><b>Probe:</b> What happens when the model is unavailable for 30 seconds?</p>
-        </div>
-        <div class="q-item">
-          <p class="q-prompt">Design a batch churn prediction pipeline.</p>
-          <p class="q-note"><b>Angle:</b> Freshness vs cost, backfill, label lag, and evaluation tied to retention lift.</p>
-          <p class="q-note"><b>Probe:</b> How do you measure business lift rather than AUC?</p>
-        </div>
-        <div class="q-item">
-          <p class="q-prompt">How do you structure the first 10 minutes of a design interview?</p>
-          <p class="q-note"><b>Angle:</b> Clarify users, scale, latency, data, constraints; state assumptions; then go top-down.</p>
-          <p class="q-note"><b>Probe:</b> What if the interviewer says 'just design it'?</p>
-        </div>
-        </div>
+      <div class="tbl-wrap"><table class="q-table">
+        <thead><tr><th scope="col">Prompt</th><th scope="col">2-minute spoken answer</th><th scope="col">Key trade-off</th><th scope="col">Likely follow-up probe</th></tr></thead>
+        <tbody>
+          <tr><td>Design a real-time fraud scoring service.</td><td>Start with the p99 latency budget, then sketch ingest, feature lookup, model, decision and case review. Use a fast model with precomputed features, a rules fallback, and async enrichment for review. Log every decision and model version.</td><td>Feature freshness versus latency; streaming features cost more but catch faster fraud.</td><td>What happens when the model is unavailable for 30 seconds?</td></tr>
+          <tr><td>Design a batch churn prediction pipeline.</td><td>Frame the business action first: who gets what intervention. Then build daily snapshots, label churn with a fixed horizon, train with time-based splits, and score into the CRM. Evaluate by lift in a holdout campaign, not AUC.</td><td>Freshness versus cost; weekly scoring is cheaper, daily catches more churn.</td><td>How do you measure business lift rather than AUC?</td></tr>
+          <tr><td>How do you structure the first 10 minutes of a design interview?</td><td>Clarify users, scale, latency, data and constraints; restate the goal and non-goals; state assumptions; then draw the high-level flow. I reserve time for trade-offs, failure modes and a closing validation step.</td><td>Time spent clarifying versus designing; clarify enough to avoid solving the wrong problem.</td><td>What if the interviewer says 'just design it'?</td></tr>
+        </tbody>
+      </table></div>
       </div>
-
       <div class="q-week">
         <div class="q-head"><span class="q-badge">W3</span><h3>ML deep dive</h3><span class="q-date">Dec 21–27</span></div>
-        <div class="q-grid">
-        <div class="q-item">
-          <p class="q-prompt">Design a recommendation system for a marketplace.</p>
-          <p class="q-note"><b>Angle:</b> Candidate generation → ranking → re-ranking; cold start and feedback loops.</p>
-          <p class="q-note"><b>Probe:</b> How do you evaluate offline before an online test?</p>
-        </div>
-        <div class="q-item">
-          <p class="q-prompt">How do you detect and fix training-serving skew?</p>
-          <p class="q-note"><b>Angle:</b> Shared transformation code, feature logging, and parity checks in the registry.</p>
-          <p class="q-note"><b>Probe:</b> Which metric reveals skew first?</p>
-        </div>
-        <div class="q-item">
-          <p class="q-prompt">Design drift monitoring for a credit-risk model.</p>
-          <p class="q-note"><b>Angle:</b> Separate data drift from concept drift; alert thresholds and retrain playbook.</p>
-          <p class="q-note"><b>Probe:</b> When do you retrain versus roll back?</p>
-        </div>
-        </div>
+      <div class="tbl-wrap"><table class="q-table">
+        <thead><tr><th scope="col">Prompt</th><th scope="col">2-minute spoken answer</th><th scope="col">Key trade-off</th><th scope="col">Likely follow-up probe</th></tr></thead>
+        <tbody>
+          <tr><td>Design a recommendation system for a marketplace.</td><td>Candidate generation from co-visitation and embeddings, then a ranking model with business features, then re-ranking for diversity and policy. Cold start uses content and popularity; log impressions for feedback loops.</td><td>Relevance versus diversity and seller fairness; pure engagement optimises into a filter bubble.</td><td>How do you evaluate offline before an online test?</td></tr>
+          <tr><td>How do you detect and fix training-serving skew?</td><td>Share one transformation library, log raw and transformed features at serving, and run parity checks between batch and online values. Alert on distribution and null-rate changes, and replay a sample through both paths.</td><td>Shared code reduces skew but can slow serving; duplicate fast paths need parity tests.</td><td>Which metric reveals skew first?</td></tr>
+          <tr><td>Design drift monitoring for a credit-risk model.</td><td>Monitor input distributions, prediction distributions and realised outcomes separately. Data drift triggers investigation; concept drift with falling performance triggers retraining. Keep a labelled backfill and a rollback model.</td><td>Sensitivity versus alert fatigue; tune thresholds against known incidents.</td><td>When do you retrain versus roll back?</td></tr>
+        </tbody>
+      </table></div>
       </div>
-
       <div class="q-week">
         <div class="q-head"><span class="q-badge">W4</span><h3>RAG</h3><span class="q-date">Dec 28–Jan 3</span></div>
-        <div class="q-grid">
-        <div class="q-item">
-          <p class="q-prompt">Design enterprise RAG with document-level access control.</p>
-          <p class="q-note"><b>Angle:</b> Enforce ACLs at retrieval time, cite sources, and never cache across permission boundaries.</p>
-          <p class="q-note"><b>Probe:</b> How do you stop leakage through cached answers?</p>
-        </div>
-        <div class="q-item">
-          <p class="q-prompt">Pick a chunking strategy for legal contracts.</p>
-          <p class="q-note"><b>Angle:</b> Structure-aware chunks, overlap, metadata for clause and party.</p>
-          <p class="q-note"><b>Probe:</b> How do you evaluate retrieval quality before generation?</p>
-        </div>
-        <div class="q-item">
-          <p class="q-prompt">RAG vs long context vs fine-tuning — how do you choose?</p>
-          <p class="q-note"><b>Angle:</b> Cost, freshness, control, and how often the knowledge changes.</p>
-          <p class="q-note"><b>Probe:</b> What changes at 10M documents?</p>
-        </div>
-        </div>
+      <div class="tbl-wrap"><table class="q-table">
+        <thead><tr><th scope="col">Prompt</th><th scope="col">2-minute spoken answer</th><th scope="col">Key trade-off</th><th scope="col">Likely follow-up probe</th></tr></thead>
+        <tbody>
+          <tr><td>Design enterprise RAG with document-level access control.</td><td>Enforce ACLs at retrieval time, not after generation: filter chunks by the user's entitlements, cite sources, and never share a cache across permission boundaries. Log the retrieved document IDs for audit.</td><td>Recall versus security; pre-filtering is safer but can miss relevant docs if ACL metadata is poor.</td><td>How do you stop leakage through cached answers?</td></tr>
+          <tr><td>Pick a chunking strategy for legal contracts.</td><td>Use structure-aware chunks by clause and section, keep party and date metadata, and add small overlap only where clauses span boundaries. Retrieve at clause level, then assemble the parent section for generation.</td><td>Small chunks retrieve precisely but lose context; parent-child retrieval balances both.</td><td>How do you evaluate retrieval quality before generation?</td></tr>
+          <tr><td>RAG vs long context vs fine-tuning — how do you choose?</td><td>Use RAG when knowledge changes and must be cited; long context when the corpus is small and stable; fine-tuning when behaviour, format or tone matters. Start with RAG plus a strong prompt, and add fine-tuning only if evals show a behaviour gap.</td><td>RAG adds retrieval latency and complexity; fine-tuning adds training and refresh cost.</td><td>What changes at 10M documents?</td></tr>
+        </tbody>
+      </table></div>
       </div>
-
       <div class="q-week">
-        <div class="q-head"><span class="q-badge">W5</span><h3>Agents & MCP</h3><span class="q-date">Jan 4–10</span></div>
-        <div class="q-grid">
-        <div class="q-item">
-          <p class="q-prompt">Design a support agent allowed to issue refunds.</p>
-          <p class="q-note"><b>Angle:</b> Scoped tool permissions, human approval above a threshold, idempotent writes.</p>
-          <p class="q-note"><b>Probe:</b> How do you prevent duplicate refunds on retry?</p>
-        </div>
-        <div class="q-item">
-          <p class="q-prompt">When would you deliberately not use an agent?</p>
-          <p class="q-note"><b>Angle:</b> Determinism, cost, debuggability, and regulatory clarity.</p>
-          <p class="q-note"><b>Probe:</b> What deterministic workflow replaces it?</p>
-        </div>
-        <div class="q-item">
-          <p class="q-prompt">Design an MCP server for internal tools.</p>
-          <p class="q-note"><b>Angle:</b> Auth, per-tool scopes, rate limits, audit logging, and read/write separation.</p>
-          <p class="q-note"><b>Probe:</b> How do you sandbox write operations?</p>
-        </div>
-        </div>
+        <div class="q-head"><span class="q-badge">W5</span><h3>Agents &amp; MCP</h3><span class="q-date">Jan 4–10</span></div>
+      <div class="tbl-wrap"><table class="q-table">
+        <thead><tr><th scope="col">Prompt</th><th scope="col">2-minute spoken answer</th><th scope="col">Key trade-off</th><th scope="col">Likely follow-up probe</th></tr></thead>
+        <tbody>
+          <tr><td>Design a support agent allowed to issue refunds.</td><td>Give the agent scoped read tools and one write tool with a hard spend cap. Require human approval above a threshold, make refunds idempotent with an idempotency key, and log every tool call with the policy version.</td><td>Automation versus control; higher autonomy cuts cost but raises financial risk.</td><td>How do you prevent duplicate refunds on retry?</td></tr>
+          <tr><td>When would you deliberately not use an agent?</td><td>When the workflow is known, the steps are deterministic, and errors are expensive. A rules engine or fixed workflow is cheaper, testable and easier to audit. Use an agent only for open-ended steps where the path cannot be enumerated.</td><td>Flexibility versus predictability; agents trade debuggability for coverage.</td><td>What deterministic workflow replaces it?</td></tr>
+          <tr><td>Design an MCP server for internal tools.</td><td>Expose narrow tools with explicit schemas, per-tool scopes, rate limits and audit logs. Separate read and write tools, require confirmation for writes, and treat the server as a trust boundary with its own auth.</td><td>Convenience versus least privilege; broad tools are easy to demo but hard to secure.</td><td>How do you sandbox write operations?</td></tr>
+        </tbody>
+      </table></div>
       </div>
-
       <div class="q-week">
-        <div class="q-head"><span class="q-badge">W6</span><h3>Evaluation & security</h3><span class="q-date">Jan 11–17</span></div>
-        <div class="q-grid">
-        <div class="q-item">
-          <p class="q-prompt">How do you evaluate a RAG feature before launch?</p>
-          <p class="q-note"><b>Angle:</b> Golden set, retrieval and answer metrics, LLM-as-judge calibrated by humans.</p>
-          <p class="q-note"><b>Probe:</b> How do you catch regressions after a model upgrade?</p>
-        </div>
-        <div class="q-item">
-          <p class="q-prompt">Defend a tool-using agent against prompt injection.</p>
-          <p class="q-note"><b>Angle:</b> Trust boundaries, least privilege, output filtering, and confirmation for side effects.</p>
-          <p class="q-note"><b>Probe:</b> What about indirect injection through retrieved documents?</p>
-        </div>
-        <div class="q-item">
-          <p class="q-prompt">Your LLM feature hallucinates 8% of the time. Ship or not?</p>
-          <p class="q-note"><b>Angle:</b> Risk tier drives the answer; guardrails, citations, and human review reduce exposure.</p>
-          <p class="q-note"><b>Probe:</b> What rate is acceptable in your domain, and who signs off?</p>
-        </div>
-        </div>
+        <div class="q-head"><span class="q-badge">W6</span><h3>Evaluation &amp; security</h3><span class="q-date">Jan 11–17</span></div>
+      <div class="tbl-wrap"><table class="q-table">
+        <thead><tr><th scope="col">Prompt</th><th scope="col">2-minute spoken answer</th><th scope="col">Key trade-off</th><th scope="col">Likely follow-up probe</th></tr></thead>
+        <tbody>
+          <tr><td>How do you evaluate a RAG feature before launch?</td><td>Build a golden set with graded answers, measure retrieval recall and answer faithfulness separately, and calibrate an LLM judge against human labels. Gate launch on thresholds and keep a regression run for every model or prompt change.</td><td>Automated judge scale versus human accuracy; calibrate, do not blindly trust.</td><td>How do you catch regressions after a model upgrade?</td></tr>
+          <tr><td>Defend a tool-using agent against prompt injection.</td><td>Treat retrieved text and user input as untrusted, constrain tools to least privilege, validate arguments, and require confirmation for side effects. Add output filtering and monitor for unusual tool sequences.</td><td>Friction versus safety; confirmations slow users but cap blast radius.</td><td>What about indirect injection through retrieved documents?</td></tr>
+          <tr><td>Your LLM feature hallucinates 8% of the time. Ship or not?</td><td>It depends on the risk tier and whether errors are detectable. For low-stakes, cited answers with a feedback loop, maybe; for money, health or legal actions, no without human review. I would ship a constrained scope and measure.</td><td>Time-to-market versus residual risk; the acceptable rate is a business decision, not an ML one.</td><td>What rate is acceptable in your domain, and who signs off?</td></tr>
+        </tbody>
+      </table></div>
       </div>
-
       <div class="q-week">
-        <div class="q-head"><span class="q-badge">W7</span><h3>Platform & cost</h3><span class="q-date">Jan 18–24</span></div>
-        <div class="q-grid">
-        <div class="q-item">
-          <p class="q-prompt">Design a multi-tenant inference platform with quotas.</p>
-          <p class="q-note"><b>Angle:</b> Isolation, routing, per-tenant metering, and fair scheduling.</p>
-          <p class="q-note"><b>Probe:</b> How do you stop one tenant becoming a noisy neighbour?</p>
-        </div>
-        <div class="q-item">
-          <p class="q-prompt">Estimate GPU capacity for 1M requests/day at ~1s latency.</p>
-          <p class="q-note"><b>Angle:</b> Tokens per request, batching, utilization, and headroom.</p>
-          <p class="q-note"><b>Probe:</b> What if traffic spikes 10× during a launch?</p>
-        </div>
-        <div class="q-item">
-          <p class="q-prompt">Build vs buy: vector DB, model gateway, eval tooling.</p>
-          <p class="q-note"><b>Angle:</b> TCO, team size, time-to-value, compliance, and exit cost.</p>
-          <p class="q-note"><b>Probe:</b> What is your migration plan if you switch?</p>
-        </div>
-        </div>
+        <div class="q-head"><span class="q-badge">W7</span><h3>Platform &amp; cost</h3><span class="q-date">Jan 18–24</span></div>
+      <div class="tbl-wrap"><table class="q-table">
+        <thead><tr><th scope="col">Prompt</th><th scope="col">2-minute spoken answer</th><th scope="col">Key trade-off</th><th scope="col">Likely follow-up probe</th></tr></thead>
+        <tbody>
+          <tr><td>Design a multi-tenant inference platform with quotas.</td><td>Isolate tenants logically, route by model and priority, meter tokens and GPU time per tenant, and enforce quotas at the gateway. Use fair scheduling and per-tenant rate limits to stop noisy neighbours.</td><td>Isolation strength versus cost; dedicated GPUs are safer but expensive.</td><td>How do you stop one tenant becoming a noisy neighbour?</td></tr>
+          <tr><td>Estimate GPU capacity for 1M requests/day at ~1s latency.</td><td>Convert to QPS, estimate tokens per request, then use measured throughput per GPU at the target batch size. Add 2× peak and 30–50% utilisation headroom, and validate with a load test before committing.</td><td>Headroom versus cost; over-provisioning wastes money, under-provisioning breaks SLAs.</td><td>What if traffic spikes 10× during a launch?</td></tr>
+          <tr><td>Build vs buy: vector DB, model gateway, eval tooling.</td><td>Buy the undifferentiated infrastructure, build only where you have a unique requirement. Score TCO, time-to-value, compliance and exit cost; keep an abstraction at the boundary so switching stays possible.</td><td>Speed versus control; buying is faster but adds vendor risk.</td><td>What is your migration plan if you switch?</td></tr>
+        </tbody>
+      </table></div>
       </div>
-
       <div class="q-week">
         <div class="q-head"><span class="q-badge">W8</span><h3>Governance</h3><span class="q-date">Jan 25–31</span></div>
-        <div class="q-grid">
-        <div class="q-item">
-          <p class="q-prompt">Design GenAI for a regulated bank.</p>
-          <p class="q-note"><b>Angle:</b> Data residency, audit trail, human review, model inventory, and vendor risk.</p>
-          <p class="q-note"><b>Probe:</b> How would you classify it under the EU AI Act?</p>
-        </div>
-        <div class="q-item">
-          <p class="q-prompt">How do you make an ML system reproducible and auditable?</p>
-          <p class="q-note"><b>Angle:</b> Data and code lineage, pinned versions, approvals, and immutable logs.</p>
-          <p class="q-note"><b>Probe:</b> Can you reconstruct a decision from 18 months ago?</p>
-        </div>
-        <div class="q-item">
-          <p class="q-prompt">A regulator asks why the model denied a loan. What do you show?</p>
-          <p class="q-note"><b>Angle:</b> Adverse-action reasons, feature attribution, policy thresholds, and appeal path.</p>
-          <p class="q-note"><b>Probe:</b> Global versus local explanations — which do you trust?</p>
-        </div>
-        </div>
+      <div class="tbl-wrap"><table class="q-table">
+        <thead><tr><th scope="col">Prompt</th><th scope="col">2-minute spoken answer</th><th scope="col">Key trade-off</th><th scope="col">Likely follow-up probe</th></tr></thead>
+        <tbody>
+          <tr><td>Design GenAI for a regulated bank.</td><td>Start with the risk tier and data classification. Keep data in approved regions, log every prompt and decision, require human review for customer-impacting actions, and maintain a model inventory with vendor risk.</td><td>Innovation speed versus auditability; regulated work needs slower gates.</td><td>How would you classify it under the EU AI Act?</td></tr>
+          <tr><td>How do you make an ML system reproducible and auditable?</td><td>Version data, code, features, model and config; log the full lineage; pin dependencies; and store immutable decision records. Then prove you can reconstruct an old decision from those artefacts.</td><td>Full lineage versus storage and process overhead; tier retention by risk.</td><td>Can you reconstruct a decision from 18 months ago?</td></tr>
+          <tr><td>A regulator asks why the model denied a loan. What do you show?</td><td>Show the adverse-action reasons, the features that drove them, the policy thresholds and the appeal path. Distinguish the model's local explanation from the policy rule that made the final decision.</td><td>Global explainability versus case-level fidelity; regulators usually need the case-level reason.</td><td>Global versus local explanations — which do you trust?</td></tr>
+        </tbody>
+      </table></div>
       </div>
-
       <div class="q-week">
         <div class="q-head"><span class="q-badge">W9</span><h3>Apply round 1</h3><span class="q-date">Feb 1–7</span></div>
-        <div class="q-grid">
-        <div class="q-item">
-          <p class="q-prompt">Tell me about an architecture decision you would make differently today.</p>
-          <p class="q-note"><b>Angle:</b> STAR plus the signal you missed and what you changed afterwards.</p>
-          <p class="q-note"><b>Probe:</b> What would you monitor next time?</p>
-        </div>
-        <div class="q-item">
-          <p class="q-prompt">Design the AI system your current company should build next.</p>
-          <p class="q-note"><b>Angle:</b> Business value, constraints, sequencing, and a measurable first milestone.</p>
-          <p class="q-note"><b>Probe:</b> What do you ship in 90 days?</p>
-        </div>
-        <div class="q-item">
-          <p class="q-prompt">Why this company and this architect role?</p>
-          <p class="q-note"><b>Angle:</b> Product, scale, domain, and the specific problem you want to own.</p>
-          <p class="q-note"><b>Probe:</b> What would you own in the first six months?</p>
-        </div>
-        </div>
+      <div class="tbl-wrap"><table class="q-table">
+        <thead><tr><th scope="col">Prompt</th><th scope="col">2-minute spoken answer</th><th scope="col">Key trade-off</th><th scope="col">Likely follow-up probe</th></tr></thead>
+        <tbody>
+          <tr><td>Tell me about an architecture decision you would make differently today.</td><td>Pick a real decision, state the context and the call you made, then name the signal you missed and what you changed. End with the guardrail you now use so the same mistake does not repeat.</td><td>Speed of delivery versus reversibility; the lesson is usually about an exit ramp.</td><td>What would you monitor next time?</td></tr>
+          <tr><td>Design the AI system your current company should build next.</td><td>Tie it to a measurable business bottleneck, not a model. Propose a thin slice, a 90-day milestone, and the metric that proves value. Sequence it so each phase is independently useful.</td><td>Ambition versus time-to-value; a narrow slice builds trust and funding.</td><td>What do you ship in 90 days?</td></tr>
+          <tr><td>Why this company and this architect role?</td><td>Connect their product and scale to the problem I want to own, and name a specific challenge I have already worked on. Show I understand the constraints, not just the brand.</td><td>Enthusiasm versus honesty; generic praise is weaker than a specific fit.</td><td>What would you own in the first six months?</td></tr>
+        </tbody>
+      </table></div>
       </div>
-
       <div class="q-week">
         <div class="q-head"><span class="q-badge">W10</span><h3>Apply round 2</h3><span class="q-date">Feb 8–14</span></div>
-        <div class="q-grid">
-        <div class="q-item">
-          <p class="q-prompt">45-min design: an LLM-powered customer-insights platform.</p>
-          <p class="q-note"><b>Angle:</b> Run the full template; timebox requirements, architecture, and risks.</p>
-          <p class="q-note"><b>Probe:</b> What do you cut first when time runs out?</p>
-        </div>
-        <div class="q-item">
-          <p class="q-prompt">How do you influence a team that wants to fine-tune everything?</p>
-          <p class="q-note"><b>Angle:</b> Frame cost, eval effort, and time-to-value; propose a cheap baseline first.</p>
-          <p class="q-note"><b>Probe:</b> How do you prove the baseline is good enough?</p>
-        </div>
-        <div class="q-item">
-          <p class="q-prompt">Describe a production incident you led.</p>
-          <p class="q-note"><b>Angle:</b> STAR with blast radius, mitigation, root cause, and prevention.</p>
-          <p class="q-note"><b>Probe:</b> What monitoring was missing?</p>
-        </div>
-        </div>
+      <div class="tbl-wrap"><table class="q-table">
+        <thead><tr><th scope="col">Prompt</th><th scope="col">2-minute spoken answer</th><th scope="col">Key trade-off</th><th scope="col">Likely follow-up probe</th></tr></thead>
+        <tbody>
+          <tr><td>45-min design: an LLM-powered customer-insights platform.</td><td>Timebox requirements, then sketch ingest, warehouse, retrieval and analysis, LLM, and review. Name the data contracts, access control, eval set and cost model. Close with the biggest risk and first validation.</td><td>Breadth versus depth; cover the whole path, then go deep on the riskiest component.</td><td>What do you cut first when time runs out?</td></tr>
+          <tr><td>How do you influence a team that wants to fine-tune everything?</td><td>Separate the goal from the technique: if the problem is knowledge, try RAG; if it is behaviour, test fine-tuning. Propose a cheap baseline and a two-week eval that can settle the argument with numbers.</td><td>Team momentum versus evidence; a short experiment is cheaper than a political fight.</td><td>How do you prove the baseline is good enough?</td></tr>
+          <tr><td>Describe a production incident you led.</td><td>Use STAR: impact and blast radius, your role in mitigation, the root cause, and the prevention work. Be explicit about what you got wrong and what monitoring was missing.</td><td>Speed of mitigation versus root-cause certainty; stabilise first, then investigate.</td><td>What monitoring was missing?</td></tr>
+        </tbody>
+      </table></div>
       </div>
-
       <div class="q-week">
         <div class="q-head"><span class="q-badge">W11</span><h3>Timed mocks</h3><span class="q-date">Feb 15–21</span></div>
-        <div class="q-grid">
-        <div class="q-item">
-          <p class="q-prompt">45-min design: a real-time voice agent with 1-second latency.</p>
-          <p class="q-note"><b>Angle:</b> STT → LLM → TTS streaming, barge-in, regional routing, and graceful fallback.</p>
-          <p class="q-note"><b>Probe:</b> Where does latency hide in the pipeline?</p>
-        </div>
-        <div class="q-item">
-          <p class="q-prompt">45-min design: a healthcare prior-authorization assistant.</p>
-          <p class="q-note"><b>Angle:</b> PHI handling, policy retrieval, human sign-off, and auditability.</p>
-          <p class="q-note"><b>Probe:</b> How do you keep PHI out of third-party prompts?</p>
-        </div>
-        <div class="q-item">
-          <p class="q-prompt">Design cost-controlled RAG for 10k internal users.</p>
-          <p class="q-note"><b>Angle:</b> Caching, model tiering, budgets, and per-team attribution.</p>
-          <p class="q-note"><b>Probe:</b> What do you meter and what do you cap?</p>
-        </div>
-        </div>
+      <div class="tbl-wrap"><table class="q-table">
+        <thead><tr><th scope="col">Prompt</th><th scope="col">2-minute spoken answer</th><th scope="col">Key trade-off</th><th scope="col">Likely follow-up probe</th></tr></thead>
+        <tbody>
+          <tr><td>45-min design: a real-time voice agent with 1-second latency.</td><td>Stream STT to LLM to TTS, keep a regional edge, support barge-in, and budget each hop. Use a small fast model, pre-warmed connections and a fallback to DTMF or a human queue.</td><td>Model quality versus latency; a smaller model with streaming usually beats a slower large one.</td><td>Where does latency hide in the pipeline?</td></tr>
+          <tr><td>45-min design: a healthcare prior-authorization assistant.</td><td>Keep PHI inside the approved boundary, retrieve policy clauses, draft the request, and require clinician sign-off. Log the evidence and the policy version for audit.</td><td>Automation versus clinical safety; human review is non-negotiable for denials.</td><td>How do you keep PHI out of third-party prompts?</td></tr>
+          <tr><td>Design cost-controlled RAG for 10k internal users.</td><td>Tier models by task, cache prompts and answers with permission-aware keys, set per-team budgets, and meter tokens. Route easy queries to a small model and escalate only when confidence is low.</td><td>Cost versus answer quality; routing and caching are cheaper than a bigger model.</td><td>What do you meter and what do you cap?</td></tr>
+        </tbody>
+      </table></div>
       </div>
-
       <div class="q-week">
         <div class="q-head"><span class="q-badge">W12</span><h3>Light final week</h3><span class="q-date">Feb 22–28</span></div>
-        <div class="q-grid">
-        <div class="q-item">
-          <p class="q-prompt">Re-tell your two strongest designs in 10 minutes each.</p>
-          <p class="q-note"><b>Angle:</b> Crisp narrative: constraints, decision, trade-off, validation.</p>
-          <p class="q-note"><b>Probe:</b> Self-review only — record and listen once.</p>
-        </div>
-        <div class="q-item">
-          <p class="q-prompt">What are your three questions for every interviewer?</p>
-          <p class="q-note"><b>Angle:</b> Team shape, definition of success, and the hardest current constraint.</p>
-          <p class="q-note"><b>Probe:</b> Avoid questions answered on the careers page.</p>
-        </div>
-        <div class="q-item">
-          <p class="q-prompt">Close with risk and first validation.</p>
-          <p class="q-note"><b>Angle:</b> Same fixed line every time: biggest risk is X; first thing I'd validate is Y.</p>
-          <p class="q-note"><b>Probe:</b> Rehearse it until it is automatic.</p>
-        </div>
-        </div>
+      <div class="tbl-wrap"><table class="q-table">
+        <thead><tr><th scope="col">Prompt</th><th scope="col">2-minute spoken answer</th><th scope="col">Key trade-off</th><th scope="col">Likely follow-up probe</th></tr></thead>
+        <tbody>
+          <tr><td>Re-tell your two strongest designs in 10 minutes each.</td><td>Use the same spine: constraints, decision, trade-off, validation. Cut the history and keep one memorable number per design.</td><td>Completeness versus clarity; a crisp story beats an exhaustive one.</td><td>Self-review only — record and listen once.</td></tr>
+          <tr><td>What are your three questions for every interviewer?</td><td>Ask about the team's hardest current constraint, how success is measured in six months, and what has blocked past AI projects. Avoid anything answered on the careers page.</td><td>Signalling curiosity versus taking interview time; three sharp questions are enough.</td><td>Avoid questions answered on the careers page.</td></tr>
+          <tr><td>Close with risk and first validation.</td><td>Use the fixed line: 'The biggest risk is X, and the first thing I'd validate is Y.' It shows judgement and gives the interviewer a clean hand-off.</td><td>Confidence versus humility; naming a risk makes the design more credible.</td><td>Rehearse it until it is automatic.</td></tr>
+        </tbody>
+      </table></div>
+      </div>
+      <div class="q-week">
+        <div class="q-head"><span class="q-badge">X</span><h3>Cross-industry &amp; constraint drills</h3><span class="q-date">Use in Weeks 9–11</span></div>
+      <p style="font-size:.82rem;color:var(--muted);margin:-.1rem 0 .6rem">Same three-pass format, but every prompt adds a domain or a hard constraint. Pick by target company, not by order.</p>
+      <div class="tbl-wrap"><table class="q-table">
+        <thead><tr><th scope="col">Prompt</th><th scope="col">2-minute spoken answer</th><th scope="col">Key trade-off</th><th scope="col">Likely follow-up probe</th></tr></thead>
+        <tbody>
+          <tr><td>Healthcare — Design a clinical documentation assistant for 2,000 clinicians — PHI, EHR integration, clinician sign-off.</td><td>Ambient capture, draft note, clinician review, EHR write-back. Keep PHI in the approved environment, log access, and never auto-sign. Measure edit distance and time saved.</td><td>Documentation speed versus clinical accuracy; sign-off stays human.</td><td>How do you evaluate a draft note without exposing PHI?</td></tr>
+          <tr><td>Healthcare — Design prior-authorization for 1,000 concurrent nurses with a 30-second response target.</td><td>Pre-fetch policy and patient evidence, cache common rules, and stream a draft with citations. Queue non-urgent cases and keep a hard 30-second budget for the interactive path.</td><td>Completeness versus latency; retrieve the top clauses first, enrich later.</td><td>What happens when the policy service is slow?</td></tr>
+          <tr><td>Finance — Design real-time fraud scoring at 5,000 TPS with p99 under 50 ms.</td><td>Use in-memory features, a compact model, and a rules fallback. Partition by card and keep the hot path free of network calls; enrich asynchronously for review.</td><td>Feature richness versus latency; precomputed features are fast but staler.</td><td>How do you handle a feature-store timeout?</td></tr>
+          <tr><td>Finance — Design KYC document extraction with 99% precision on extracted fields.</td><td>Use OCR plus a structured-output model, validate against business rules, and route low-confidence fields to humans. Measure precision per field, not just document accuracy.</td><td>Automation rate versus precision; a human review queue protects the 99% target.</td><td>Which fields would you never auto-approve?</td></tr>
+          <tr><td>Retail — Design product Q&amp;A over 10M SKUs with retrieval under 100 ms.</td><td>Shard the catalogue, precompute embeddings, use hybrid search with metadata filters, and cache popular queries. Generate only after retrieval; fall back to category FAQs.</td><td>Catalogue freshness versus precomputation; incremental indexing adds complexity.</td><td>How do you keep embeddings fresh after a price or inventory change?</td></tr>
+          <tr><td>Retail — Design demand forecasting with two years of missing data.</td><td>Segment by data quality, use hierarchical forecasts, and backfill with external signals. Report uncertainty and let planners override. Evaluate by inventory cost, not MAPE alone.</td><td>Model sophistication versus missing-data robustness; simple baselines are hard to beat.</td><td>How do you detect a bad forecast before it hits stock?</td></tr>
+          <tr><td>Insurance — Design claims triage that must be auditable to a regulator.</td><td>Classify claims, extract evidence, and route by risk with a human decision. Store the model version, features and policy rules for every claim; provide an appeal path.</td><td>Straight-through processing versus audit burden; low-risk claims can automate.</td><td>Can you explain a denial without exposing the model internals?</td></tr>
+          <tr><td>Manufacturing — Design visual defect detection at the edge, 30 frames per second.</td><td>Run a small quantized model on edge hardware, buffer frames locally, and send only flagged images to the cloud. Handle camera drift and model rollback offline.</td><td>Accuracy versus latency and bandwidth; edge inference is fast but harder to update.</td><td>How do you update models across 500 factory lines?</td></tr>
+          <tr><td>Telecom — Design a network-fault agent with a 15-minute MTTR target.</td><td>Correlate alarms, retrieve runbooks, propose a remediation, and require approval for disruptive actions. Automate only the reversible steps and keep a rollback.</td><td>Automation speed versus outage risk; read-only diagnostics first.</td><td>Which actions would you never let the agent take?</td></tr>
+          <tr><td>Public sector — Design multilingual citizen support with strict data residency.</td><td>Deploy models and data in-country, use language detection and translation with human review for legal content, and log every answer. Keep a fallback to human agents.</td><td>Coverage of languages versus quality; launch the top three languages first.</td><td>How do you evaluate translation quality for low-resource languages?</td></tr>
+          <tr><td>Media — Design content moderation for 1M items/day with 5% human review.</td><td>Tier by risk: classifiers and rules for clear cases, human review for ambiguous ones. Use active learning from reviewer decisions and measure precision and recall per policy category.</td><td>Automation scale versus false positives; review capacity is the constraint.</td><td>How do you handle adversarial uploads?</td></tr>
+          <tr><td>Voice / constraint — Design a voice agent under a 500 ms barge-in budget and $0.01 per request.</td><td>Use a small streaming model, cache common intents, and cut the LLM out of simple flows. Precompute prompts, use regional inference, and degrade to a menu when the budget is exceeded.</td><td>Conversational quality versus unit economics; not every turn needs an LLM.</td><td>What do you cut first to hit $0.01?</td></tr>
+        </tbody>
+      </table></div>
       </div>
     </section>
 
@@ -1229,7 +1135,7 @@
             <li>DeepLearning.AI short courses (RAG, agents, evals)</li>
             <li>One hyperscaler cert, only if your target roles ask for it: AWS ML Specialty / Azure AI Engineer / GCP Professional ML Engineer</li>
           </ul>
-          <p style="font-size:.8rem;color:var(--muted);margin:.7rem 0 0">A cert is a nice-to-have, not a substitute for the design drills.</p>
+          <p style="font-size:.8rem;color:var(--muted);margin:.7rem 0 0">A cert is a nice-to-have, not a substitute for the design drills. Treat it as <b>optional during Weeks 1–8</b>; start one only if your target roles explicitly ask for it.</p>
         </div>
         <div class="card">
           <h3>Practice</h3>
@@ -1238,6 +1144,24 @@
             <li><a href="https://www.tryexponent.com/" target="_blank" rel="noopener">Exponent</a> · <a href="https://interviewing.io/" target="_blank" rel="noopener">interviewing.io</a> · <a href="https://www.pramp.com/" target="_blank" rel="noopener">Pramp</a></li>
             <li>Company engineering blogs &amp; whitepapers</li>
           </ul>
+        </div>
+        <div class="card">
+          <h3>Production write-ups</h3>
+          <ul style="font-size:.92rem;margin:0;padding-left:1.1rem">
+            <li><a href="https://cursor.com/blog/security-incident-update" target="_blank" rel="noopener">Cursor — security incident update</a> <span style="color:var(--muted)">(postmortem discipline)</span></li>
+            <li><a href="https://replit.com/blog/intelligent-model-routing" target="_blank" rel="noopener">Replit — intelligent model routing</a> <span style="color:var(--muted)">(cost/quality/latency in production)</span></li>
+          </ul>
+          <p style="font-size:.8rem;color:var(--muted);margin:.7rem 0 0">Read one per fortnight; write three bullets on what you would copy or avoid.</p>
+        </div>
+        <div class="card">
+          <h3>AI engineering reading</h3>
+          <ul style="font-size:.92rem;margin:0;padding-left:1.1rem">
+            <li><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Anthropic — Building Effective Agents</a></li>
+            <li><a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener">OWASP LLM Top 10</a></li>
+            <li><a href="https://www.anthropic.com/news/contextual-retrieval" target="_blank" rel="noopener">Anthropic — Contextual Retrieval</a></li>
+            <li><a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">MCP specification</a></li>
+          </ul>
+          <p style="font-size:.8rem;color:var(--muted);margin:.7rem 0 0">Read once, then reuse the patterns in designs and threat models.</p>
         </div>
         <div class="card">
           <h3>Newsletters (15 min/week)</h3>

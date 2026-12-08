@@ -4,7 +4,7 @@ A self-contained static study site for the 12-week AI Technical Architect interv
 
 - **No build step, no dependencies.** The site is plain `index.html` + a few static assets.
 - Works offline, on any phone/laptop/browser.
-- Dark mode, glossary search, progress page with per-device checkboxes, print-to-PDF.
+- Dark mode, glossary search, progress page with per-device checkboxes and JSON export/import, print-to-PDF.
 
 ---
 
@@ -117,7 +117,7 @@ npx --yes vercel deploy --prod --yes
 | File | Purpose |
 |---|---|
 | `index.html` | Hub page — lists all study pages |
-| `study-plan.html` | 12-week plan, chapter map, Week 1 kit, glossary, estimation sheet, ADR/cloud/threat/influence drills, per-week question bank and resources |
+| `study-plan.html` | 12-week plan, chapter map, Week 1 kit, glossary, estimation sheet, ADR/cloud/threat/influence drills, 48-prompt question bank and resources |
 | `progress.html` | Readiness scorecard + 12 weekly checklists (saved per device) |
 | `book-notes.html` | Week 1 book notes (FSA ch 1–7) |
 | `design-template.html` | Reusable one-page system design template |
@@ -141,8 +141,8 @@ npx --yes vercel deploy --prod --yes
 - **Cloudflare Pages:** Upload assets via the dashboard.
 - **No hosting:** the single HTML file also opens from Google Drive, OneDrive, Dropbox, or your phone's Files app.
 
-> Progress checkboxes use `localStorage`, so they are **per device/browser**.
-> Reading works everywhere; checkmarks won't sync across devices.
+> Progress checkboxes use `localStorage`, so they are **per device/browser** by default.
+> Use **Export / Import** on `progress.html` to move the ticks as a small JSON file.
 
 ---
 
