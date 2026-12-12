@@ -139,6 +139,7 @@
         <a href="progress.html">Progress</a>
         <a href="book-notes.html">Book Notes</a>
         <a href="design-template.html" class="active">Design Template</a>
+        <a href="notes.html">Notes</a>
         <div class="nav-drop" id="navDrop">
           <button class="nav-drop-btn" id="navDropBtn" aria-expanded="false" aria-haspopup="true">System Designs <span class="caret">▾</span></button>
           <div class="submenu" role="menu">
@@ -337,6 +338,53 @@
     }, { rootMargin: '-30% 0px -60% 0px' });
     sideTargets.forEach(function (t) { spy.observe(t); });
   }
+</script>
+<script>
+  // System Designs dropdown: add live design notes from the notes backend.
+  // Static entries stay as-is; if the API is unreachable we simply keep them.
+  (function () {
+    var submenu = document.querySelector('#navDrop .submenu');
+    if (!submenu) return;
+
+    var apiBase = location.protocol + '//' + location.hostname +
+      (location.port ? ':' + location.port : '') + '/api/notes';
+    var onNotesPage = /(^|\/)notes\.html$/.test(location.pathname);
+    var currentId = new URLSearchParams(location.search).get('id');
+
+    function addDesignLink(note) {
+      var title = String(note.title || '').trim() || 'Untitled design';
+      var a = document.createElement('a');
+      a.href = 'notes.html?id=' + encodeURIComponent(note.id);
+      a.setAttribute('role', 'menuitem');
+      a.dataset.noteId = String(note.id);
+      a.textContent = title;
+      a.title = title;
+      a.style.overflowWrap = 'anywhere';
+      if (onNotesPage && currentId !== null && String(note.id) === String(currentId)) {
+        a.classList.add('active');
+      }
+      submenu.appendChild(a);
+    }
+
+    fetch(apiBase, { headers: { Accept: 'application/json' } })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (list) {
+        if (!Array.isArray(list)) return;
+        var designs = list.filter(function (n) { return n && n.type === 'design'; });
+        if (designs.length) {
+          submenu.style.maxHeight = '70vh';
+          submenu.style.overflowY = 'auto';
+          submenu.style.maxWidth = 'min(280px, calc(100vw - 2.5rem))';
+        }
+        designs.forEach(addDesignLink);
+      })
+      .catch(function () {
+        // Backend down or unreachable: keep the static Fraud Detection entry.
+      });
+  })();
 </script>
 </body>
 </html>

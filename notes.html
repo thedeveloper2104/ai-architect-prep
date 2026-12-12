@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Design Notes — AI Architect Prep</title>
+<meta name="description" content="Save and manage AI system design notes using the one-page design template." />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<style>
+  :root{
+    --bg:#faf9f7;--surface:#ffffff;--surface-2:#f4f2ee;--ink:#1c1b19;
+    --muted:#6b6862;--line:#e4e1da;--accent:#0f766e;--accent-soft:#e6f4f1;
+    --radius:14px;--shadow:0 1px 2px rgba(28,27,25,.04),0 8px 24px rgba(28,27,25,.05);
+    --maxw:1080px;
+  }
+  html[data-theme="dark"]{
+    --bg:#141312;--surface:#1d1c1a;--surface-2:#26241f;--ink:#f0eee9;
+    --muted:#a8a49c;--line:#33312c;--accent:#5eead4;--accent-soft:#12332e;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    line-height:1.6}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  h1,h2,h3{line-height:1.25;margin:0 0 .6em}
+  h1{font-size:clamp(1.7rem,3.5vw,2.3rem)}
+  h2{font-size:clamp(1.25rem,2.5vw,1.6rem)}
+  h3{font-size:1.05rem}
+  p{margin:0 0 1em}
+  code{background:var(--surface-2);padding:.1em .35em;border-radius:5px;font-size:.9em}
+
+  header.top{
+    position:relative;z-index:50;
+    background:color-mix(in srgb,var(--bg) 88%, transparent);
+    backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .top-inner{max-width:var(--maxw);margin:0 auto;padding:.7rem 1.25rem;
+    display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:.6rem;font-weight:700;letter-spacing:-.02em}
+  .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);
+    box-shadow:0 0 0 4px var(--accent-soft)}
+  .brand small{display:block;font-weight:500;color:var(--muted);font-size:.72rem}
+  .spacer{flex:1}
+  .icon-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);
+    width:38px;height:38px;border-radius:10px;cursor:pointer;font-size:1rem;
+    display:grid;place-items:center;transition:.15s}
+  .icon-btn:hover{background:var(--surface-2)}
+  .progress-mini{font-size:.75rem;color:var(--muted);white-space:nowrap}
+
+  .site-nav{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:1px solid var(--line)}
+  .nav-inner{max-width:var(--maxw);margin:0 auto;padding:.5rem 1.25rem;
+    display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+  .nav-brand{font-weight:700;letter-spacing:-.02em;color:var(--ink);font-size:1rem;white-space:nowrap}
+  .nav-links{display:flex;gap:.4rem;flex:1;flex-wrap:wrap;align-items:center}
+  .nav-links a,.nav-drop-btn{font-size:.88rem;padding:.45rem .8rem;border-radius:8px;
+    color:var(--muted);white-space:nowrap;border:1px solid transparent;background:none;
+    font-family:inherit;cursor:pointer}
+  .nav-links a:hover,.nav-drop-btn:hover{background:var(--surface-2);color:var(--ink);text-decoration:none}
+  .nav-links a.active,.nav-drop-btn.active{background:color-mix(in srgb,var(--accent) 12%, transparent);
+    color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%, transparent)}
+  .nav-drop{position:relative}
+  .nav-drop-btn{display:inline-flex;align-items:center;gap:.3rem}
+  .nav-drop-btn .caret{font-size:.7rem;transition:transform .15s;display:inline-block}
+  .nav-drop.open .nav-drop-btn .caret{transform:rotate(180deg)}
+  .submenu{display:none;position:absolute;top:calc(100% + .35rem);left:0;min-width:210px;
+    background:var(--surface);border:1px solid var(--line);border-radius:10px;
+    box-shadow:var(--shadow);padding:.35rem;z-index:60}
+  .nav-drop.open .submenu{display:block}
+  .submenu a{display:block;font-size:.88rem;padding:.5rem .6rem;border-radius:7px;
+    color:var(--ink);border:none}
+  .submenu a:hover{background:var(--surface-2);color:var(--accent);text-decoration:none}
+
+  .layout{max-width:var(--maxw);margin:0 auto;padding:1.5rem 1.25rem 3rem;
+    display:grid;grid-template-columns:240px 1fr;gap:1.5rem}
+
+  nav.side{position:sticky;top:70px;align-self:start;font-size:.88rem}
+  .side-label{font-size:.68rem;text-transform:uppercase;letter-spacing:.11em;color:var(--muted);font-weight:700;padding:0 .65rem .5rem}
+  nav.side a{display:block;padding:.4rem .65rem;border-radius:8px;color:var(--muted);border-left:2px solid transparent;line-height:1.35}
+  nav.side a:hover{background:var(--surface-2);color:var(--ink);text-decoration:none}
+  nav.side a.active{color:var(--accent);border-left-color:var(--accent);background:var(--accent-soft);font-weight:600}
+  main{min-width:0}
+  .eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);
+    font-weight:700;margin-bottom:.4rem}
+  .lede{color:var(--muted);font-size:1.05rem}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.25rem;box-shadow:var(--shadow);margin-bottom:1rem}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;
+    gap:.5rem;margin-bottom:.75rem}
+  .section-head h2{font-size:1.05rem}
+  .section-num{font-weight:800;color:var(--accent);font-size:1.1rem}
+
+  /* Form controls */
+  label.field{display:block;font-size:.82rem;font-weight:600;color:var(--ink);
+    margin:0 0 .35rem}
+  input.field, textarea.field, select.field{
+    width:100%;font:inherit;font-size:.92rem;padding:.55rem .7rem;
+    background:var(--surface-2);border:1px solid var(--line);border-radius:8px;
+    color:var(--ink)}
+  input.field:focus, textarea.field:focus, select.field:focus{
+    outline:none;border-color:var(--accent)}
+  textarea.field{resize:vertical;min-height:70px;font-family:inherit}
+  textarea.field.map{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:.78rem;line-height:1.5;white-space:pre;overflow-x:auto;min-height:240px;
+    tab-size:2}
+  input.small{width:140px}
+  .field-group{display:grid;gap:.6rem}
+  .field-group.grid-2{grid-template-columns:repeat(2,1fr)}
+  .field-group.grid-3{grid-template-columns:repeat(3,1fr)}
+  .field-row{display:flex;gap:.6rem;align-items:flex-end}
+  .field-row > *{flex:1}
+
+  .hint{font-size:.78rem;color:var(--muted);margin-top:.25rem}
+
+  /* Trade-offs rows */
+  .trade-row{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;
+    align-items:end;margin-bottom:.5rem}
+  .trade-row:last-child{margin-bottom:0}
+
+  /* List */
+  .notes-list{display:flex;flex-direction:column;gap:.5rem}
+  .note-item{display:flex;align-items:flex-start;gap:.7rem;padding:.75rem;
+    border:1px solid var(--line);border-radius:10px;background:var(--surface-2);
+    cursor:pointer;transition:.15s}
+  .note-item:hover{border-color:var(--accent);background:var(--surface)}
+  .note-item.selected{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%, transparent)}
+  .note-item .num{font-weight:800;color:var(--muted);font-size:1rem;flex:none}
+  .note-item .body{flex:1;min-width:0}
+  .note-item .title{font-weight:600;font-size:.95rem;color:var(--ink);margin:0 0 .15rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .note-item .excerpt{font-size:.8rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .note-item .when{font-size:.72rem;color:var(--muted);margin-top:.2rem}
+
+  .btn{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);
+    background:var(--surface);color:var(--ink);padding:.55rem .85rem;border-radius:9px;
+    font:inherit;font-size:.86rem;font-weight:600;cursor:pointer}
+  .btn:hover{background:var(--surface-2)}
+  .btn.primary{background:var(--accent);color:#fff;border-color:transparent}
+  .btn.primary:hover{opacity:.92}
+  .btn.danger{color:var(--accent-2);border-color:color-mix(in srgb,var(--accent-2) 35%, transparent)}
+  .btn.danger:hover{background:var(--accent-2-soft)}
+  .btn.toolbar{border:none;padding:.28rem .5rem;font-size:.8rem}
+  .toolbar{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.75rem}
+  .empty{color:var(--muted);font-size:.9rem;padding:2rem 0;text-align:center}
+
+  .editor{display:flex;flex-direction:column;gap:.75rem}
+  .editor input.title{width:100%;font:inherit;font-size:1.25rem;font-weight:700;
+    background:transparent;border:none;border-bottom:1px solid var(--line);padding:.5rem 0;
+    color:var(--ink)}
+  .editor input.title:focus{outline:none;border-bottom-color:var(--accent)}
+  .editor .meta{font-size:.78rem;color:var(--muted);display:flex;gap:1rem}
+  .editor-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.75rem;
+    border-top:1px solid var(--line);padding-top:.75rem}
+  .status{font-size:.82rem;color:var(--muted);min-height:1.2em;margin-top:.4rem}
+  .status.ok{color:var(--accent)}
+
+  .collapse{margin-bottom:.6rem}
+  .collapse-head{display:flex;align-items:center;justify-content:space-between;
+    cursor:pointer;padding:.55rem;border:1px solid var(--line);border-radius:8px;
+    background:var(--surface-2);font-weight:600;font-size:.9rem;user-select:none}
+  .collapse-head:hover{border-color:var(--accent)}
+  .collapse-head .chevron{font-size:.65rem;transition:transform .15s}
+  .collapse.open .chevron{transform:rotate(90deg)}
+  .collapse-body{padding:.6rem 0 0}
+  .collapse.open .collapse-body{display:block}
+
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr;gap:1rem;padding-top:1rem}
+    .brand small{display:none}
+    .trade-row{grid-template-columns:1fr;gap:.4rem}
+    .field-group.grid-2,.field-group.grid-3{grid-template-columns:1fr}
+    nav.side{position:static;display:flex;gap:.4rem;overflow-x:auto;padding-bottom:.4rem;font-size:.8rem}
+    nav.side a{white-space:nowrap;border-left:none;border-bottom:2px solid transparent;border-radius:8px;padding:.4rem .6rem}
+    nav.side a.active{border-left:none;border-bottom-color:var(--accent)}
+    .side-label{display:none}
+  }
+  @media print{header.top,.icon-btn,.editor-actions,nav.side,.note-item{display:none!important}
+    body{background:#fff;color:#000}.card{box-shadow:none;border-color:#ccc}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <span class="dot" aria-hidden="true"></span>
+      <span>AI Architect Prep<small>design notes</small></span>
+    </div>
+    <div class="spacer"></div>
+    <a href="index.html" class="icon-btn" title="Back to hub">↩</a>
+    <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">◐</button>
+    <button class="icon-btn" onclick="window.print()" title="Print / Save as PDF" aria-label="Print">⤓</button>
+  </div>
+</header>
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">AI Architect Prep</a>
+    <div class="nav-links">
+      <a href="index.html">🏠 Hub</a>
+      <a href="study-plan.html">Study Plan</a>
+      <a href="progress.html">Progress</a>
+      <a href="book-notes.html">Book Notes</a>
+      <a href="design-template.html">Design Template</a>
+      <a href="notes.html" class="active">Notes</a>
+      <div class="nav-drop" id="navDrop">
+        <button class="nav-drop-btn" id="navDropBtn" aria-expanded="false" aria-haspopup="true">System Designs <span class="caret">▾</span></button>
+        <div class="submenu" role="menu">
+          <a href="fraud-detection.html" role="menuitem">Fraud Detection</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="layout">
+  <nav class="side" id="sideNav">
+    <div class="side-label">On this page</div>
+    <a href="#c1">1. Clarify</a>
+    <a href="#c2">2. NFRs</a>
+    <a href="#c3">3. Approach</a>
+    <a href="#c4">4. Components &amp; Data Flow</a>
+    <a href="#c5">5. Trade-offs</a>
+    <a href="#c6">6. Risks</a>
+    <a href="#c7">7. Decision</a>
+  </nav>
+
+  <main>
+    <div id="editorPlaceholder" class="card">
+      <p>Select a saved note from the list, or create a new one. Fill the one-page design template fields below; changes auto-save to the backend.</p>
+    </div>
+
+    <div class="editor" id="editor" hidden>
+      <div class="section-head">
+        <input class="title" id="noteTitle" placeholder="Design title (e.g. Real-time fraud scoring)" />
+        <div class="meta"><span id="noteWhen">—</span> · <span id="noteType">design</span></div>
+      </div>
+
+      <!-- 1. Clarify -->
+      <div class="card collapse open" id="c1">
+        <div class="collapse-head"><span>1. Clarify — Ask before you design</span><span class="chevron">▸</span></div>
+        <div class="collapse-body field-group grid-2">
+          <div><label class="field">Goal — What business metric moves?</label><textarea class="field" id="f_clarify_goal" placeholder="CTR, conversion, revenue, fraud caught…"></textarea><div class="hint">e.g. improve homepage CTR by 5%</div></div>
+          <div><label class="field">Scale — QPS, DAU/MAU, data volume, peak vs average</label><textarea class="field" id="f_clarify_scale" placeholder="e.g. 4k QPS peak, 2M MAU"></textarea></div>
+          <div><label class="field">Latency — p50/p99 target? Real-time or batch?</label><textarea class="field" id="f_clarify_latency" placeholder="p99 &lt; 200 ms, real-time"></textarea></div>
+          <div><label class="field">Data — What exists? Labels? History? PII? EU residency?</label><textarea class="field" id="f_clarify_data" placeholder=""></textarea></div>
+          <div><label class="field">Team &amp; Budget — Headcount, skills, spend ceiling, build vs buy</label><textarea class="field" id="f_clarify_team" placeholder=""></textarea></div>
+          <div><label class="field">Constraints — Compliance, latency, cost, vendor limits, cold start</label><textarea class="field" id="f_clarify_constraints" placeholder=""></textarea></div>
+        </div>
+      </div>
+
+      <!-- 2. NFRs -->
+      <div class="card collapse open" id="c2">
+        <div class="collapse-head"><span>2. Define NFRs — Quantify</span><span class="chevron">▸</span></div>
+        <div class="collapse-body field-group grid-3">
+          <div><label class="field">Latency (p99 <span class="small">ms</span>)</label><input class="field small" id="f_nfr_latency" placeholder="e.g. 200"></div>
+          <div><label class="field">Availability (99.<span class="small">%</span>)</label><input class="field small" id="f_nfr_availability" placeholder="e.g. 9"></div>
+          <div><label class="field">Freshness</label><input class="field" id="f_nfr_freshness" placeholder="Real-time / hourly / daily"></div>
+          <div><label class="field">Cost ($<span class="small">/month</span>)</label><input class="field small" id="f_nfr_cost" placeholder=""></div>
+          <div><label class="field">Privacy / compliance</label><input class="field" id="f_nfr_privacy" placeholder="GDPR / residency / PII"></div>
+          <div><label class="field">Scalability</label><input class="field" id="f_nfr_scalability" placeholder="__ QPS / __ users"></div>
+          <div><label class="field">Accuracy</label><input class="field" id="f_nfr_accuracy" placeholder="AUC / F1 / hit-rate @ K"></div>
+        </div>
+      </div>
+
+      <!-- 3. Approach -->
+      <div class="card collapse open" id="c3">
+        <div class="collapse-head"><span>3. Choose Approach</span><span class="chevron">▸</span></div>
+        <div class="collapse-body field-group">
+          <div style="font-weight:600;margin-bottom:.4rem;color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.08em">Decisions</div>
+          <div class="field-group grid-3">
+            <div><label class="field">Model type</label><textarea class="field" id="f_appr_model" placeholder="Rules / classical ML vs LLM / fine-tune"></textarea><div class="hint">You chose · because</div></div>
+            <div><label class="field">Serving</label><textarea class="field" id="f_appr_serving" placeholder="Batch vs real-time / streaming"></textarea><div class="hint">You chose · because</div></div>
+            <div><label class="field">Build vs buy</label><textarea class="field" id="f_appr_buildbuy" placeholder="Custom vs managed service"></textarea><div class="hint">You chose · because</div></div>
+          </div>
+          <div class="field-group">
+            <div><label class="field">Data</label><textarea class="field" id="f_appr_data" placeholder="Feature store vs raw DB / vector DB"></textarea><div class="hint">You chose · because</div></div>
+            <div><label class="field">Don't build in v1</label><textarea class="field" id="f_appr_dontbuild" placeholder=""></textarea></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Components & Data Flow -->
+      <div class="card collapse open" id="c4">
+        <div class="collapse-head"><span>4. Components &amp; Data Flow</span><span class="chevron">▸</span></div>
+        <div class="collapse-body field-group">
+          <div>
+            <label class="field">Flow diagram</label>
+            <textarea class="field map" id="f_flow_diagram" wrap="off" spellcheck="false" aria-label="Flow diagram">[ Client / POS / App ] → [ API Gateway / Auth ] → [ Ingestion (Kafka / Kinesis) ]
+                                                           ↓
+                                                [ Stream Processing ]
+                                                           ↓
+                                                [ Feature Store ]
+                                                           ↓
+                                                [ Rules Engine ]
+                                                           ↓
+                                                [ Model Server ]
+                                                           ↓
+                                                [ Scoring Aggregator ]
+                                                           ↓
+                                                [ Decision: Approve / Review / Decline ] → [ User ]
+                                                           ↓
+                                                [ Feedback ]
+                                                           ↓
+                                                [ Monitoring ]</textarea>
+            <div class="hint">Edit the boxes and arrows to match your design — one component per box.</div>
+          </div>
+          <div class="field-group grid-2">
+            <div><label class="field">Ingestion</label><textarea class="field" id="f_flow_ingestion" placeholder="Kafka topic for raw transaction events (auth requests)"></textarea></div>
+            <div><label class="field">Stream Processing</label><textarea class="field" id="f_flow_stream" placeholder="Flink/Spark Streaming computes real-time features"></textarea></div>
+            <div><label class="field">Feature Store</label><textarea class="field" id="f_flow_featurestore" placeholder="Redis cluster for sub-ms lookup; Postgres for historical profiles"></textarea></div>
+            <div><label class="field">Rules Engine</label><textarea class="field" id="f_flow_rulesengine" placeholder="Lightweight rule checks — velocity spikes, blocked countries, high-risk MCC codes"></textarea></div>
+            <div><label class="field">Model Server</label><textarea class="field" id="f_flow_modelserver" placeholder="XGBoost/LightGBM model loaded in memory; served via Triton/FastAPI"></textarea></div>
+            <div><label class="field">Scoring Aggregator</label><textarea class="field" id="f_flow_scoringaggregator" placeholder="Weighted combination of rules score + model probability"></textarea></div>
+            <div><label class="field">Decision Service</label><textarea class="field" id="f_flow_decisionservice" placeholder="Apply business thresholds — auto-approve, auto-decline, manual review"></textarea></div>
+            <div><label class="field">Feedback Loop</label><textarea class="field" id="f_flow_feedbackloop" placeholder="Chargeback webhooks + manual review outcomes; weekly batch retraining"></textarea></div>
+            <div><label class="field">Monitoring</label><textarea class="field" id="f_flow_monitoring" placeholder="Drift detection on input features, FP/FN rates, p99 latency dashboard"></textarea></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Trade-offs -->
+      <div class="card collapse open" id="c5">
+        <div class="collapse-head"><span>5. Trade-offs — Name at least 3</span><span class="chevron">▸</span></div>
+        <div class="collapse-body field-group">
+          <table style="width:100%;border-collapse:collapse;font-size:.92rem">
+            <thead>
+              <tr style="border-bottom:1px solid var(--line)">
+                <th style="text-align:left;padding:.5rem">Decision</th>
+                <th style="text-align:left;padding:.5rem">Chose</th>
+                <th style="text-align:left;padding:.5rem">Rejected</th>
+                <th style="text-align:left;padding:.5rem">Because (cost vs benefit)</th>
+              </tr>
+            </thead>
+            <tbody id="tradeBody">
+              <tr class="trade-row">
+                <td><input class="field" id="t0_decision" placeholder="e.g. Model type"></td>
+                <td><input class="field" id="t0_chose" placeholder=""></td>
+                <td><input class="field" id="t0_rejected" placeholder=""></td>
+                <td><input class="field" id="t0_because" placeholder=""></td>
+              </tr>
+              <tr class="trade-row">
+                <td><input class="field" id="t1_decision" placeholder=""></td>
+                <td><input class="field" id="t1_chose" placeholder=""></td>
+                <td><input class="field" id="t1_rejected" placeholder=""></td>
+                <td><input class="field" id="t1_because" placeholder=""></td>
+              </tr>
+              <tr class="trade-row">
+                <td><input class="field" id="t2_decision" placeholder=""></td>
+                <td><input class="field" id="t2_chose" placeholder=""></td>
+                <td><input class="field" id="t2_rejected" placeholder=""></td>
+                <td><input class="field" id="t2_because" placeholder=""></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="golden" style="background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 25%, transparent);border-radius:8px;padding:.7rem 1rem;font-size:.9rem;margin-top:.6rem"><b>Golden rule:</b> Every "chose" needs a "because" that names what you gave up.</div>
+        </div>
+      </div>
+
+      <!-- 6. Risks -->
+      <div class="card collapse open" id="c6">
+        <div class="collapse-head"><span>6. Risks &amp; Failure Modes</span><span class="chevron">▸</span></div>
+        <div class="collapse-body field-group">
+          <div><label class="field">At scale — What breaks at peak QPS?</label><textarea class="field" id="f_risk_scale" placeholder=""></textarea></div>
+          <div><label class="field">Cold start — New users / items / model version?</label><textarea class="field" id="f_risk_cold" placeholder=""></textarea></div>
+          <div><label class="field">Silent failure — Drift, bad embeddings — how detected?</label><textarea class="field" id="f_risk_silent" placeholder=""></textarea></div>
+          <div><label class="field">Compliance — PII, residency, audit trail, erasure</label><textarea class="field" id="f_risk_compliance" placeholder=""></textarea></div>
+          <div><label class="field">Vendor / lock-in — Single cloud? Proprietary model? Exit cost?</label><textarea class="field" id="f_risk_vendor" placeholder=""></textarea></div>
+        </div>
+      </div>
+
+      <!-- 7. Decision -->
+      <div class="card collapse open" id="c7">
+        <div class="collapse-head"><span>7. Decision — One paragraph</span><span class="chevron">▸</span></div>
+        <div class="collapse-body field-group">
+          <div><label class="field">v1 — Build … using …, serve via …, store in …</label><textarea class="field" id="f_dec_v1" placeholder=""></textarea></div>
+          <div><label class="field">Biggest accepted risk</label><textarea class="field" id="f_dec_risk" placeholder=""></textarea></div>
+          <div><label class="field">First validation — Ship …, measure …, expand if …</label><textarea class="field" id="f_dec_validation" placeholder=""></textarea></div>
+        </div>
+      </div>
+
+      <div class="editor-actions">
+        <button class="btn primary" id="saveBtn" type="button">Save note</button>
+        <button class="btn danger" id="deleteBtn" type="button">Delete note</button>
+        <button class="btn" id="cancelBtn" type="button">Cancel</button>
+      </div>
+      <p class="status" id="saveStatus" role="status" aria-live="polite"></p>
+    </div>
+  </main>
+</div>
+
+<footer>
+  AI Technical Architect — 12-Week Prep · Design Notes · Dec 2026 – Feb 2027
+</footer>
+
+<script>
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('themeBtn');
+  const savedTheme = localStorage.getItem('aia-theme');
+  if (savedTheme) root.setAttribute('data-theme', savedTheme);
+  else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) root.setAttribute('data-theme', 'dark');
+  themeBtn.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('aia-theme', next);
+  });
+
+  const navDrop = document.getElementById('navDrop');
+  const navDropBtn = document.getElementById('navDropBtn');
+  if (navDrop && navDropBtn) {
+    navDropBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = navDrop.classList.toggle('open');
+      navDropBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('click', () => {
+      navDrop.classList.remove('open');
+      navDropBtn.setAttribute('aria-expanded', 'false');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        navDrop.classList.remove('open');
+        navDropBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  // ---- Design-note backend client ----
+  const API = location.protocol + '//' + location.hostname + (location.port ? ':' + location.port : '') + '/api/notes';
+  const editor = document.getElementById('editor');
+  const placeholder = document.getElementById('editorPlaceholder');
+  const noteTitle = document.getElementById('noteTitle');
+  const noteWhen = document.getElementById('noteWhen');
+  const noteType = document.getElementById('noteType');
+  const saveBtn = document.getElementById('saveBtn');
+  const deleteBtn = document.getElementById('deleteBtn');
+  const cancelBtn = document.getElementById('cancelBtn');
+  const saveStatus = document.getElementById('saveStatus');
+
+  // All editable fields, keyed by their logical section
+  const FIELDS = {
+    clarify: ['goal','scale','latency','data','team','constraints'],
+    nfrs: ['latency','availability','freshness','cost','privacy','scalability','accuracy'],
+    approach: ['model','serving','buildbuy','data','dontbuild'],
+    flow: ['diagram','ingestion','stream','featurestore','rulesengine','modelserver','scoringaggregator','decisionservice','feedbackloop','monitoring'],
+    risks: ['scale','cold','silent','compliance','vendor'],
+    decision: ['v1','risk','validation']
+  };
+
+  // The flow diagram ships pre-filled in the markup; remember it so a new note
+  // starts from the same example instead of an empty box.
+  const FLOW_DIAGRAM_DEFAULT = $('f_flow_diagram').value;
+
+  // Older notes stored these flow components under the previous key names.
+  const FLOW_LEGACY_KEYS = { featurestore: 'feature', modelserver: 'model', feedbackloop: 'feedback' };
+
+  let notes = [];
+  let editingId = null;
+  let saveTimer = null;
+  // Markup uses short id prefixes (f_nfr_, f_appr_, f_risk_, f_dec_) while the
+  // section keys saved in note JSON stay plural (nfrs, approach, risks, decision).
+  const SECTION_PREFIX = {
+    clarify: 'f_clarify_', nfrs: 'f_nfr_', approach: 'f_appr_',
+    flow: 'f_flow_', risks: 'f_risk_', decision: 'f_dec_'
+  };
+
+  function $(id){ return document.getElementById(id); }
+  function fieldId(section, key){ return (SECTION_PREFIX[section] || ('f_' + section + '_')) + key; }
+  function tradeId(row, key){ return 't' + row + '_' + key; }
+
+  function setSaveStatus(msg, ok){ saveStatus.textContent = msg; saveStatus.className = 'status ' + (ok ? 'ok' : ''); }
+
+  function escapeHtml(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"}[c])); }
+  function formatWhen(iso){ if (!iso) return '—'; const d = new Date(iso); return d.toLocaleString(undefined, {date:'short', time:'short'}); }
+
+  async function loadNotes(){
+    try {
+      const res = await fetch(API);
+      if (!res.ok) throw new Error('failed to load notes');
+      notes = await res.json();
+    } catch (err) {
+      console.error(err);
+    }
+    // Always reveal the editor so fields are editable immediately,
+    // even if the backend is down or there are existing notes.
+    newNote();
+  }
+
+  function parseContent(note){
+    try {
+      if (note && typeof note === 'string') {
+        const parsed = JSON.parse(note);
+        if (parsed && typeof parsed === 'object') return parsed;
+      }
+      if (note && typeof note === 'object') return note;
+    } catch (_e) {}
+    return {};
+  }
+
+  function openNote(id){
+    const n = notes.find(x => x.id === id);
+    if (!n) return;
+    editingId = n.id;
+    noteTitle.value = n.title || '';
+    noteType.textContent = n.type || 'generic';
+    noteWhen.textContent = 'Updated ' + formatWhen(n.updated_at || n.created_at);
+    const d = parseContent(n.content);
+
+    // Clarify
+    setField('clarify','goal', d.clarify && d.clarify.goal);
+    setField('clarify','scale', d.clarify && d.clarify.scale);
+    setField('clarify','latency', d.clarify && d.clarify.latency);
+    setField('clarify','data', d.clarify && d.clarify.data);
+    setField('clarify','team', d.clarify && d.clarify.team);
+    setField('clarify','constraints', d.clarify && d.clarify.constraints);
+
+    // NFRs
+    setField('nfrs','latency', d.nfrs && d.nfrs.latency);
+    setField('nfrs','availability', d.nfrs && d.nfrs.availability);
+    setField('nfrs','freshness', d.nfrs && d.nfrs.freshness);
+    setField('nfrs','cost', d.nfrs && d.nfrs.cost);
+    setField('nfrs','privacy', d.nfrs && d.nfrs.privacy);
+    setField('nfrs','scalability', d.nfrs && d.nfrs.scalability);
+    setField('nfrs','accuracy', d.nfrs && d.nfrs.accuracy);
+
+    // Approach
+    setField('approach','model', d.approach && d.approach.model);
+    setField('approach','serving', d.approach && d.approach.serving);
+    setField('approach','buildbuy', d.approach && d.approach.buildbuy);
+    setField('approach','data', d.approach && d.approach.data);
+    setField('approach','dontbuild', d.approach && d.approach.dontbuild);
+
+    // Flow — the 9 components plus the diagram, with fallbacks for notes saved
+    // under the older flow keys (feature / model / feedback).
+    const flowData = d.flow || {};
+    FIELDS.flow.forEach(k => {
+      const legacy = FLOW_LEGACY_KEYS[k];
+      const v = flowData[k] != null ? flowData[k] : (legacy ? flowData[legacy] : '');
+      setField('flow', k, v);
+    });
+
+    // Trade-offs (3 rows)
+    const tos = (d.tradeoffs && Array.isArray(d.tradeoffs)) ? d.tradeoffs : [];
+    for (let i = 0; i < 3; i++) {
+      const t = tos[i] || {};
+      $(tradeId(i,'decision')).value = t.decision || '';
+      $(tradeId(i,'chose')).value = t.chose || '';
+      $(tradeId(i,'rejected')).value = t.rejected || '';
+      $(tradeId(i,'because')).value = t.because || '';
+    }
+
+    // Risks
+    setField('risks','scale', d.risks && d.risks.scale);
+    setField('risks','cold', d.risks && d.risks.cold);
+    setField('risks','silent', d.risks && d.risks.silent);
+    setField('risks','compliance', d.risks && d.risks.compliance);
+    setField('risks','vendor', d.risks && d.risks.vendor);
+
+    // Decision
+    setField('decision','v1', d.decision && d.decision.v1);
+    setField('decision','risk', d.decision && d.decision.risk);
+    setField('decision','validation', d.decision && d.decision.validation);
+
+    editor.hidden = false;
+    placeholder.hidden = true;
+    deleteBtn.hidden = false;
+    saveStatus.textContent = '';
+    noteTitle.focus();
+  }
+
+  function setField(section, key, value){
+    const el = $(fieldId(section, key));
+    if (el) el.value = value == null ? '' : value;
+  }
+
+  function newNote(){
+    editingId = null;
+    noteTitle.value = '';
+    noteType.textContent = 'design';
+    noteWhen.textContent = '—';
+    deleteBtn.hidden = true;
+    saveStatus.textContent = '';
+    Object.keys(FIELDS).forEach(sec => {
+      FIELDS[sec].forEach(k => setField(sec, k, ''));
+    });
+    setField('flow', 'diagram', FLOW_DIAGRAM_DEFAULT);
+    for (let i = 0; i < 3; i++) {
+      $(tradeId(i,'decision')).value = '';
+      $(tradeId(i,'chose')).value = '';
+      $(tradeId(i,'rejected')).value = '';
+      $(tradeId(i,'because')).value = '';
+    }
+    editor.hidden = false;
+    placeholder.hidden = true;
+    noteTitle.focus();
+  }
+
+  function cancelEdit(){
+    editingId = null;
+    editor.hidden = true;
+    placeholder.hidden = false;
+  }
+
+  function gather(){
+    const d = { type: 'design' };
+    Object.keys(FIELDS).forEach(sec => {
+      d[sec] = {};
+      FIELDS[sec].forEach(k => {
+        const el = $(fieldId(sec, k));
+        d[sec][k] = el ? el.value.trim() : '';
+      });
+    });
+    const tos = [];
+    for (let i = 0; i < 3; i++) {
+      tos.push({
+        decision: $(tradeId(i,'decision')).value.trim(),
+        chose: $(tradeId(i,'chose')).value.trim(),
+        rejected: $(tradeId(i,'rejected')).value.trim(),
+        because: $(tradeId(i,'because')).value.trim()
+      });
+    }
+    d.tradeoffs = tos;
+    return d;
+  }
+
+  async function saveNote(){
+    const title = noteTitle.value.trim();
+    if (!title) { noteTitle.focus(); return; }
+    const design = gather();
+    const payload = { title, content: JSON.stringify(design), type: 'design' };
+    try {
+      let note;
+      if (editingId) {
+        const res = await fetch(API + '/' + editingId, {
+          method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error('update failed');
+        note = await res.json();
+      } else {
+        const res = await fetch(API, {
+          method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error('create failed');
+        note = await res.json();
+      }
+      editingId = note.id;
+      noteType.textContent = note.type || 'design';
+      noteWhen.textContent = 'Updated ' + formatWhen(note.updated_at);
+      setSaveStatus('Saved to backend.', true);
+
+      // Optimistic local sync — update our copy instead of refetching every note
+      const idx = notes.findIndex(x => x.id === note.id);
+      if (idx !== -1) notes.splice(idx, 1);
+      notes.unshift(note);
+    } catch (err) {
+      setSaveStatus('Save failed: ' + err.message, false);
+      console.error(err);
+    }
+  }
+
+  async function deleteNote(){
+    if (!editingId) return;
+    if (!confirm('Delete this design note?')) return;
+    try {
+      const res = await fetch(API + '/' + editingId, { method: 'DELETE' });
+      if (!res.ok) throw new Error('delete failed');
+      cancelEdit();
+      setSaveStatus('Note deleted.', true);
+      await loadNotes();
+    } catch (err) {
+      setSaveStatus('Delete failed: ' + err.message, false);
+      console.error(err);
+    }
+  }
+
+  cancelBtn.addEventListener('click', cancelEdit);
+  saveBtn.addEventListener('click', saveNote);
+  deleteBtn.addEventListener('click', deleteNote);
+
+  // Auto-save on any field change (debounced)
+  function scheduleSave(){ if (!editingId) return; clearTimeout(saveTimer); saveTimer = setTimeout(saveNote, 500); }
+  Object.keys(FIELDS).forEach(sec => {
+    FIELDS[sec].forEach(k => {
+      $(fieldId(sec, k)).addEventListener('input', scheduleSave);
+    });
+  });
+  for (let i = 0; i < 3; i++) {
+    ['decision','chose','rejected','because'].forEach(k => {
+      $(tradeId(i, k)).addEventListener('input', scheduleSave);
+    });
+  }
+  noteTitle.addEventListener('input', scheduleSave);
+
+  // Collapse sections
+  document.querySelectorAll('.collapse-head').forEach(h => {
+    h.addEventListener('click', () => {
+      const card = h.parentElement;
+      const open = card.classList.toggle('open');
+      h.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  // Side menu active state (IntersectionObserver scroll-spy)
+  const sideLinks = Array.from(document.querySelectorAll('#sideNav a'));
+  const sideTargets = sideLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if (sideTargets.length && 'IntersectionObserver' in window) {
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          sideLinks.forEach(a => {
+            a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id);
+          });
+        }
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    sideTargets.forEach(t => spy.observe(t));
+  }
+
+  loadNotes();
+</script>
+<script>
+  // System Designs dropdown: add live design notes from the notes backend.
+  // Static entries stay as-is; if the API is unreachable we simply keep them.
+  (function () {
+    var submenu = document.querySelector('#navDrop .submenu');
+    if (!submenu) return;
+
+    var apiBase = location.protocol + '//' + location.hostname +
+      (location.port ? ':' + location.port : '') + '/api/notes';
+    var onNotesPage = /(^|\/)notes\.html$/.test(location.pathname);
+    var currentId = new URLSearchParams(location.search).get('id');
+
+    function addDesignLink(note) {
+      var title = String(note.title || '').trim() || 'Untitled design';
+      var a = document.createElement('a');
+      a.href = 'notes.html?id=' + encodeURIComponent(note.id);
+      a.setAttribute('role', 'menuitem');
+      a.dataset.noteId = String(note.id);
+      a.textContent = title;
+      a.title = title;
+      a.style.overflowWrap = 'anywhere';
+      if (onNotesPage && currentId !== null && String(note.id) === String(currentId)) {
+        a.classList.add('active');
+      }
+      submenu.appendChild(a);
+    }
+
+    fetch(apiBase, { headers: { Accept: 'application/json' } })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (list) {
+        if (!Array.isArray(list)) return;
+        var designs = list.filter(function (n) { return n && n.type === 'design'; });
+        if (designs.length) {
+          submenu.style.maxHeight = '70vh';
+          submenu.style.overflowY = 'auto';
+          submenu.style.maxWidth = 'min(280px, calc(100vw - 2.5rem))';
+        }
+        designs.forEach(addDesignLink);
+      })
+      .catch(function () {
+        // Backend down or unreachable: keep the static Fraud Detection entry.
+      });
+  })();
+</script>
+</body>
+</html>

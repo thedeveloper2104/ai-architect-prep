@@ -1,0 +1,18 @@
+{
+  "name": "ai-architect-prep",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "AI Technical Architect interview prep — React study site (Vite) with an Express/SQLite notes backend kept locally",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "build": "cd client && npm install && npm run build",
+    "preview": "cd client && npm run preview"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.0.0",
+    "cors": "^2.8.5",
+    "express": "^5.0.1"
+  }
+}

@@ -13,3 +13,11 @@ Thumbs.db
 
 # Local reference books (copyrighted — do not publish)
 books/
+
+# Notes backend data
+data/
+.env
+.env.local
+
+# Dependencies
+node_modules/
