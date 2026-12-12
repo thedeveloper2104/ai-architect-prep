@@ -1,6 +1,7 @@
 /* AI Architect Prep — shared layout: top bar, navigation, footer */
-import { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import { useDesigns } from '../context/DesignsContext';
 import { notesApi, backendUnreachable } from '../api';
 import { ThemeToggle } from './ThemeToggle';
 
@@ -17,17 +18,7 @@ const DESIGNS_LABEL = 'System Designs';
 
 export function Layout({ children }) {
   const location = useLocation();
-  const [designs, setDesigns] = useState([]);
-  const [loaded, setLoaded] = useState(false);
-
-  useEffect(() => {
-    notesApi.list()
-      .then(list => {
-        setDesigns((list || []).filter(n => n && n.type === 'design'));
-      })
-      .catch(() => { /* keep static entry only */ })
-      .finally(() => setLoaded(true));
-  }, []);
+  const { designs, loading } = useDesigns();
 
   const active = (to) => location.pathname === to || (to !== '/' && location.pathname.startsWith(to + '/'));
 
@@ -66,7 +57,7 @@ export function Layout({ children }) {
                 <Link to="/fraud-detection" role="menuitem" className={active('/fraud-detection') ? 'active' : undefined}>
                   Fraud Detection
                 </Link>
-                {loaded && designs.map(note => (
+                {!loading && designs.map(note => (
                   <a
                     key={note.id}
                     href={`/notes?id=${encodeURIComponent(note.id)}`}

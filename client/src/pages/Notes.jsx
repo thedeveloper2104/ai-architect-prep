@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { notesApi } from '../api';
+import { useDesigns } from '../context/DesignsContext';
 
 /* Default flow diagram text shipped with a new note (same as the static page) */
 const FLOW_DIAGRAM_DEFAULT = `[ Client / POS / App ] → [ API Gateway / Auth ] → [ Ingestion (Kafka / Kinesis) ]
@@ -128,6 +129,7 @@ export default function Notes() {
   const [statusOk, setStatusOk] = useState(false);
   const [listLoaded, setListLoaded] = useState(false);
   const saveTimer = useRef(null);
+  const { upsertDesign, removeDesign } = useDesigns();
 
   useEffect(() => {
     notesApi.list().then(list => {
@@ -206,6 +208,7 @@ export default function Notes() {
       setEditingId(String(note.id));
       setStatus('Saved to backend.', true);
       setStatusOk(true);
+      upsertDesign(note);
       setNotes(prev => {
         const idx = prev.findIndex(x => String(x.id) === String(note.id));
         const updated = prev.filter(x => String(x.id) !== String(note.id));
@@ -225,6 +228,7 @@ export default function Notes() {
       await notesApi.remove(editingId);
       setStatus('Note deleted.', true);
       setStatusOk(true);
+      removeDesign(editingId);
       setNotes(prev => prev.filter(x => String(x.id) !== String(editingId)));
       newNote();
     } catch (err) {
