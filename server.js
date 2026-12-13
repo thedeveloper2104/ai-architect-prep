@@ -101,6 +101,13 @@ app.get('/design-detail.html', (req, res) => {
   res.redirect(301, `/designs/${encodeURIComponent(id)}`);
 });
 
+// Redirect legacy relative link /designs/notes.html?id=X -> /notes?id=X (React editor route)
+app.get('/designs/notes.html', (req, res) => {
+  const id = req.query.id;
+  if (!id) return res.redirect(301, '/notes');
+  res.redirect(301, `/notes?id=${encodeURIComponent(id)}`);
+});
+
 // Built React app lives in client/dist (produced by `npm run build` / `vite build`).
 const distDir = path.join(__dirname, 'client', 'dist');
 

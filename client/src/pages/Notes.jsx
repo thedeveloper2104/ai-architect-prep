@@ -1,6 +1,6 @@
 /* AI Architect Prep — Notes: design-notes editor with 7-section template */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useSearchParams, Link } from 'react-router-dom';
+import { useSearchParams, Link, useParams } from 'react-router-dom';
 import { notesApi } from '../api';
 import { useDesigns } from '../context/DesignsContext';
 
@@ -121,8 +121,9 @@ function formatWhen(iso) {
 
 export default function Notes() {
   const [searchParams] = useSearchParams();
+  const { id: pathId } = useParams();
   const [notes, setNotes] = useState([]);
-  const [editingId, setEditingId] = useState(searchParams.get('id') || null);
+  const [editingId, setEditingId] = useState(searchParams.get('id') || pathId || null);
   const [form, setForm] = useState(emptySectionData());
   const [title, setTitle] = useState('');
   const [status, setStatus] = useState('');
@@ -131,15 +132,27 @@ export default function Notes() {
   const saveTimer = useRef(null);
   const { upsertDesign, removeDesign } = useDesigns();
 
+  // Effect 1: load notes from the backend (or localStorage fallback inside notesApi)
   useEffect(() => {
     notesApi.list().then(list => {
       setNotes(list || []);
-      const id = searchParams.get('id');
-      if (id) openNote(id);
-      else newNote();
       setListLoaded(true);
     });
-  }, [searchParams]);
+  }, []);
+
+  // Effect 2: open the requested note once notes have loaded.
+  // Re-running on `notes` ensures we don't read a stale closed-over array.
+  useEffect(() => {
+    const id = searchParams.get('id') || pathId;
+    if (!id) {
+      newNote();
+      return;
+    }
+    const n = notes.find(x => String(x.id) === String(id));
+    if (n) {
+      openNote(id);
+    }
+  }, [notes, searchParams, pathId]);
 
   const openNote = useCallback((id) => {
     const n = notes.find(x => String(x.id) === String(id));

@@ -246,10 +246,10 @@ export default function DesignNoteView() {
     ];
   }
 
-  const editUrl = `notes.html?id=${encodeURIComponent(note.id)}`;
+  const editUrl = `/notes?id=${encodeURIComponent(note.id)}`;
   const nextText = (
     <>
-      <b>Next:</b> Create another design in <a href="notes.html">Notes</a>, or return to <a href="/designs">saved designs</a>.
+      <b>Next:</b> Create another design in <a href="/notes">Notes</a>, or return to <a href="/designs">saved designs</a>.
     </>
   );
 

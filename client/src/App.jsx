@@ -27,6 +27,7 @@ export default function App() {
         <Route path="/progress" element={<Layout><Progress /></Layout>} />
         <Route path="/book-notes" element={<Layout><BookNotes /></Layout>} />
         <Route path="/design-template" element={<Layout><DesignTemplate /></Layout>} />
+        <Route path="/notes/:id" element={<Layout><Notes /></Layout>} />
         <Route path="/notes" element={<Layout><Notes /></Layout>} />
         <Route path="/fraud-detection" element={<Layout><FraudDetection /></Layout>} />
         <Route path="/designs/:id" element={<Layout><DesignNoteView /></Layout>} />
