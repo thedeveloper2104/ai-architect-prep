@@ -358,6 +358,36 @@ tr:last-child td { border-bottom: none }
 }
 .status { font-size: 0.82rem; color: var(--muted); min-height: 1.2em; margin-top: 0.4rem }
 .status.ok { color: var(--accent) }
+/* Toast success banner shown after a note saves */
+.toast {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: 8px;
+  background: var(--bg-secondary, rgba(0,0,0,0.06));
+  border: 1px solid var(--line);
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.85rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  animation: toastIn 200ms ease-out, toastOut 200ms ease-in 2800ms forwards;
+  opacity: 0;
+  pointer-events: none;
+}
+.toast.show { opacity: 1; animation-name: toastIn; animation-fill-mode: forwards; }
+@keyframes toastIn {
+  from { transform: translateX(120px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes toastOut {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(120px); opacity: 0; }
+}
 .empty { color: var(--muted); font-size: 0.9rem; padding: 2rem 0; text-align: center }
 
 /* Notes list */

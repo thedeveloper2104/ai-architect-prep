@@ -129,7 +129,9 @@ export default function Notes() {
   const [status, setStatus] = useState('');
   const [statusOk, setStatusOk] = useState(false);
   const [listLoaded, setListLoaded] = useState(false);
+  const [toastVisible, setToastVisible] = useState(false);
   const saveTimer = useRef(null);
+  const toastTimer = useRef(null);
   const { upsertDesign, removeDesign } = useDesigns();
 
   // Effect 1: load notes from the backend (or localStorage fallback inside notesApi)
@@ -207,6 +209,21 @@ export default function Notes() {
     saveTimer.current = setTimeout(() => saveNote(), 500);
   }, []);
 
+  const showToast = useCallback((msg) => {
+    setStatus(msg);
+    setStatusOk(true);
+    setToastVisible(true);
+    if (toastTimer.current) clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => setToastVisible(false), 3000);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (saveTimer.current) clearTimeout(saveTimer.current);
+      if (toastTimer.current) clearTimeout(toastTimer.current);
+    };
+  }, []);
+
   const saveNote = async () => {
     const t = title.trim();
     if (!t) { setStatus('Enter a title first.'); setStatusOk(false); return; }
@@ -221,6 +238,7 @@ export default function Notes() {
       setEditingId(String(note.id));
       setStatus('Saved to backend.', true);
       setStatusOk(true);
+      showToast('Note saved.');
       upsertDesign(note);
       setNotes(prev => {
         const idx = prev.findIndex(x => String(x.id) === String(note.id));
@@ -256,6 +274,11 @@ export default function Notes() {
 
   return (
     <section>
+      {toastVisible && (
+        <div className="toast show" role="status" aria-live="polite">
+          ✓ {status || 'Note saved.'}
+        </div>
+      )}
       {listLoaded ? (
         <>
           <div className="editor">
