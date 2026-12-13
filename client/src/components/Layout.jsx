@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { useDesigns } from '../context/DesignsContext';
 import { notesApi, backendUnreachable } from '../api';
 import { ThemeToggle } from './ThemeToggle';
+import { useState, useEffect } from 'react';
 
 const PAGES = [
   { to: '/', label: '🏠 Hub' },
@@ -19,6 +20,26 @@ const DESIGNS_LABEL = 'System Designs';
 export function Layout({ children }) {
   const location = useLocation();
   const { designs, loading } = useDesigns();
+  const [dropOpen, setDropOpen] = useState(false);
+
+  const toggleDrop = (e) => {
+    e.stopPropagation();
+    setDropOpen((o) => !o);
+  };
+
+  const closeDrop = () => setDropOpen(false);
+
+  // Close dropdown on outside click or Escape
+  useEffect(() => {
+    const onClick = () => closeDrop();
+    const onKey = (e) => e.key === 'Escape' && closeDrop();
+    document.addEventListener('click', onClick);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('click', onClick);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, []);
 
   const active = (to) => location.pathname === to || (to !== '/' && location.pathname.startsWith(to + '/'));
 
@@ -49,8 +70,8 @@ export function Layout({ children }) {
                 {p.label}
               </Link>
             ))}
-            <div className="nav-drop">
-              <button className="nav-drop-btn" aria-expanded={false} aria-haspopup="true">
+            <div className={`nav-drop${dropOpen ? ' open' : ''}`}>
+              <button className="nav-drop-btn" onClick={toggleDrop} aria-expanded={dropOpen} aria-haspopup="true">
                 {DESIGNS_LABEL} <span className="caret">▾</span>
               </button>
               <div className="submenu" role="menu">
@@ -58,15 +79,15 @@ export function Layout({ children }) {
                   Fraud Detection
                 </Link>
                 {!loading && designs.map(note => (
-                  <a
+                  <Link
                     key={note.id}
-                    href={`/notes?id=${encodeURIComponent(note.id)}`}
+                    to={`/designs/${note.id}`}
                     role="menuitem"
-                    className={active(`/notes?id=${note.id}`) ? 'active' : undefined}
-                    style={{ overflowWrap: 'anywhere' }}
+                    className={active(`/designs/${note.id}`) ? 'active' : undefined}
+                    style={{ overflowWrap: 'anywhere', display: 'block', padding: '0.5rem 0.6rem', borderRadius: '7px', color: 'var(--ink)', border: 'none', textDecoration: 'none' }}
                   >
                     {String(note.title || '').trim() || 'Untitled design'}
-                  </a>
+                  </Link>
                 ))}
               </div>
             </div>

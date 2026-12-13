@@ -1,8 +1,12 @@
-const express = require('express');
-const cors = require('cors');
-const Database = require('better-sqlite3');
-const path = require('path');
-const fs = require('fs');
+import express from 'express';
+import cors from 'cors';
+import Database from 'better-sqlite3';
+import path from 'path';
+import fs from 'fs';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = process.env.PORT || 4096;
@@ -90,6 +94,13 @@ app.delete('/api/notes/:id', (req, res) => {
   res.json({ ok: true });
 });
 
+// Redirect legacy design-detail.html?id=X to the unified React route /designs/:id
+app.get('/design-detail.html', (req, res) => {
+  const id = req.query.id;
+  if (!id) return res.status(400).json({ error: 'missing id' });
+  res.redirect(301, `/designs/${encodeURIComponent(id)}`);
+});
+
 // Built React app lives in client/dist (produced by `npm run build` / `vite build`).
 const distDir = path.join(__dirname, 'client', 'dist');
 
@@ -98,8 +109,19 @@ if (fs.existsSync(distDir)) {
   app.use(express.static(distDir));
 }
 
-// Catch-all: SPA fallback — serve the React app's index.html for any non-API route.
-app.use((_req, res) => {
+// Catch-all: serve a root HTML page directly if one exists (study-plan.html, progress.html, ...),
+// otherwise fall back to the React SPA's index.html for client-side routes.
+app.use((req, res) => {
+  if (req.path.endsWith('.html')) {
+    const resolved = path.resolve(path.join(__dirname, req.path));
+    if (
+      resolved.startsWith(__dirname + path.sep) &&
+      fs.existsSync(resolved) &&
+      fs.statSync(resolved).isFile()
+    ) {
+      return res.sendFile(resolved);
+    }
+  }
   const index = path.join(distDir, 'index.html');
   if (fs.existsSync(index)) {
     res.sendFile(index);

@@ -414,7 +414,19 @@ export default function StudyPlan() {
               </ul>
               <div className="res-line"><b>Resources:</b> {w.resources.map((r, j) => {
                 const [name, url] = r.split(' — ');
-                return <span key={j}>{j > 0 && ' · '}<Link to={url.startsWith('/') ? url : undefined} target={url.startsWith('/') ? undefined : '_blank'} rel="noopener">{name}</Link></span>;
+                const isInternal = url != null && url.startsWith('/');
+                return (
+                  <span key={j}>
+                    {j > 0 && ' · '}
+                    {url ? (
+                      <Link to={isInternal ? url : undefined} target={isInternal ? undefined : '_blank'} rel="noopener">
+                        {name}
+                      </Link>
+                    ) : (
+                      name
+                    )}
+                  </span>
+                );
               })}</div>
               <div className="tags">{w.tags.map((t, j) => <span key={j} className={`tag ${w.amber && j === w.tags.length - 1 ? 'amber' : ''}`}>{t}</span>)}</div>
             </div>

@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Design Detail — AI Architect Prep</title>
+<meta name="description" content="Read a saved AI system design note in the one-page template format." />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<style>
+  :root{
+    --bg:#faf9f7;--surface:#ffffff;--surface-2:#f4f2ee;--ink:#1c1b19;
+    --muted:#6b6862;--line:#e4e1da;--accent:#0f766e;--accent-soft:#e6f4f1;
+    --radius:14px;--shadow:0 1px 2px rgba(28,27,25,.04),0 8px 24px rgba(28,27,25,.05);
+    --maxw:1080px;
+  }
+  html[data-theme="dark"]{
+    --bg:#141312;--surface:#1d1c1a;--surface-2:#26241f;--ink:#f0eee9;
+    --muted:#a8a49c;--line:#33312c;--accent:#5eead4;--accent-soft:#12332e;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    line-height:1.6}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  h1,h2,h3{line-height:1.25;margin:0 0 .6em}
+  h1{font-size:clamp(1.8rem,4vw,2.4rem)}
+  h2{font-size:clamp(1.3rem,3vw,1.6rem)}
+  p{margin:0 0 1em}
+  code{background:var(--surface-2);padding:.1em .35em;border-radius:5px;font-size:.9em}
+  blockquote{border-left:3px solid var(--accent);margin:.5rem 0;padding:.4rem 1rem;color:var(--muted);font-style:italic;background:var(--surface-2);border-radius:0 8px 8px 0}
+  hr{border:none;border-top:1px solid var(--line);margin:1.5rem 0}
+  .chip{font-size:.78rem;padding:.25rem .6rem;border-radius:999px;background:var(--surface-2);
+    border:1px solid var(--line);color:var(--muted);display:inline-block;margin:.2rem .2rem 0 0}
+
+  header.top{position:relative;z-index:50;background:color-mix(in srgb,var(--bg) 88%, transparent);
+    backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .top-inner{max-width:var(--maxw);margin:0 auto;padding:.8rem 1.25rem;
+    display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:.6rem;font-weight:700;letter-spacing:-.02em}
+  .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);
+    box-shadow:0 0 0 4px var(--accent-soft)}
+  .brand small{display:block;font-weight:500;color:var(--muted);font-size:.72rem}
+  .spacer{flex:1}
+  .icon-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);
+    width:38px;height:38px;border-radius:10px;cursor:pointer;font-size:1rem;
+    display:grid;place-items:center;transition:.15s}
+  .icon-btn:hover{background:var(--surface-2)}
+  .site-nav{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:1px solid var(--line)}
+  .nav-inner{max-width:var(--maxw);margin:0 auto;padding:.5rem 1.25rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+  .nav-brand{font-weight:700;letter-spacing:-.02em;color:var(--ink);font-size:1rem;white-space:nowrap}
+  .nav-links{display:flex;gap:.4rem;flex:1;flex-wrap:wrap;align-items:center}
+  .nav-links a,.nav-drop-btn{font-size:.88rem;padding:.45rem .8rem;border-radius:8px;
+    color:var(--muted);white-space:nowrap;border:1px solid transparent;background:none;
+    font-family:inherit;cursor:pointer}
+  .nav-links a:hover,.nav-drop-btn:hover{background:var(--surface-2);color:var(--ink);text-decoration:none}
+  .nav-links a.active,.nav-drop-btn.active{background:color-mix(in srgb,var(--accent) 12%, transparent);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%, transparent)}
+  .nav-drop{position:relative}
+  .nav-drop-btn{display:inline-flex;align-items:center;gap:.3rem}
+  .nav-drop-btn .caret{font-size:.7rem;transition:transform .15s;display:inline-block}
+  .nav-drop.open .nav-drop-btn .caret{transform:rotate(180deg)}
+  .submenu{display:none;position:absolute;top:calc(100% + .35rem);left:0;min-width:210px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:.35rem;z-index:60}
+  .nav-drop.open .submenu{display:block}
+  .submenu a{display:block;font-size:.88rem;padding:.5rem .6rem;border-radius:7px;color:var(--ink);border:none}
+  .submenu a:hover{background:var(--surface-2);color:var(--accent);text-decoration:none}
+
+  .layout{max-width:var(--maxw);margin:0 auto;padding:2.5rem 1.25rem 3rem;
+    display:grid;grid-template-columns:200px 1fr;gap:2rem;align-items:start}
+  nav.side{position:sticky;top:70px;align-self:start;font-size:.88rem}
+  .side-label{font-size:.68rem;text-transform:uppercase;letter-spacing:.11em;color:var(--muted);font-weight:700;padding:0 .65rem .5rem}
+  nav.side a{display:block;padding:.4rem .65rem;border-radius:8px;color:var(--muted);border-left:2px solid transparent;line-height:1.35}
+  nav.side a:hover{background:var(--surface-2);color:var(--ink);text-decoration:none}
+  nav.side a.active{color:var(--accent);border-left-color:var(--accent);background:var(--accent-soft);font-weight:600}
+  main{min-width:0}
+  main [id]{scroll-margin-top:80px}
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr;gap:1rem}
+    nav.side{position:static;display:flex;gap:.4rem;overflow-x:auto;padding-bottom:.4rem;font-size:.8rem}
+    nav.side a{white-space:nowrap;border-left:none;border-bottom:2px solid transparent;border-radius:8px;padding:.4rem .6rem}
+    nav.side a.active{border-left:none;border-bottom-color:var(--accent)}
+    .side-label{display:none}
+  }
+  .eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);font-weight:700;margin-bottom:.4rem}
+  .lede{color:var(--muted);font-size:1.05rem}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.25rem;box-shadow:var(--shadow);margin-bottom:1rem}
+  .callout{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);
+    padding:.9rem 1.1rem;font-size:.9rem;margin:1rem 0}
+  pre{background:var(--surface-2);padding:1rem;border-radius:10px;font-size:.82rem;overflow-x:auto;margin:1rem 0}
+  table{width:100%;border-collapse:collapse;font-size:.92rem;margin:1rem 0}
+  th,td{text-align:left;padding:.6rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+  tr:last-child td{border-bottom:none}
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0 1rem}
+  .edit-bar{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
+  footer{max-width:var(--maxw);margin:0 auto;padding:2rem 1.25rem 3rem;color:var(--muted);
+    font-size:.8rem;border-top:1px solid var(--line)}
+
+  .chose{font-weight:600;color:var(--accent)}
+  .golden{background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 25%, transparent);
+    border-radius:8px;padding:.7rem 1rem;font-size:.9rem;margin-top:.6rem}
+
+  @media (max-width:560px){
+    .top-inner{flex-direction:column;align-items:flex-start;gap:.6rem}
+    .spacer{width:100%}
+  }
+  @media print{
+    header.top,.icon-btn,.edit-bar,nav.side{display:none!important}
+    .layout{display:block;max-width:none;padding:0}
+    body{background:#fff;color:#000}
+    .card{box-shadow:none;border-color:#ccc;break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <span class="dot" aria-hidden="true"></span>
+      <span>AI Architect Prep<small>design detail</small></span>
+    </div>
+    <div class="spacer"></div>
+    <a href="designs.html" class="icon-btn" title="Back to saved designs">↩</a>
+    <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">◐</button>
+    <button class="icon-btn" onclick="window.print()" title="Print / Save as PDF" aria-label="Print">⤓</button>
+  </div>
+</header>
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">AI Architect Prep</a>
+    <div class="nav-links">
+      <a href="index.html">🏠 Hub</a>
+      <a href="study-plan.html">Study Plan</a>
+      <a href="progress.html">Progress</a>
+      <a href="book-notes.html">Book Notes</a>
+      <a href="design-template.html">Design Template</a>
+      <a href="notes.html">Notes</a>
+      <div class="nav-drop" id="navDrop">
+        <button class="nav-drop-btn" id="navDropBtn" aria-expanded="false" aria-haspopup="true">System Designs <span class="caret">▾</span></button>
+        <div class="submenu" role="menu">
+          <a href="fraud-detection.html" role="menuitem">Fraud Detection</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="layout">
+  <nav class="side" id="sideNav">
+    <div class="side-label">On this page</div>
+    <a href="#overview">Overview</a>
+    <a href="#clarify">1. Clarify</a>
+    <a href="#nfrs">2. NFRs</a>
+    <a href="#approach">3. Approach</a>
+    <a href="#flow">4. Components &amp; Data Flow</a>
+    <a href="#tradeoffs">5. Trade-offs</a>
+    <a href="#risks">6. Risks</a>
+    <a href="#decision">7. Decision</a>
+  </nav>
+
+  <main>
+    <div id="viewContainer" class="view-mode"></div>
+    <div id="emptyState" class="empty" hidden>Design not found.</div>
+  </main>
+</div>
+
+<footer>
+  AI Technical Architect — 12-Week Prep · Design Detail · Dec 2026 – Feb 2027
+</footer>
+
+<script>
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('themeBtn');
+  const savedTheme = localStorage.getItem('aia-theme');
+  if (savedTheme) root.setAttribute('data-theme', savedTheme);
+  else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) root.setAttribute('data-theme', 'dark');
+  themeBtn.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('aia-theme', next);
+  });
+
+  const navDrop = document.getElementById('navDrop');
+  const navDropBtn = document.getElementById('navDropBtn');
+  if (navDrop && navDropBtn) {
+    navDropBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = navDrop.classList.toggle('open');
+      navDropBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('click', () => {
+      navDrop.classList.remove('open');
+      navDropBtn.setAttribute('aria-expanded', 'false');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        navDrop.classList.remove('open');
+        navDropBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  const API = location.protocol + '//' + location.hostname + (location.port ? ':' + location.port : '') + '/api/notes';
+  const viewContainer = document.getElementById('viewContainer');
+  const emptyEl = document.getElementById('emptyState');
+
+  function formatWhen(iso){ if (!iso) return '—'; const d = new Date(iso); return d.toLocaleString(undefined, {date:'short', time:'short'}); }
+  function escapeHtml(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+  function parseContent(note){
+    try {
+      if (note && typeof note === 'string') {
+        const parsed = JSON.parse(note);
+        if (parsed && typeof parsed === 'object') return parsed;
+      }
+      if (note && typeof note === 'object') return note;
+    } catch (_e) {}
+    return {};
+  }
+
+  async function loadDetail(){
+    const id = new URLSearchParams(location.search).get('id');
+    if (!id) { emptyEl.hidden = false; return; }
+    try {
+      const res = await fetch(API + '/' + id, { headers: { Accept: 'application/json' } });
+      if (res.status === 404) { emptyEl.hidden = false; return; }
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const note = await res.json();
+      render(note);
+    } catch (err) {
+      console.error(err);
+      emptyEl.textContent = 'Could not load design. Is the backend running?';
+      emptyEl.hidden = false;
+    }
+  }
+
+  function render(note){
+    const d = parseContent(note.content);
+    const clarify = d.clarify || {};
+    const nfrs = d.nfrs || {};
+    const approach = d.approach || {};
+    const flow = d.flow || {};
+    const risks = d.risks || {};
+    const decision = d.decision || {};
+    const tos = (d.tradeoffs && Array.isArray(d.tradeoffs)) ? d.tradeoffs : [];
+
+    let html = '';
+
+    // Header chips
+    html += '<div class="eyebrow">Saved design &middot; one-page template</div>';
+    html += '<h1 id="overview">' + escapeHtml(note.title || 'Untitled design') + '</h1>';
+    html += '<p class="lede">Template used: AI System Design Template &mdash; One Pager. Type: <b>' + escapeHtml(note.type || 'design') + '</b> &middot; Updated ' + escapeHtml(formatWhen(note.updated_at || note.created_at)) + '</p>';
+    html += '<div class="chips">';
+    html += '<span class="chip"><b>ID:</b> ' + escapeHtml(note.id) + '</span>';
+    html += '<span class="chip"><b>Created:</b> ' + escapeHtml(formatWhen(note.created_at)) + '</span>';
+    html += '<span class="chip"><b>Updated:</b> ' + escapeHtml(formatWhen(note.updated_at)) + '</span>';
+    html += '</div>';
+
+    // 1. Clarify
+    html += '<div class="card" id="clarify"><h2 style="font-size:1.15rem">1. Clarify &mdash; Questions I\'d Ask (before designing)</h2>';
+    html += '<table><thead><tr><th style="width:5%">#</th><th>Question</th><th>Answer</th></tr></thead><tbody>';
+    const clarifyRows = [
+      ['Goal', clarify.goal],
+      ['Scale', clarify.scale],
+      ['Latency', clarify.latency],
+      ['Data', clarify.data],
+      ['Team &amp; Budget', clarify.team],
+      ['Constraints', clarify.constraints]
+    ];
+    clarifyRows.forEach(([label, val], i) => {
+      html += '<tr><td>' + (i + 1) + '</td><td>' + escapeHtml(label) + '</td><td>' + escapeHtml(val || '') + '</td></tr>';
+    });
+    html += '</tbody></table></div>';
+
+    // 2. NFRs
+    html += '<div class="card" id="nfrs"><h2 style="font-size:1.15rem">2. NFRs &mdash; Quantified</h2>';
+    html += '<table><thead><tr><th style="width:25%">NFR</th><th style="width:40%">Target</th><th>Answer</th></tr></thead><tbody>';
+    const nfrRows = [
+      ['Latency', nfrs.latency],
+      ['Availability', nfrs.availability],
+      ['Freshness', nfrs.freshness],
+      ['Cost', nfrs.cost],
+      ['Privacy / compliance', nfrs.privacy],
+      ['Scalability', nfrs.scalability],
+      ['Accuracy', nfrs.accuracy]
+    ];
+    nfrRows.forEach(([label, val]) => {
+      html += '<tr><td>' + escapeHtml(label) + '</td><td>' + escapeHtml(val || '') + '</td><td></td></tr>';
+    });
+    html += '</tbody></table></div>';
+
+    // 3. Approach
+    html += '<div class="card" id="approach"><h2 style="font-size:1.15rem">3. Choose Approach</h2>';
+    html += '<table><thead><tr><th>Decision</th><th>Option A</th><th>Option B</th><th>Chose</th><th>Because</th></tr></thead><tbody>';
+    const approachRows = [
+      ['Model type', approach.model],
+      ['Serving', approach.serving],
+      ['Build vs buy', approach.buildbuy],
+      ['Data', approach.data],
+      ["Don't build in v1", approach.dontbuild]
+    ];
+    approachRows.forEach(([label, val]) => {
+      html += '<tr><td>' + escapeHtml(label) + '</td><td></td><td></td><td class="chose">' + escapeHtml(val || '') + '</td><td></td></tr>';
+    });
+    html += '<tr><td colspan="4">What we don\'t build in v1</td><td class="chose">' + escapeHtml(approach.dontbuild || '') + '</td></tr>';
+    html += '<tr><td colspan="5">Because: record your trade-off reasoning here.</td></tr>';
+    html += '</tbody></table></div>';
+
+    // 4. Components & Data Flow
+    html += '<div class="card" id="flow"><h2 style="font-size:1.15rem">4. Components &amp; Data Flow</h2>';
+    if (flow.diagram) html += '<pre>' + escapeHtml(flow.diagram) + '</pre>';
+    const flowLabels = {
+      ingestion: 'Ingestion', stream: 'Stream Processing', featurestore: 'Feature Store',
+      rulesengine: 'Rules Engine', modelserver: 'Model Server', scoringaggregator: 'Scoring Aggregator',
+      decisionservice: 'Decision Service', feedbackloop: 'Feedback Loop', monitoring: 'Monitoring'
+    };
+    const flowOrder = ['ingestion','stream','featurestore','rulesengine','modelserver','scoringaggregator','decisionservice','feedbackloop','monitoring'];
+    const items = flowOrder.filter(k => flow[k]).map(k => '<li><b>' + flowLabels[k] + ':</b> ' + escapeHtml(flow[k]) + '</li>');
+    if (items.length) html += '<ul>' + items.join('') + '</ul>';
+    html += '</div>';
+
+    // 5. Trade-offs
+    html += '<div class="card" id="tradeoffs"><h2 style="font-size:1.15rem">5. Trade-offs &mdash; Name at Least 3</h2>';
+    html += '<table><thead><tr><th>Decision</th><th>Chose</th><th>Rejected</th><th>Because (cost vs benefit)</th></tr></thead><tbody>';
+    tos.forEach(t => {
+      html += '<tr>';
+      html += '<td>' + escapeHtml(t.decision || '') + '</td>';
+      html += '<td class="chose">' + escapeHtml(t.chose || '') + '</td>';
+      html += '<td>' + escapeHtml(t.rejected || '') + '</td>';
+      html += '<td>' + escapeHtml(t.because || '') + '</td>';
+      html += '</tr>';
+    });
+    html += '</tbody></table>';
+    if (tos.length) html += '<div class="golden"><b>Golden rule check:</b> Every "chose" names what was given up.</div>';
+    html += '</div>';
+
+    // 6. Risks
+    html += '<div class="card" id="risks"><h2 style="font-size:1.15rem">6. Risks &amp; Failure Modes</h2>';
+    const riskItems = [
+      ['scale', 'At scale'],
+      ['cold', 'Cold start'],
+      ['silent', 'Silent failure'],
+      ['compliance', 'Compliance'],
+      ['vendor', 'Vendor / lock-in']
+    ].map(([k, label]) => risks[k] ? '<li><b>' + label + ':</b> ' + escapeHtml(risks[k]) + '</li>' : null).filter(Boolean);
+    if (riskItems.length) html += '<ul>' + riskItems.join('') + '</ul>';
+    else html += '<p>No risks recorded.</p>';
+    html += '</div>';
+
+    // 7. Decision
+    html += '<div class="card" id="decision"><h2 style="font-size:1.15rem">7. Decision &mdash; One Paragraph</h2>';
+    html += '<blockquote>';
+    if (decision.v1) html += '<b>v1:</b> ' + escapeHtml(decision.v1) + ' ';
+    if (decision.risk) html += '<b>Biggest accepted risk:</b> ' + escapeHtml(decision.risk) + ' ';
+    if (decision.validation) html += '<b>First validation:</b> ' + escapeHtml(decision.validation) + ' ';
+    html += '</blockquote>';
+    html += '</div>';
+
+    html += '<div class="callout"><b>Next:</b> Fill this same template for your next design drill in <a href="notes.html">Notes</a>.</div>';
+
+    // Edit bar
+    html += '<div class="edit-bar">';
+    html += '<a href="notes.html?id=' + encodeURIComponent(note.id) + '" class="btn primary">Edit in Notes</a>';
+    html += '<a href="designs.html" class="btn">Back to saved designs</a>';
+    html += '</div>';
+
+    viewContainer.className = 'view-mode';
+    viewContainer.innerHTML = html;
+    emptyEl.hidden = true;
+  }
+
+  // Side menu active state (IntersectionObserver scroll-spy)
+  const sideLinks = Array.from(document.querySelectorAll('#sideNav a'));
+  const sideTargets = sideLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if (sideTargets.length && 'IntersectionObserver' in window) {
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          sideLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+        }
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    sideTargets.forEach(t => spy.observe(t));
+  }
+
+  loadDetail();
+</script>
+<script>
+  // System Designs dropdown: add live design notes from the notes backend.
+  (function () {
+    var submenu = document.querySelector('#navDrop .submenu');
+    if (!submenu) return;
+    var apiBase = location.protocol + '//' + location.hostname + (location.port ? ':' + location.port : '') + '/api/notes';
+    function addDesignLink(note) {
+      var title = String(note.title || '').trim() || 'Untitled design';
+      var a = document.createElement('a');
+      a.href = 'design-detail.html?id=' + encodeURIComponent(note.id);
+      a.setAttribute('role', 'menuitem');
+      a.dataset.noteId = String(note.id);
+      a.textContent = title;
+      a.title = title;
+      a.style.overflowWrap = 'anywhere';
+      submenu.appendChild(a);
+    }
+    fetch(apiBase, { headers: { Accept: 'application/json' } })
+      .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+      .then(function (list) {
+        if (!Array.isArray(list)) return;
+        var designs = list.filter(function (n) { return n && n.type === 'design'; });
+        if (designs.length) {
+          submenu.style.maxHeight = '70vh';
+          submenu.style.overflowY = 'auto';
+          submenu.style.maxWidth = 'min(280px, calc(100vw - 2.5rem))';
+        }
+        designs.forEach(addDesignLink);
+      })
+      .catch(function () {});
+  })();
+</script>
+</body>
+</html>

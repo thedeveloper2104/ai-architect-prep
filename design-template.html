@@ -354,7 +354,7 @@
     function addDesignLink(note) {
       var title = String(note.title || '').trim() || 'Untitled design';
       var a = document.createElement('a');
-      a.href = 'notes.html?id=' + encodeURIComponent(note.id);
+      a.href = '/designs/' + note.id;
       a.setAttribute('role', 'menuitem');
       a.dataset.noteId = String(note.id);
       a.textContent = title;

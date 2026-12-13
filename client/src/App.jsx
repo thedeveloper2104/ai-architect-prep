@@ -10,6 +10,7 @@ import DesignTemplate from './pages/DesignTemplate';
 import StudyPlan from './pages/StudyPlan';
 import Progress from './pages/Progress';
 import FraudDetection from './pages/FraudDetection';
+import DesignNoteView from './pages/DesignNoteView';
 import NotFound from './pages/NotFound';
 
 export default function App() {
@@ -28,6 +29,7 @@ export default function App() {
         <Route path="/design-template" element={<Layout><DesignTemplate /></Layout>} />
         <Route path="/notes" element={<Layout><Notes /></Layout>} />
         <Route path="/fraud-detection" element={<Layout><FraudDetection /></Layout>} />
+        <Route path="/designs/:id" element={<Layout><DesignNoteView /></Layout>} />
         <Route path="*" element={<Layout><NotFound /></Layout>} />
       </Routes>
     </DesignsProvider>

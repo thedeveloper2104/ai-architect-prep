@@ -90,6 +90,23 @@
   .section-head h2{font-size:1.05rem}
   .section-num{font-weight:800;color:var(--accent);font-size:1.1rem}
 
+  /* View mode (read-only, fraud-detection style) */
+  .view-mode .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0 1rem}
+  .view-mode .chip{font-size:.78rem;padding:.25rem .6rem;border-radius:999px;background:var(--surface-2);
+    border:1px solid var(--line);color:var(--muted);display:inline-block}
+  .view-mode table{width:100%;border-collapse:collapse;font-size:.92rem;margin:1rem 0}
+  .view-mode th,td{text-align:left;padding:.6rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+  .view-mode th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+  .view-mode tr:last-child td{border-bottom:none}
+  .view-mode ul{margin:.5rem 0 1rem;padding-left:1.25rem}
+  .view-mode li{margin:.25rem 0}
+  .view-mode pre{background:var(--surface-2);padding:1rem;border-radius:10px;font-size:.82rem;overflow-x:auto;margin:1rem 0}
+  .view-mode blockquote{border-left:3px solid var(--accent);margin:.5rem 0;padding:.4rem 1rem;color:var(--muted);font-style:italic;background:var(--surface-2);border-radius:0 8px 8px 0}
+  .view-mode .chose{font-weight:600;color:var(--accent)}
+  .view-mode .golden{background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 25%, transparent);
+    border-radius:8px;padding:.7rem 1rem;font-size:.9rem;margin-top:.6rem}
+  .view-mode .edit-bar{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
+
   /* Form controls */
   label.field{display:block;font-size:.82rem;font-weight:600;color:var(--ink);
     margin:0 0 .35rem}
@@ -225,14 +242,30 @@
   </nav>
 
   <main>
+    <!-- Placeholder shown when no note is selected -->
     <div id="editorPlaceholder" class="card">
       <p>Select a saved note from the list, or create a new one. Fill the one-page design template fields below; changes auto-save to the backend.</p>
     </div>
 
+    <!-- Read-only view mode (styled like fraud-detection.html) -->
+    <div id="viewContainer" class="view-mode" hidden>
+      <div class="section-head">
+        <h1 id="viewTitle">Design title</h1>
+        <div class="meta" id="viewMeta">— · design</div>
+      </div>
+      <div class="chips" id="viewChips"></div>
+      <div id="viewBody"></div>
+      <div class="edit-bar">
+        <button class="btn primary" id="editBtn">Edit</button>
+        <a href="index.html" class="btn">Back to hub</a>
+      </div>
+    </div>
+
+    <!-- Edit mode (form) -->
     <div class="editor" id="editor" hidden>
       <div class="section-head">
         <input class="title" id="noteTitle" placeholder="Design title (e.g. Real-time fraud scoring)" />
-        <div class="meta"><span id="noteWhen">—</span> · <span id="noteType">design</span></div>
+        <div class="meta" id="noteMeta"><span id="noteWhen">—</span> · <span id="noteType">design</span> · <span id="noteModeLabel">Edit</span></div>
       </div>
 
       <!-- 1. Clarify -->
@@ -428,13 +461,16 @@
   const API = location.protocol + '//' + location.hostname + (location.port ? ':' + location.port : '') + '/api/notes';
   const editor = document.getElementById('editor');
   const placeholder = document.getElementById('editorPlaceholder');
+  const viewContainer = document.getElementById('viewContainer');
   const noteTitle = document.getElementById('noteTitle');
   const noteWhen = document.getElementById('noteWhen');
   const noteType = document.getElementById('noteType');
+  const noteModeLabel = document.getElementById('noteModeLabel');
   const saveBtn = document.getElementById('saveBtn');
   const deleteBtn = document.getElementById('deleteBtn');
   const cancelBtn = document.getElementById('cancelBtn');
   const saveStatus = document.getElementById('saveStatus');
+  const editBtn = document.getElementById('editBtn');
 
   // All editable fields, keyed by their logical section
   const FIELDS = {
@@ -448,7 +484,7 @@
 
   // The flow diagram ships pre-filled in the markup; remember it so a new note
   // starts from the same example instead of an empty box.
-  const FLOW_DIAGRAM_DEFAULT = $('f_flow_diagram').value;
+  const FLOW_DIAGRAM_DEFAULT = document.getElementById('f_flow_diagram').value;
 
   // Older notes stored these flow components under the previous key names.
   const FLOW_LEGACY_KEYS = { featurestore: 'feature', modelserver: 'model', feedbackloop: 'feedback' };
@@ -456,6 +492,8 @@
   let notes = [];
   let editingId = null;
   let saveTimer = null;
+  let currentNote = null;   // the note currently shown in view mode
+  let viewMode = false;     // true = readonly display, false = edit form
   // Markup uses short id prefixes (f_nfr_, f_appr_, f_risk_, f_dec_) while the
   // section keys saved in note JSON stay plural (nfrs, approach, risks, decision).
   const SECTION_PREFIX = {
@@ -469,7 +507,7 @@
 
   function setSaveStatus(msg, ok){ saveStatus.textContent = msg; saveStatus.className = 'status ' + (ok ? 'ok' : ''); }
 
-  function escapeHtml(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"}[c])); }
+  function escapeHtml(s){ return String(s == null ? '' : s).replace(/[&<>\"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"}[c])); }
   function formatWhen(iso){ if (!iso) return '—'; const d = new Date(iso); return d.toLocaleString(undefined, {date:'short', time:'short'}); }
 
   async function loadNotes(){
@@ -480,8 +518,16 @@
     } catch (err) {
       console.error(err);
     }
-    // Always reveal the editor so fields are editable immediately,
-    // even if the backend is down or there are existing notes.
+    const urlParams = new URLSearchParams(location.search);
+    const id = urlParams.get('id');
+    if (id) {
+      const n = notes.find(x => String(x.id) === String(id));
+      if (n) {
+        openNote(String(n.id)); // open EDIT form; viewing is unified at /designs/:id
+        return;
+      }
+    }
+    // No id (or id not found): open a fresh edit form
     newNote();
   }
 
@@ -496,16 +542,187 @@
     return {};
   }
 
+  /* ---------- View (read-only) mode ---------- */
+  function openView(note){
+    currentNote = note;
+    editingId = note.id;
+    viewMode = true;
+    viewTitle.textContent = note.title || 'Untitled design';
+    viewMeta.textContent = 'Updated ' + formatWhen(note.updated_at || note.created_at) + ' · ' + (note.type || 'design');
+    const d = parseContent(note.content);
+    let html = '';
+
+    // Chips
+    html += '<span class="chip"><b>Type:</b> ' + escapeHtml(note.type || 'design') + '</span>';
+    html += '<span class="chip"><b>Saved:</b> ' + escapeHtml(formatWhen(note.updated_at || note.created_at)) + '</span>';
+    viewChips.innerHTML = html;
+
+    // Body sections
+    const parts = [];
+
+    // 1. Clarify
+    parts.push(renderSection('1. Clarify', renderClarify(d)));
+
+    // 2. NFRs
+    parts.push(renderSection('2. NFRs', renderNfrs(d)));
+
+    // 3. Approach
+    parts.push(renderSection('3. Choose Approach', renderApproach(d)));
+
+    // 4. Components & Data Flow
+    parts.push(renderSection('4. Components &amp; Data Flow', renderFlow(d)));
+
+    // 5. Trade-offs
+    parts.push(renderSection('5. Trade-offs', renderTradeoffs(d)));
+
+    // 6. Risks
+    parts.push(renderSection('6. Risks &amp; Failure Modes', renderRisks(d)));
+
+    // 7. Decision
+    parts.push(renderSection('7. Decision', renderDecision(d)));
+
+    viewBody.innerHTML = parts.join('');
+
+    editor.hidden = true;
+    placeholder.hidden = true;
+    viewContainer.hidden = false;
+    deleteBtn.hidden = false;
+    saveStatus.textContent = '';
+  }
+
+  function renderSection(title, body){
+    return '<div class="card"><div class="collapse-head"><span>' + title + '</span></div><div class="collapse-body">' + body + '</div></div>';
+  }
+
+  function kvTable(rows){
+    let out = '<table><thead><tr><th style="width:30%">Field</th><th>Answer</th></tr></thead><tbody>';
+    rows.forEach(r => {
+      out += '<tr><td><b>' + escapeHtml(r[0]) + '</b></td><td>' + escapeHtml(r[1] || '') + '</td></tr>';
+    });
+    out += '</tbody></table>';
+    return out;
+  }
+
+  function renderClarify(d){
+    const c = d.clarify || {};
+    return kvTable([
+      ['Goal', c.goal],
+      ['Scale', c.scale],
+      ['Latency', c.latency],
+      ['Data', c.data],
+      ['Team &amp; Budget', c.team],
+      ['Constraints', c.constraints]
+    ]);
+  }
+
+  function renderNfrs(d){
+    const n = d.nfrs || {};
+    return kvTable([
+      ['Latency (p99)', n.latency],
+      ['Availability', n.availability],
+      ['Freshness', n.freshness],
+      ['Cost', n.cost],
+      ['Privacy / compliance', n.privacy],
+      ['Scalability', n.scalability],
+      ['Accuracy', n.accuracy]
+    ]);
+  }
+
+  function renderApproach(d){
+    const a = d.approach || {};
+    let out = '<table><thead><tr><th style="width:30%">Decision</th><th>Choice</th></tr></thead><tbody>';
+    const rows = [
+      ['Model type', a.model],
+      ['Serving', a.serving],
+      ['Build vs buy', a.buildbuy],
+      ['Data', a.data],
+      ["Don't build in v1", a.dontbuild]
+    ];
+    rows.forEach(r => {
+      out += '<tr><td><b>' + escapeHtml(r[0]) + '</b></td><td>' + escapeHtml(r[1] || '') + '</td></tr>';
+    });
+    out += '</tbody></table>';
+    return out;
+  }
+
+  function renderFlow(d){
+    const f = d.flow || {};
+    let out = '';
+    if (f.diagram) {
+      out += '<pre>' + escapeHtml(f.diagram) + '</pre>';
+    }
+    const labels = {
+      ingestion: 'Ingestion',
+      stream: 'Stream Processing',
+      featurestore: 'Feature Store',
+      rulesengine: 'Rules Engine',
+      modelserver: 'Model Server',
+      scoringaggregator: 'Scoring Aggregator',
+      decisionservice: 'Decision Service',
+      feedbackloop: 'Feedback Loop',
+      monitoring: 'Monitoring'
+    };
+    const order = ['ingestion','stream','featurestore','rulesengine','modelserver','scoringaggregator','decisionservice','feedbackloop','monitoring'];
+    const items = order.filter(k => f[k]).map(k => '<li><b>' + labels[k] + ':</b> ' + escapeHtml(f[k]) + '</li>');
+    if (items.length) out += '<ul>' + items.join('') + '</ul>';
+    return out;
+  }
+
+  function renderTradeoffs(d){
+    const tos = (d.tradeoffs && Array.isArray(d.tradeoffs)) ? d.tradeoffs : [];
+    let out = '<table><thead><tr><th>Decision</th><th>Chose</th><th>Rejected</th><th>Because (cost vs benefit)</th></tr></thead><tbody>';
+    tos.forEach(t => {
+      out += '<tr>';
+      out += '<td>' + escapeHtml(t.decision || '') + '</td>';
+      out += '<td class="chose">' + escapeHtml(t.chose || '') + '</td>';
+      out += '<td>' + escapeHtml(t.rejected || '') + '</td>';
+      out += '<td>' + escapeHtml(t.because || '') + '</td>';
+      out += '</tr>';
+    });
+    out += '</tbody></table>';
+    if (tos.length) out += '<div class="golden"><b>Golden rule check:</b> Every "chose" names what was given up.</div>';
+    return out;
+  }
+
+  function renderRisks(d){
+    const r = d.risks || {};
+    const items = [
+      ['scale', 'At scale'],
+      ['cold', 'Cold start'],
+      ['silent', 'Silent failure'],
+      ['compliance', 'Compliance'],
+      ['vendor', 'Vendor / lock-in']
+    ].filter(([,]) => true).map(([k, label]) => {
+      if (!r[k]) return null;
+      return '<li><b>' + label + ':</b> ' + escapeHtml(r[k]) + '</li>';
+    }).filter(Boolean);
+    if (!items.length) return '<p class="muted">No risks recorded.</p>';
+    return '<ul>' + items.join('') + '</ul>';
+  }
+
+  function renderDecision(d){
+    const dec = d.decision || {};
+    let out = '<blockquote>';
+    if (dec.v1) out += '<b>v1:</b> ' + escapeHtml(dec.v1) + ' ';
+    if (dec.risk) out += '<b>Biggest accepted risk:</b> ' + escapeHtml(dec.risk) + ' ';
+    if (dec.validation) out += '<b>First validation:</b> ' + escapeHtml(dec.validation) + ' ';
+    out += '</blockquote>';
+    return out || '<p>No decision recorded.</p>';
+  }
+
+  /* ---------- Edit mode ---------- */
   function openNote(id){
-    const n = notes.find(x => x.id === id);
+    const n = notes.find(x => String(x.id) === String(id));
     if (!n) return;
+    currentNote = n;
     editingId = n.id;
+    viewMode = false;
     noteTitle.value = n.title || '';
     noteType.textContent = n.type || 'generic';
+    noteModeLabel.textContent = 'Edit';
     noteWhen.textContent = 'Updated ' + formatWhen(n.updated_at || n.created_at);
     const d = parseContent(n.content);
 
-    // Clarify
     setField('clarify','goal', d.clarify && d.clarify.goal);
     setField('clarify','scale', d.clarify && d.clarify.scale);
     setField('clarify','latency', d.clarify && d.clarify.latency);
@@ -513,7 +730,6 @@
     setField('clarify','team', d.clarify && d.clarify.team);
     setField('clarify','constraints', d.clarify && d.clarify.constraints);
 
-    // NFRs
     setField('nfrs','latency', d.nfrs && d.nfrs.latency);
     setField('nfrs','availability', d.nfrs && d.nfrs.availability);
     setField('nfrs','freshness', d.nfrs && d.nfrs.freshness);
@@ -522,15 +738,12 @@
     setField('nfrs','scalability', d.nfrs && d.nfrs.scalability);
     setField('nfrs','accuracy', d.nfrs && d.nfrs.accuracy);
 
-    // Approach
     setField('approach','model', d.approach && d.approach.model);
     setField('approach','serving', d.approach && d.approach.serving);
     setField('approach','buildbuy', d.approach && d.approach.buildbuy);
     setField('approach','data', d.approach && d.approach.data);
     setField('approach','dontbuild', d.approach && d.approach.dontbuild);
 
-    // Flow — the 9 components plus the diagram, with fallbacks for notes saved
-    // under the older flow keys (feature / model / feedback).
     const flowData = d.flow || {};
     FIELDS.flow.forEach(k => {
       const legacy = FLOW_LEGACY_KEYS[k];
@@ -538,7 +751,6 @@
       setField('flow', k, v);
     });
 
-    // Trade-offs (3 rows)
     const tos = (d.tradeoffs && Array.isArray(d.tradeoffs)) ? d.tradeoffs : [];
     for (let i = 0; i < 3; i++) {
       const t = tos[i] || {};
@@ -548,20 +760,19 @@
       $(tradeId(i,'because')).value = t.because || '';
     }
 
-    // Risks
     setField('risks','scale', d.risks && d.risks.scale);
     setField('risks','cold', d.risks && d.risks.cold);
     setField('risks','silent', d.risks && d.risks.silent);
     setField('risks','compliance', d.risks && d.risks.compliance);
     setField('risks','vendor', d.risks && d.risks.vendor);
 
-    // Decision
     setField('decision','v1', d.decision && d.decision.v1);
     setField('decision','risk', d.decision && d.decision.risk);
     setField('decision','validation', d.decision && d.decision.validation);
 
     editor.hidden = false;
     placeholder.hidden = true;
+    viewContainer.hidden = true;
     deleteBtn.hidden = false;
     saveStatus.textContent = '';
     noteTitle.focus();
@@ -574,8 +785,11 @@
 
   function newNote(){
     editingId = null;
+    currentNote = null;
+    viewMode = false;
     noteTitle.value = '';
     noteType.textContent = 'design';
+    noteModeLabel.textContent = 'New';
     noteWhen.textContent = '—';
     deleteBtn.hidden = true;
     saveStatus.textContent = '';
@@ -591,13 +805,21 @@
     }
     editor.hidden = false;
     placeholder.hidden = true;
+    viewContainer.hidden = true;
     noteTitle.focus();
   }
 
   function cancelEdit(){
+    if (currentNote) {
+      // Return to readonly view of the current note
+      openView(currentNote);
+    } else {
+      editor.hidden = true;
+      placeholder.hidden = false;
+      viewContainer.hidden = true;
+    }
     editingId = null;
-    editor.hidden = true;
-    placeholder.hidden = false;
+    viewMode = false;
   }
 
   function gather(){
@@ -643,11 +865,11 @@
         note = await res.json();
       }
       editingId = note.id;
+      currentNote = note;
       noteType.textContent = note.type || 'design';
       noteWhen.textContent = 'Updated ' + formatWhen(note.updated_at);
       setSaveStatus('Saved to backend.', true);
 
-      // Optimistic local sync — update our copy instead of refetching every note
       const idx = notes.findIndex(x => x.id === note.id);
       if (idx !== -1) notes.splice(idx, 1);
       notes.unshift(note);
@@ -663,8 +885,13 @@
     try {
       const res = await fetch(API + '/' + editingId, { method: 'DELETE' });
       if (!res.ok) throw new Error('delete failed');
-      cancelEdit();
+      editingId = null;
+      currentNote = null;
+      viewMode = false;
       setSaveStatus('Note deleted.', true);
+      editor.hidden = true;
+      placeholder.hidden = false;
+      viewContainer.hidden = true;
       await loadNotes();
     } catch (err) {
       setSaveStatus('Delete failed: ' + err.message, false);
@@ -675,9 +902,17 @@
   cancelBtn.addEventListener('click', cancelEdit);
   saveBtn.addEventListener('click', saveNote);
   deleteBtn.addEventListener('click', deleteNote);
+  editBtn.addEventListener('click', () => {
+    if (currentNote) openNote(currentNote.id);
+  });
 
-  // Auto-save on any field change (debounced)
-  function scheduleSave(){ if (!editingId) return; clearTimeout(saveTimer); saveTimer = setTimeout(saveNote, 500); }
+  // Auto-save on any field change (debounced) — only in edit mode
+  function scheduleSave(){
+    if (!viewMode && editingId) {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(saveNote, 500);
+    }
+  }
   Object.keys(FIELDS).forEach(sec => {
     FIELDS[sec].forEach(k => {
       $(fieldId(sec, k)).addEventListener('input', scheduleSave);
@@ -732,7 +967,7 @@
     function addDesignLink(note) {
       var title = String(note.title || '').trim() || 'Untitled design';
       var a = document.createElement('a');
-      a.href = 'notes.html?id=' + encodeURIComponent(note.id);
+      a.href = '/designs/' + note.id;
       a.setAttribute('role', 'menuitem');
       a.dataset.noteId = String(note.id);
       a.textContent = title;
