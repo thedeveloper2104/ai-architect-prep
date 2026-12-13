@@ -11,8 +11,10 @@
     "preview": "cd client && npm run preview"
   },
   "dependencies": {
-    "better-sqlite3": "^11.0.0",
     "cors": "^2.8.5",
     "express": "^5.0.1"
+  },
+  "optionalDependencies": {
+    "better-sqlite3": "^11.0.0"
   }
 }
