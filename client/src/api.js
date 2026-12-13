@@ -4,6 +4,10 @@
  * If the backend is unreachable (offline / Vercel frontend without a backend),
  * every notes operation falls back to localStorage so the editor keeps working.
  * Shape of stored notes: { id, title, content, type, created_at, updated_at }
+ *
+ * Once the backend becomes reachable again, list() pushes local-only notes to
+ * the server (id not present in the server response) so nothing is stranded on
+ * one device.
  */
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/+$/, '');
@@ -28,6 +32,11 @@ function nextId(notes) {
   const max = notes.reduce((m, n) => Math.max(m, Number(n.id) || 0), 0);
   return String(max + 1);
 }
+function findLocal(id) {
+  return localNotes().find(n => n && String(n.id) === String(id)) || null;
+}
+function markUp() { localStorage.removeItem(BACKEND_DOWN_KEY); }
+function markDown() { localStorage.setItem(BACKEND_DOWN_KEY, '1'); }
 
 async function okJson(res) {
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -42,6 +51,75 @@ function fetchWithTimeout(input, init, ms = 6000) {
     .finally(() => clearTimeout(timer));
 }
 
+/* --- local -> Turso sync -------------------------------------------------
+ * Notes created while the backend was unreachable only exist in localStorage.
+ * On every successful list() we POST them to /api/notes and replace the local
+ * copy with the server's canonical note (new id/timestamps), so subsequent
+ * lists match by id and do not upload them again.
+ * ---------------------------------------------------------------------- */
+
+const syncedIds = new Set();
+const syncedNotes = new Map();
+let syncChain = Promise.resolve();
+
+async function syncLocalNotes(serverNotes) {
+  const serverIds = new Set(serverNotes.map(n => String(n.id)));
+  serverIds.forEach(id => syncedIds.add(id));
+
+  const pending = localNotes().filter(n => {
+    if (!n || n.id == null) return false;
+    const id = String(n.id);
+    return !serverIds.has(id) && !syncedIds.has(id);
+  });
+
+  for (const note of pending) {
+    try {
+      const res = await fetchWithTimeout(`${API_BASE}/notes`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          title: note.title || '',
+          content: note.content || '',
+          type: note.type || 'generic'
+        })
+      });
+      const saved = await okJson(res);
+      if (!saved || saved.id == null) continue;
+
+      // Replace the local-only entry with the server version.
+      const current = localNotes();
+      const idx = current.findIndex(n => String(n.id) === String(note.id));
+      if (idx !== -1) current[idx] = saved;
+      else current.unshift(saved);
+      saveLocalNotes(current);
+
+      syncedIds.add(String(saved.id));
+      syncedNotes.set(String(saved.id), saved);
+    } catch (_e) {
+      // Leave it local; the next successful list() retries.
+    }
+  }
+
+  if (!syncedNotes.size) return serverNotes;
+
+  const merged = serverNotes.slice();
+  const seen = new Set(merged.map(n => String(n.id)));
+  syncedNotes.forEach((note, id) => {
+    if (!seen.has(id)) {
+      merged.push(note);
+      seen.add(id);
+    }
+  });
+  return merged;
+}
+
+function queueSync(serverNotes) {
+  syncChain = syncChain
+    .then(() => syncLocalNotes(serverNotes))
+    .catch(() => serverNotes);
+  return syncChain;
+}
+
 export const notesApi = {
   async health() {
     const res = await fetchWithTimeout(`${API_BASE}/health`);
@@ -53,17 +131,30 @@ export const notesApi = {
       const res = await fetchWithTimeout(`${API_BASE}/notes`, { headers: { Accept: 'application/json' } });
       const data = await okJson(res);
       if (!Array.isArray(data)) throw new Error('bad notes payload');
-      localStorage.removeItem(BACKEND_DOWN_KEY);
-      return data;
+      markUp();
+      return await queueSync(data);
     } catch (err) {
-      localStorage.setItem(BACKEND_DOWN_KEY, '1');
+      markDown();
       return localNotes();
     }
   },
 
   async get(id) {
-    const res = await fetchWithTimeout(`${API_BASE}/notes/${id}`);
-    return okJson(res);
+    const fallback = () => findLocal(id);
+    try {
+      const res = await fetchWithTimeout(`${API_BASE}/notes/${id}`);
+      // Backend is reachable but the note is not in Turso yet: use the local copy.
+      if (res.status === 404) {
+        markUp();
+        return fallback();
+      }
+      const data = await okJson(res);
+      markUp();
+      return data;
+    } catch (err) {
+      markDown();
+      return fallback();
+    }
   },
 
   async create(note) {
@@ -74,10 +165,10 @@ export const notesApi = {
         body: JSON.stringify(note)
       });
       const created = await okJson(res);
-      localStorage.removeItem(BACKEND_DOWN_KEY);
+      markUp();
       return created;
     } catch (err) {
-      localStorage.setItem(BACKEND_DOWN_KEY, '1');
+      markDown();
       const notes = localNotes();
       const item = { ...note, id: nextId(notes), created_at: nowISO(), updated_at: nowISO() };
       notes.unshift(item);
@@ -94,10 +185,10 @@ export const notesApi = {
         body: JSON.stringify(note)
       });
       const updated = await okJson(res);
-      localStorage.removeItem(BACKEND_DOWN_KEY);
+      markUp();
       return updated;
     } catch (err) {
-      localStorage.setItem(BACKEND_DOWN_KEY, '1');
+      markDown();
       const notes = localNotes();
       const idx = notes.findIndex(n => String(n.id) === String(id));
       if (idx !== -1) {
@@ -113,10 +204,10 @@ export const notesApi = {
     try {
       const res = await fetchWithTimeout(`${API_BASE}/notes/${id}`, { method: 'DELETE' });
       await okJson(res);
-      localStorage.removeItem(BACKEND_DOWN_KEY);
+      markUp();
       return true;
     } catch (err) {
-      localStorage.setItem(BACKEND_DOWN_KEY, '1');
+      markDown();
       const notes = localNotes().filter(n => String(n.id) !== String(id));
       saveLocalNotes(notes);
       return true;

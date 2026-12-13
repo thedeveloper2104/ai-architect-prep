@@ -3,9 +3,14 @@
  * Uses TURSO_DATABASE_URL + TURSO_AUTH_TOKEN when configured. Locally (no env)
  * it falls back to the same data/notes.sqlite file the Express server uses, so
  * `vercel dev` and the local backend stay in sync.
+ *
+ * IMPORTANT: the node entry point of @libsql/client loads native SQLite
+ * bindings, which are unavailable in Vercel's serverless runtime. So the
+ * import is conditional:
+ *   - TURSO_DATABASE_URL set  -> @libsql/client/web (fetch-based, serverless)
+ *   - otherwise               -> @libsql/client (node, file: URL)
  */
 
-import { createClient } from '@libsql/client';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -25,6 +30,7 @@ CREATE TABLE IF NOT EXISTS notes (
 
 let client = null;
 let initialized = false;
+let initPromise = null;
 
 function resolveUrl() {
   if (process.env.TURSO_DATABASE_URL) return process.env.TURSO_DATABASE_URL;
@@ -37,16 +43,30 @@ function resolveUrl() {
 
 export function getClient() {
   if (!client) {
-    client = createClient({
-      url: resolveUrl(),
-      authToken: process.env.TURSO_AUTH_TOKEN
-    });
+    throw new Error('Database client not initialized — call init() first');
   }
   return client;
 }
 
 export async function init() {
   if (initialized) return;
-  await getClient().execute(SCHEMA);
-  initialized = true;
+  if (!initPromise) {
+    initPromise = (async () => {
+      if (!client) {
+        const useTurso = Boolean(process.env.TURSO_DATABASE_URL);
+        const { createClient } = useTurso
+          ? await import('@libsql/client/web')
+          : await import('@libsql/client');
+        client = createClient({
+          url: resolveUrl(),
+          authToken: process.env.TURSO_AUTH_TOKEN
+        });
+      }
+      await client.execute(SCHEMA);
+      initialized = true;
+    })().finally(() => {
+      initPromise = null;
+    });
+  }
+  return initPromise;
 }
