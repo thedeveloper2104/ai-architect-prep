@@ -1,97 +1,145 @@
 import express from 'express';
 import cors from 'cors';
-import Database from 'better-sqlite3';
+import { createClient } from '@libsql/client';
 import path from 'path';
 import fs from 'fs';
-import { fileURLToPath } from 'url';
+import { fileURLToPath, pathToFileURL } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = process.env.PORT || 4096;
-const DB_PATH = process.env.NOTES_DB || path.join(__dirname, 'data', 'notes.sqlite');
+const DB_PATH = path.resolve(process.env.NOTES_DB || path.join(__dirname, 'data', 'notes.sqlite'));
 
-// Ensure data directory exists
-const dataDir = path.dirname(DB_PATH);
-if (!fs.existsSync(dataDir)) {
-  fs.mkdirSync(dataDir, { recursive: true });
+// Database: Turso when both env vars are set, otherwise the local SQLite file
+// (same file the Vercel functions fall back to). The client interface is
+// identical, so handlers do not care which one is in use.
+const hasTurso = Boolean(process.env.TURSO_DATABASE_URL && process.env.TURSO_AUTH_TOKEN);
+let db;
+let dbLabel;
+let localDbPath = null;
+
+if (hasTurso) {
+  db = createClient({
+    url: process.env.TURSO_DATABASE_URL,
+    authToken: process.env.TURSO_AUTH_TOKEN
+  });
+  dbLabel = 'turso';
+} else {
+  const dataDir = path.dirname(DB_PATH);
+  if (!fs.existsSync(dataDir)) {
+    fs.mkdirSync(dataDir, { recursive: true });
+  }
+  localDbPath = DB_PATH;
+  db = createClient({ url: pathToFileURL(DB_PATH).href });
+  dbLabel = DB_PATH;
 }
 
-// Open SQLite database
-const db = new Database(DB_PATH);
-db.pragma('journal_mode = WAL');
-db.pragma('foreign_keys = ON');
+const SCHEMA = `
+CREATE TABLE IF NOT EXISTS notes (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  title TEXT NOT NULL DEFAULT '',
+  content TEXT NOT NULL DEFAULT '',
+  type TEXT NOT NULL DEFAULT 'generic',
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+`;
 
-// Create notes table
-db.exec(`
-  CREATE TABLE IF NOT EXISTS notes (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    title TEXT NOT NULL DEFAULT '',
-    content TEXT NOT NULL DEFAULT '',
-    type TEXT NOT NULL DEFAULT 'generic',
-    created_at TEXT NOT NULL DEFAULT (datetime('now')),
-    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
-  );
-`);
+async function init() {
+  await db.execute(SCHEMA);
+  // Backwards-compatible: add type column to existing databases.
+  try {
+    await db.execute("ALTER TABLE notes ADD COLUMN type TEXT NOT NULL DEFAULT 'generic'");
+  } catch (_e) {
+    // column already exists
+  }
+}
 
-// Backwards-compatible: add type column to existing databases
 try {
-  db.prepare("ALTER TABLE notes ADD COLUMN type TEXT NOT NULL DEFAULT 'generic'").run();
-} catch (_e) {
-  // column already exists
+  await init();
+} catch (err) {
+  console.error('Database init failed:', err && err.message ? err.message : err);
 }
 
 // Middleware
 app.use(cors());
 app.use(express.json({ limit: '1mb' }));
 
+const fail = (res) => (err) =>
+  res.status(500).json({ error: String(err && err.message ? err.message : err) });
+
 // Health check
 app.get('/api/health', (_req, res) => {
-  res.json({ ok: true, app: 'ai-architect-prep' });
+  res.json({ ok: true, db: hasTurso ? 'turso' : 'local' });
 });
 
 // List all notes (newest first)
-app.get('/api/notes', (_req, res) => {
-  const rows = db.prepare('SELECT * FROM notes ORDER BY updated_at DESC').all();
-  res.json(rows);
+app.get('/api/notes', async (_req, res) => {
+  try {
+    const result = await db.execute('SELECT * FROM notes ORDER BY updated_at DESC');
+    res.json(result.rows);
+  } catch (err) {
+    fail(res)(err);
+  }
 });
 
 // Create a note
-app.post('/api/notes', (req, res) => {
+app.post('/api/notes', async (req, res) => {
   const { title = '', content = '', type = 'generic' } = req.body || {};
   const now = new Date().toISOString();
-  const info = db.prepare(
-    'INSERT INTO notes (title, content, type, created_at, updated_at) VALUES (?, ?, ?, ?, ?)'
-  ).run(title, content, type, now, now);
-  const note = db.prepare('SELECT * FROM notes WHERE id = ?').get(info.lastInsertRowid);
-  res.status(201).json(note);
+  try {
+    const info = await db.execute({
+      sql: 'INSERT INTO notes (title, content, type, created_at, updated_at) VALUES (?, ?, ?, ?, ?)',
+      args: [title, content, type, now, now]
+    });
+    const id = Number(info.lastInsertRowid);
+    const result = await db.execute({ sql: 'SELECT * FROM notes WHERE id = ?', args: [id] });
+    res.status(201).json(result.rows[0]);
+  } catch (err) {
+    fail(res)(err);
+  }
 });
 
 // Get a single note
-app.get('/api/notes/:id', (req, res) => {
-  const note = db.prepare('SELECT * FROM notes WHERE id = ?').get(req.params.id);
-  if (!note) return res.status(404).json({ error: 'note not found' });
-  res.json(note);
+app.get('/api/notes/:id', async (req, res) => {
+  try {
+    const result = await db.execute({ sql: 'SELECT * FROM notes WHERE id = ?', args: [req.params.id] });
+    const note = result.rows[0];
+    if (!note) return res.status(404).json({ error: 'note not found' });
+    res.json(note);
+  } catch (err) {
+    fail(res)(err);
+  }
 });
 
 // Update a note
-app.put('/api/notes/:id', (req, res) => {
+app.put('/api/notes/:id', async (req, res) => {
   const { title = '', content = '', type = 'generic' } = req.body || {};
   const now = new Date().toISOString();
-  const result = db.prepare(
-    'UPDATE notes SET title = ?, content = ?, type = ?, updated_at = ? WHERE id = ?'
-  ).run(title, content, type, now, req.params.id);
-  if (result.changes === 0) return res.status(404).json({ error: 'note not found' });
-  const note = db.prepare('SELECT * FROM notes WHERE id = ?').get(req.params.id);
-  res.json(note);
+  try {
+    const info = await db.execute({
+      sql: 'UPDATE notes SET title = ?, content = ?, type = ?, updated_at = ? WHERE id = ?',
+      args: [title, content, type, now, req.params.id]
+    });
+    if (info.rowsAffected === 0) return res.status(404).json({ error: 'note not found' });
+    const result = await db.execute({ sql: 'SELECT * FROM notes WHERE id = ?', args: [req.params.id] });
+    res.json(result.rows[0]);
+  } catch (err) {
+    fail(res)(err);
+  }
 });
 
 // Delete a note
-app.delete('/api/notes/:id', (req, res) => {
-  const result = db.prepare('DELETE FROM notes WHERE id = ?').run(req.params.id);
-  if (result.changes === 0) return res.status(404).json({ error: 'note not found' });
-  res.json({ ok: true });
+app.delete('/api/notes/:id', async (req, res) => {
+  try {
+    const result = await db.execute({ sql: 'DELETE FROM notes WHERE id = ?', args: [req.params.id] });
+    if (result.rowsAffected === 0) return res.status(404).json({ error: 'note not found' });
+    res.json({ ok: true });
+  } catch (err) {
+    fail(res)(err);
+  }
 });
 
 // Redirect legacy design-detail.html?id=X to the unified React route /designs/:id
@@ -139,6 +187,9 @@ app.use((req, res) => {
 
 app.listen(PORT, () => {
   console.log(`AI Architect Prep notes backend listening on http://localhost:${PORT}`);
-  console.log(`Database: ${DB_PATH}`);
+  console.log(`Database: ${dbLabel}`);
+  if (localDbPath) {
+    console.log('Turso env vars not set — using local SQLite file.');
+  }
   console.log(`Frontend: ${distDir}${fs.existsSync(distDir) ? '' : ' (not built yet)'}`);
 });

@@ -11,10 +11,8 @@
     "preview": "cd client && npm run preview"
   },
   "dependencies": {
+    "@libsql/client": "^0.18.0",
     "cors": "^2.8.5",
     "express": "^5.0.1"
-  },
-  "optionalDependencies": {
-    "better-sqlite3": "^11.0.0"
   }
 }
