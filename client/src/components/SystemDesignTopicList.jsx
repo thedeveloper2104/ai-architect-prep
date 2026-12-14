@@ -4,9 +4,7 @@ import { Link } from 'react-router-dom';
 import { AREA_DESCRIPTIONS, TOPIC_LEVELS, areaId, topicAreas, topicList } from '../lib/systemTopics';
 
 const GUIDED_PATH = [
-  { title: 'Learn', text: 'Read the overview, then name the pattern and its constraints.' },
-  { title: 'Simulate', text: 'Walk one request through the flow out loud, end to end.' },
-  { title: 'Experiment', text: 'Change scale, latency, or budget and re-derive the trade-off.' }
+  { title: 'Learn', text: 'Read the overview, then name the pattern and its constraints.' }
 ];
 
 function TopicCard({ topic }) {

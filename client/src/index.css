@@ -704,7 +704,7 @@ details.self-check[open] summary { border-bottom: 1px solid var(--line); margin-
 .quick-card h3 { margin: 0.1rem 0 0.15rem; font-size: 0.95rem }
 .quick-time { font-size: 0.75rem; color: var(--muted) }
 
-.path-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem }
+.path-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.85rem }
 .path-card {
   position: relative;
   padding: 1.05rem 1.1rem 1.05rem 3.35rem;

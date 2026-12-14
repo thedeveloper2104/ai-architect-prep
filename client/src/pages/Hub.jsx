@@ -67,14 +67,6 @@ const STEPS = [
   {
     title: 'Learn',
     text: 'Read the plan and the notes. Name the pattern, the constraints, and the trade-off before you design.'
-  },
-  {
-    title: 'Simulate',
-    text: 'Walk a request through the system end to end, out loud, the way you would in the interview.'
-  },
-  {
-    title: 'Experiment',
-    text: 'Change scale, latency, or budget and re-derive. The answer should move when the constraints move.'
   }
 ];
 
