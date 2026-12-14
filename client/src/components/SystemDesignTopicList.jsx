@@ -1,5 +1,5 @@
 /* System Design topic list — subject browsing with a sticky side menu. */
-import { useMemo, useState } from 'react';
+import { memo, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AREA_DESCRIPTIONS, TOPIC_LEVELS, areaId, topicAreas, topicList } from '../lib/systemTopics';
 
@@ -26,7 +26,9 @@ function TopicCard({ topic }) {
   );
 }
 
-export default function SystemDesignTopicList() {
+const MemoizedTopicCard = memo(TopicCard);
+
+function SystemDesignTopicList() {
   const [level, setLevel] = useState('All');
 
   const visible = useMemo(
@@ -122,7 +124,7 @@ export default function SystemDesignTopicList() {
               <span className="sd-count">{level === 'All' ? 'Start here' : `Top ${level.toLowerCase()}`}</span>
             </div>
             <div className="sd-cards sd-cards-row">
-              {popular.map(topic => <TopicCard key={topic.slug} topic={topic} />)}
+              {popular.map(topic => <MemoizedTopicCard key={topic.slug} topic={topic} />)}
             </div>
           </section>
         )}
@@ -135,7 +137,7 @@ export default function SystemDesignTopicList() {
               {AREA_DESCRIPTIONS[area] && <p className="sd-area-desc">{AREA_DESCRIPTIONS[area]}</p>}
             </div>
             <div className="sd-cards">
-              {items.map(topic => <TopicCard key={topic.slug} topic={topic} />)}
+              {items.map(topic => <MemoizedTopicCard key={topic.slug} topic={topic} />)}
             </div>
           </section>
         ))}
@@ -150,3 +152,5 @@ export default function SystemDesignTopicList() {
     </div>
   );
 }
+
+export default memo(SystemDesignTopicList);

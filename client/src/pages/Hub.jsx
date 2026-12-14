@@ -1,4 +1,5 @@
 /* AI Architect Prep — Hub (study materials) */
+import { memo } from 'react';
 import { Link } from 'react-router-dom';
 import { topicAreas, topicList } from '../lib/systemTopics';
 
@@ -77,7 +78,7 @@ const STEPS = [
   }
 ];
 
-export default function Hub() {
+function Hub() {
   return (
     <section className="hub">
       <header className="hub-hero">
@@ -155,3 +156,5 @@ export default function Hub() {
     </section>
   );
 }
+
+export default memo(Hub);

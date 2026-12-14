@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { useDesigns } from '../context/DesignsContext';
 import { backendUnreachable } from '../api';
 import { ThemeToggle } from './ThemeToggle';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 const PAGES = [
   { to: '/', label: 'Hub' },
@@ -22,6 +22,27 @@ export function Layout({ children }) {
   const location = useLocation();
   const { designs, loading } = useDesigns();
   const [dropOpen, setDropOpen] = useState(false);
+  const headerRef = useRef(null);
+
+  // Publish the real header height as --header-h so sticky offsets and anchor
+  // scroll-margins stay in sync when the nav wraps on narrow screens or the
+  // backend-unreachable notice appears/disappears.
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el) return;
+    const apply = () => {
+      const h = Math.ceil(el.getBoundingClientRect().height);
+      document.documentElement.style.setProperty('--header-h', `${h}px`);
+    };
+    apply();
+    if (typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', apply);
+      return () => window.removeEventListener('resize', apply);
+    }
+    const ro = new ResizeObserver(apply);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   const toggleDrop = (e) => {
     e.stopPropagation();
@@ -49,7 +70,7 @@ export function Layout({ children }) {
     <>
       <a className="skip-link" href="#main">Skip to content</a>
 
-      <header className="top">
+      <header className="top" ref={headerRef}>
         <div className="top-inner">
           <Link to="/" className="brand" aria-label="AI Architect Prep — home">
             <span className="brand-mark" aria-hidden="true">AI</span>
