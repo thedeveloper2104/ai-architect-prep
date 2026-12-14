@@ -21,8 +21,21 @@ const WEEK2_META = {
   'adr-001: rag vs fine-tuning for internal docs': { id: 'week2-adr', label: 'ADR-001' },
   'star story prep (draft 2)': { id: 'week2-star', label: 'STAR story prep' },
   'drill prep (week 2)': { id: 'week2-drill', label: 'Drill prep' },
-  'quick revision card': { id: 'week2-revision', label: 'Quick revision card' }
+  'quick revision card': { id: 'week2-revision', label: 'Quick revision card' },
+  'ml design interview book — chapter reference (khang pham, 2022)': { id: 'book-ref', label: 'ML Design Interview chapters' }
 };
+
+// The Week 2 book reference section holds `### Chapter N · Title` blocks; give
+// each a stable `chN` anchor so the sidebar can deep-link into the list.
+function parseChapterRefs(body) {
+  const refs = [];
+  const re = /^### Chapter\s+(\d+)\s*·\s*(.+)$/gm;
+  let match;
+  while ((match = re.exec(body))) {
+    refs.push({ id: `ch${match[1]}`, label: `Ch ${match[1]} · ${match[2].trim()}` });
+  }
+  return refs;
+}
 
 function parseSections(md) {
   const parts = md.split(/(?=^## .+)/m);
@@ -40,7 +53,9 @@ function parseSections(md) {
     }
     return { heading, body, nextStep };
   });
-  return { preamble, sections };
+  // The trailing "Next step" paragraph is stored on whichever section it follows.
+  const nextStep = sections.reduce((acc, sec) => sec.nextStep || acc, '');
+  return { preamble, sections, nextStep };
 }
 
 function sectionMeta(heading, overrides) {
@@ -59,28 +74,43 @@ export default function BookNotes() {
   const w2 = useMemo(() => parseSections(week2Notes), []);
   const [activeId, setActiveId] = useState('overview');
 
-  const navSections = useMemo(() => {
-    const list = [
-      { id: 'overview', label: 'Overview', group: 'week1' },
-      ...w1.sections.map(sec => ({ ...sectionMeta(sec.heading, WEEK1_META), group: 'week1' }))
-    ];
+  const weeks = useMemo(() => {
+    const week1Items = w1.sections.map(sec => sectionMeta(sec.heading, WEEK1_META));
     if (w1.nextStep) {
-      list.push({ id: 'next-step', label: 'Next step', group: 'week1' });
+      week1Items.push({ id: 'next-step', label: 'Next step' });
     }
-    list.push({ id: 'week2-overview', label: 'Week 2 overview', group: 'week2' });
-    w2.sections.forEach(sec => {
-      list.push({ ...sectionMeta(sec.heading, WEEK2_META), group: 'week2' });
+    const week2Items = w2.sections.map(sec => {
+      const meta = sectionMeta(sec.heading, WEEK2_META);
+      if (meta.id === 'book-ref') {
+        return { ...meta, children: parseChapterRefs(sec.body) };
+      }
+      return meta;
     });
     if (w2.nextStep) {
-      list.push({ id: 'week2-next-step', label: 'Next step', group: 'week2' });
+      week2Items.push({ id: 'week2-next-step', label: 'Next step' });
     }
-    return list;
+    return [
+      { id: 'overview', label: 'Week 1', items: week1Items },
+      { id: 'week2-overview', label: 'Week 2', items: week2Items }
+    ];
   }, [w1, w2]);
+
+  const navTargets = useMemo(() => {
+    const ids = [];
+    weeks.forEach(week => {
+      ids.push(week.id);
+      week.items.forEach(item => {
+        ids.push(item.id);
+        (item.children || []).forEach(child => ids.push(child.id));
+      });
+    });
+    return ids;
+  }, [weeks]);
 
   useEffect(() => {
     if (typeof IntersectionObserver === 'undefined') return;
-    const targets = navSections
-      .map(sec => document.getElementById(sec.id))
+    const targets = navTargets
+      .map(id => document.getElementById(id))
       .filter(Boolean);
     if (!targets.length) return;
     const spy = new IntersectionObserver((entries) => {
@@ -90,27 +120,53 @@ export default function BookNotes() {
     }, { rootMargin: '-30% 0px -60% 0px' });
     targets.forEach(target => spy.observe(target));
     return () => spy.disconnect();
-  }, [navSections]);
+  }, [navTargets]);
 
   return (
     <section className="book-notes-shell">
       <aside className="book-notes-side">
         <nav className="side" aria-label="On this page">
           <div className="side-label">On this page</div>
-          {navSections.map((sec, i) => (
-            <Fragment key={sec.id}>
-              {sec.group === 'week2' && i > 0 && (
-                <div className="side-label" style={{ paddingTop: '0.75rem' }}>Week 2</div>
-              )}
-              <a
-                href={`#${sec.id}`}
-                className={activeId === sec.id ? 'active' : undefined}
-                aria-current={activeId === sec.id ? 'location' : undefined}
-              >
-                {sec.label}
-              </a>
-            </Fragment>
-          ))}
+          {weeks.map((week) => {
+            const weekActive = activeId === week.id;
+            const hasActiveChild = week.items.some(item => (
+              item.id === activeId || (item.children || []).some(child => child.id === activeId)
+            ));
+            return (
+              <div className="week-group" key={week.id}>
+                <a
+                  href={`#${week.id}`}
+                  className={`week-title${hasActiveChild ? ' current' : ''}`}
+                  aria-current={weekActive ? 'location' : undefined}
+                >
+                  {week.label}
+                </a>
+                <div className="week-sub">
+                  {week.items.map(item => (
+                    <Fragment key={item.id}>
+                      <a
+                        href={`#${item.id}`}
+                        className={`sub${activeId === item.id ? ' active' : ''}`}
+                        aria-current={activeId === item.id ? 'location' : undefined}
+                      >
+                        {item.label}
+                      </a>
+                      {(item.children || []).map(child => (
+                        <a
+                          key={child.id}
+                          href={`#${child.id}`}
+                          className={`sub sub2${activeId === child.id ? ' active' : ''}`}
+                          aria-current={activeId === child.id ? 'location' : undefined}
+                        >
+                          {child.label}
+                        </a>
+                      ))}
+                    </Fragment>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
         </nav>
       </aside>
 
@@ -165,8 +221,11 @@ export default function BookNotes() {
         <div dangerouslySetInnerHTML={{ __html: marked.parse(w2.preamble) }} className="intro" />
         {w2.sections.map((sec, i) => {
           const isChapter = /^Chapter /.test(sec.heading);
-          const html = marked.parse(sec.body);
           const id = sectionMeta(sec.heading, WEEK2_META).id;
+          let html = marked.parse(sec.body);
+          if (id === 'book-ref') {
+            html = html.replace(/<h3>Chapter\s+(\d+)\b/g, '<h3 id="ch$1">Chapter $1');
+          }
           return (
             <div key={`w2-${i}`} className={isChapter ? 'chapter' : 'card'}>
               {isChapter ? (
