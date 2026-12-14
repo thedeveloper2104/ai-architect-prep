@@ -1,5 +1,6 @@
 /* AI Architect Prep — Hub (study materials) */
 import { Link } from 'react-router-dom';
+import { topicAreas, topicList } from '../lib/systemTopics';
 
 const MATERIALS = [
   {
@@ -40,33 +41,79 @@ const MATERIALS = [
   }
 ];
 
+const STEPS = [
+  {
+    title: 'Learn',
+    text: 'Read the plan and the notes. Name the pattern, the constraints, and the trade-off before you design.'
+  },
+  {
+    title: 'Simulate',
+    text: 'Walk a request through the system end to end, out loud, the way you would in the interview.'
+  },
+  {
+    title: 'Experiment',
+    text: 'Change scale, latency, or budget and re-derive. The answer should move when the constraints move.'
+  }
+];
+
 export default function Hub() {
   return (
-    <section>
-      <div className="eyebrow">Study Materials</div>
-      <h1>AI Technical Architect — Study Hub</h1>
-      <p className="lede">
-        From ML engineer / data scientist to architect who makes decisions under constraints. Eight weeks of study, four weeks of mocks and applications. Interviews begin end of February 2027.
-      </p>
+    <section className="hub">
+      <header className="hub-hero">
+        <div className="eyebrow">Study Materials</div>
+        <h1>AI Technical Architect — Study Hub</h1>
+        <p className="lede">
+          From ML engineer / data scientist to architect who makes decisions under constraints. Eight weeks of study, four weeks of mocks and applications. Interviews begin end of February 2027.
+        </p>
+        <div className="chips">
+          <span className="chip"><b>Profile:</b> ML Engineer / Data Scientist</span>
+          <span className="chip"><b>Window:</b> Dec 7, 2026 → Feb 28, 2027</span>
+          <span className="chip"><b>Time:</b> 5–10 hrs / week</span>
+          <span className="chip"><b>Docs:</b> 7 pages</span>
+        </div>
+        <div className="hero-actions">
+          <Link to="/study-plan" className="btn primary">Open the 12-week plan</Link>
+          <Link to="/system-design" className="btn">Browse system design topics</Link>
+        </div>
+      </header>
 
-      <div className="chips">
-        <span className="chip"><b>Profile:</b> ML Engineer / Data Scientist</span>
-        <span className="chip"><b>Window:</b> Dec 7, 2026 → Feb 28, 2027</span>
-        <span className="chip"><b>Time:</b> 5–10 hrs / week</span>
-        <span className="chip"><b>Docs:</b> 7 pages</span>
-      </div>
-
-      <ul className="study-list">
-        {MATERIALS.map(m => (
-          <li key={m.to}>
-            <Link to={m.to} className="text-link" style={{ textDecoration: 'none', color: 'inherit' }}>
-              {m.title}
-            </Link>
-            <p className="desc">{m.desc}</p>
-            <div className="meta">{m.meta}</div>
-          </li>
+      <section className="path-grid" aria-label="How to use this site">
+        {STEPS.map((step, i) => (
+          <div key={step.title} className="path-card">
+            <span className="path-num" aria-hidden="true">{i + 1}</span>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </div>
         ))}
-      </ul>
+      </section>
+
+      <Link to="/system-design" className="hub-spotlight">
+        <div>
+          <div className="hub-kicker">System design library</div>
+          <div className="hub-spotlight-title">
+            {topicList.length} {topicList.length === 1 ? 'topic' : 'topics'} across {topicAreas.length} {topicAreas.length === 1 ? 'subject' : 'subjects'}
+          </div>
+          <div className="hub-spotlight-desc">Interactive breakdowns of how large-scale systems work — and how they fail.</div>
+        </div>
+        <span className="hub-open">Browse subjects <span className="arrow" aria-hidden="true">→</span></span>
+      </Link>
+
+      <section className="hub-materials">
+        <div className="section-head">
+          <h2>Study materials</h2>
+          <span className="section-note">{MATERIALS.length} pages</span>
+        </div>
+        <div className="hub-grid">
+          {MATERIALS.map(m => (
+            <Link key={m.to} to={m.to} className="hub-card">
+              <span className="hub-kicker">{m.meta}</span>
+              <h3>{m.title}</h3>
+              <p className="desc">{m.desc}</p>
+              <span className="hub-open">Open <span className="arrow" aria-hidden="true">→</span></span>
+            </Link>
+          ))}
+        </div>
+      </section>
 
       <div className="callout">
         <b>Rule:</b> Every new study markdown file goes into <code>{'site-content/NN-<slug>.md'}</code>, gets an entry in <code>{'site-content/manifest.json'}</code>, and is published as its own page. New system designs are added under the <b>System Designs</b> menu in the navigation bar on every page.

@@ -2,17 +2,17 @@
 import { useLocation } from 'react-router-dom';
 import { Link } from 'react-router-dom';
 import { useDesigns } from '../context/DesignsContext';
-import { notesApi, backendUnreachable } from '../api';
+import { backendUnreachable } from '../api';
 import { ThemeToggle } from './ThemeToggle';
 import { useState, useEffect } from 'react';
 
 const PAGES = [
-  { to: '/', label: '🏠 Hub' },
+  { to: '/', label: 'Hub' },
   { to: '/study-plan', label: 'Study Plan' },
   { to: '/progress', label: 'Progress' },
   { to: '/book-notes', label: 'Book Notes' },
   { to: '/design-template', label: 'Design Template' },
-  { to: '/system-design', label: 'System Design Topics' },
+  { to: '/system-design', label: 'System Design' },
   { to: '/notes', label: 'Notes' }
 ];
 
@@ -43,39 +43,44 @@ export function Layout({ children }) {
   }, []);
 
   const active = (to) => location.pathname === to || (to !== '/' && location.pathname.startsWith(to + '/'));
+  const designsActive = location.pathname === '/fraud-detection' || location.pathname.startsWith('/designs/');
 
   return (
     <>
+      <a className="skip-link" href="#main">Skip to content</a>
+
       <header className="top">
         <div className="top-inner">
-          <div className="brand">
-            <span className="dot" aria-hidden="true"></span>
-            <span>
-              AI Architect Prep
+          <Link to="/" className="brand" aria-label="AI Architect Prep — home">
+            <span className="brand-mark" aria-hidden="true">AI</span>
+            <span className="brand-text">
+              <span className="brand-name">AI Architect Prep</span>
               <small>12-week interview plan</small>
             </span>
-          </div>
-          <div className="spacer" />
-          <Link to="/" className="icon-btn" title="Back to hub" aria-label="Back to hub">↩</Link>
-          <ThemeToggle />
-          <button className="icon-btn" onClick={() => window.print()} title="Print / Save as PDF" aria-label="Print">⤓</button>
-        </div>
-      </header>
+          </Link>
 
-      <nav className="site-nav">
-        <div className="nav-inner">
-          <Link to="/" className="nav-brand">AI Architect Prep</Link>
-          <div className="nav-links">
+          <nav className="top-nav" aria-label="Primary">
             {PAGES.map(p => (
-              <Link key={p.to} to={p.to} className={active(p.to) ? 'active' : undefined} aria-current={active(p.to) ? 'page' : undefined}>
+              <Link
+                key={p.to}
+                to={p.to}
+                className={active(p.to) ? 'active' : undefined}
+                aria-current={active(p.to) ? 'page' : undefined}
+              >
                 {p.label}
               </Link>
             ))}
             <div className={`nav-drop${dropOpen ? ' open' : ''}`}>
-              <button className="nav-drop-btn" onClick={toggleDrop} aria-expanded={dropOpen} aria-haspopup="true">
-                {DESIGNS_LABEL} <span className="caret">▾</span>
+              <button
+                className={`nav-drop-btn${designsActive ? ' active' : ''}`}
+                onClick={toggleDrop}
+                aria-expanded={dropOpen}
+                aria-haspopup="true"
+              >
+                {DESIGNS_LABEL} <span className="caret" aria-hidden="true">▾</span>
               </button>
               <div className="submenu" role="menu">
+                <p className="submenu-label">Worked designs</p>
                 <Link to="/fraud-detection" role="menuitem" className={active('/fraud-detection') ? 'active' : undefined}>
                   Fraud Detection
                 </Link>
@@ -85,26 +90,42 @@ export function Layout({ children }) {
                     to={`/designs/${note.id}`}
                     role="menuitem"
                     className={active(`/designs/${note.id}`) ? 'active' : undefined}
-                    style={{ overflowWrap: 'anywhere', display: 'block', padding: '0.5rem 0.6rem', borderRadius: '7px', color: 'var(--ink)', border: 'none', textDecoration: 'none' }}
+                    style={{ overflowWrap: 'anywhere' }}
                   >
                     {String(note.title || '').trim() || 'Untitled design'}
                   </Link>
                 ))}
               </div>
             </div>
-          </div>
-          {backendUnreachable() && (
-            <span className="chip" style={{ fontSize: '0.7rem', marginLeft: '0.4rem', borderColor: 'var(--accent-2)', color: 'var(--accent-2)' }}>
-              Backend unreachable — notes saved locally
-            </span>
-          )}
-        </div>
-      </nav>
+          </nav>
 
-      <div className="layout">{children}</div>
+          <div className="top-actions">
+            <ThemeToggle />
+            <button
+              className="icon-btn"
+              onClick={() => window.print()}
+              title="Print / Save as PDF"
+              aria-label="Print or save as PDF"
+            >
+              ⤓
+            </button>
+          </div>
+        </div>
+
+        {backendUnreachable() && (
+          <p className="top-notice" role="status">
+            Backend unreachable — notes saved locally in this browser
+          </p>
+        )}
+      </header>
+
+      <div className="layout" id="main">{children}</div>
 
       <footer>
-        AI Technical Architect — 12-Week Prep · Dec 2026 – Feb 2027
+        <div className="footer-inner">
+          <span>AI Technical Architect — 12-Week Prep · Dec 2026 – Feb 2027</span>
+          <span className="footer-note">Learn · Simulate · Experiment</span>
+        </div>
       </footer>
     </>
   );
