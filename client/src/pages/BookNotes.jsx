@@ -58,9 +58,8 @@ function parseSections(md) {
   return { preamble, sections, nextStep };
 }
 
-// Main-content render order within each week:
+// Reading order within each week (shared by the main column and the sidebar):
 // 1) book reading → 2) other reading → 3) interview traps → 4) drills/exercises → 5) revision.
-// The sidebar keeps the markdown order; only the reading column is reordered.
 function bucketOf(heading) {
   const key = heading.toLowerCase();
   // Book chapters ("Chapter 1 — Introduction", "Chapter 2 · Machine Learning Primer").
@@ -99,11 +98,12 @@ export default function BookNotes() {
   const [activeId, setActiveId] = useState('overview');
 
   const weeks = useMemo(() => {
-    const week1Items = w1.sections.map(sec => sectionMeta(sec.heading, WEEK1_META));
+    // Sidebar mirrors the main-content order (book → other reading → traps → drill → revision).
+    const week1Items = w1Ordered.map(sec => sectionMeta(sec.heading, WEEK1_META));
     if (w1.nextStep) {
       week1Items.push({ id: 'next-step', label: 'Next step' });
     }
-    const week2Items = w2.sections.map(sec => {
+    const week2Items = w2Ordered.map(sec => {
       const meta = sectionMeta(sec.heading, WEEK2_META);
       if (meta.id === 'book-ref') {
         return { ...meta, children: parseChapterRefs(sec.body) };
@@ -117,7 +117,7 @@ export default function BookNotes() {
       { id: 'overview', label: 'Week 1', items: week1Items },
       { id: 'week2-overview', label: 'Week 2', items: week2Items }
     ];
-  }, [w1, w2]);
+  }, [w1, w2, w1Ordered, w2Ordered]);
 
   const navTargets = useMemo(() => {
     const ids = [];
