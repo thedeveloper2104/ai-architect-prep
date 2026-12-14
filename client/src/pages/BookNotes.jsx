@@ -58,6 +58,28 @@ function parseSections(md) {
   return { preamble, sections, nextStep };
 }
 
+// Main-content render order within each week:
+// 1) book reading → 2) other reading → 3) interview traps → 4) drills/exercises → 5) revision.
+// The sidebar keeps the markdown order; only the reading column is reordered.
+function bucketOf(heading) {
+  const key = heading.toLowerCase();
+  // Book chapters ("Chapter 1 — Introduction", "Chapter 2 · Machine Learning Primer").
+  if (/^chapter\s+\d+/i.test(heading)) return 1;
+  // Week 2's "ML Design Interview book — chapter reference" holds the chapter subsections.
+  if (key.includes('ml design interview book')) return 1;
+  if (key.includes('traps')) return 3;
+  if (key.includes('drill') || key.includes('exercise')) return 4;
+  if (key.includes('revision')) return 5;
+  // Everything else is non-book reading: how-to, method, numbers, ADR, STAR, preamble.
+  return 2;
+}
+
+function orderSections(sections) {
+  const buckets = [[], [], [], [], []];
+  sections.forEach(sec => buckets[bucketOf(sec.heading) - 1].push(sec));
+  return buckets.flat();
+}
+
 function sectionMeta(heading, overrides) {
   const key = heading.toLowerCase();
   if (overrides[key]) return overrides[key];
@@ -72,6 +94,8 @@ function sectionMeta(heading, overrides) {
 export default function BookNotes() {
   const w1 = useMemo(() => parseSections(week1Notes), []);
   const w2 = useMemo(() => parseSections(week2Notes), []);
+  const w1Ordered = useMemo(() => orderSections(w1.sections), [w1]);
+  const w2Ordered = useMemo(() => orderSections(w2.sections), [w2]);
   const [activeId, setActiveId] = useState('overview');
 
   const weeks = useMemo(() => {
@@ -184,7 +208,7 @@ export default function BookNotes() {
         </div>
         <div className="callout"><b>How to use:</b> 15 min per chapter. Memorize the <b>interview line</b>; skim the PDF only if something is unclear. Bring these lines into your Week 1–2 design drills.</div>
         <div dangerouslySetInnerHTML={{ __html: marked.parse(w1.preamble) }} className="intro" />
-        {w1.sections.map((sec, i) => {
+        {w1Ordered.map((sec, i) => {
           const isChapter = /^Chapter /.test(sec.heading);
           const html = marked.parse(sec.body);
           const id = sectionMeta(sec.heading, WEEK1_META).id;
@@ -219,7 +243,7 @@ export default function BookNotes() {
         </div>
         <div className="callout"><b>How to use:</b> 15–20 min per drill. Fill in the <b>Numbers I Know</b> sheet as you go. Write <b>ADR-001</b> and <b>two STAR stories</b> by end of week. Do a 30-min spoken mock Friday — no notes, out loud.</div>
         <div dangerouslySetInnerHTML={{ __html: marked.parse(w2.preamble) }} className="intro" />
-        {w2.sections.map((sec, i) => {
+        {w2Ordered.map((sec, i) => {
           const isChapter = /^Chapter /.test(sec.heading);
           const id = sectionMeta(sec.heading, WEEK2_META).id;
           let html = marked.parse(sec.body);
