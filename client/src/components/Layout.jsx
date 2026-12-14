@@ -12,6 +12,7 @@ const PAGES = [
   { to: '/progress', label: 'Progress' },
   { to: '/book-notes', label: 'Book Notes' },
   { to: '/design-template', label: 'Design Template' },
+  { to: '/system-design', label: 'System Design Topics' },
   { to: '/notes', label: 'Notes' }
 ];
 

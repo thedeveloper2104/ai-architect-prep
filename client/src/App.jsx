@@ -11,6 +11,8 @@ import StudyPlan from './pages/StudyPlan';
 import Progress from './pages/Progress';
 import FraudDetection from './pages/FraudDetection';
 import DesignNoteView from './pages/DesignNoteView';
+import SystemDesignTopicList from './components/SystemDesignTopicList';
+import SystemDesignTopic from './pages/SystemDesignTopic';
 import NotFound from './pages/NotFound';
 
 export default function App() {
@@ -30,6 +32,8 @@ export default function App() {
         <Route path="/notes/:id" element={<Layout><Notes /></Layout>} />
         <Route path="/notes" element={<Layout><Notes /></Layout>} />
         <Route path="/fraud-detection" element={<Layout><FraudDetection /></Layout>} />
+        <Route path="/system-design" element={<Layout><SystemDesignTopicList /></Layout>} />
+        <Route path="/system-design/:slug" element={<Layout><SystemDesignTopic /></Layout>} />
         <Route path="/designs/:id" element={<Layout><DesignNoteView /></Layout>} />
         <Route path="*" element={<Layout><NotFound /></Layout>} />
       </Routes>

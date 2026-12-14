@@ -557,3 +557,24 @@ details.self-check[open] summary { border-bottom: 1px solid var(--line); margin-
 }
 
 /* Dark theme print tweaks handled via data-theme */
+
+/* System Design topics */
+.sd-section { max-width: 900px; margin: 0 auto; padding: 1.5rem 1rem; }
+.sd-lead { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
+.sd-area { margin-bottom: 2rem; }
+.sd-area h2 { font-size: 1.1rem; color: var(--accent); margin-bottom: 0.75rem; border-bottom: 1px solid var(--line); padding-bottom: 0.25rem; }
+.sd-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.75rem; }
+.sd-card { display: block; padding: 0.9rem; border: 1px solid var(--line); border-radius: 8px; background: var(--bg-secondary, #fff); color: var(--ink); text-decoration: none; }
+.sd-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.sd-card h3 { margin: 0 0 0.4rem; font-size: 0.95rem; }
+.sd-meta { font-size: 0.75rem; color: var(--muted); margin: 0; }
+.sd-topic { max-width: 720px; margin: 0 auto; padding: 1.5rem 1rem; line-height: 1.6; }
+.sd-topic h1 { font-size: 1.6rem; margin-bottom: 0.25rem; }
+.sd-topic h2 { font-size: 1.25rem; margin-top: 1.5rem; color: var(--accent); }
+.sd-topic h3 { font-size: 1.1rem; margin-top: 1rem; }
+.sd-topic p { margin: 0.6rem 0; }
+.sd-topic ul, .sd-topic ol { margin: 0.5rem 0 0.5rem 1.2rem; }
+.sd-topic code { background: rgba(0,0,0,0.06); padding: 0 0.2rem; border-radius: 3px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; }
+.sd-topic pre { background: rgba(0,0,0,0.06); padding: 0.75rem; border-radius: 6px; overflow-x: auto; }
+.sd-not-found { text-align: center; padding: 3rem; color: var(--muted); }
+.sd-header { margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--line); }
