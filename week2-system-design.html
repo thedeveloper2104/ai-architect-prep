@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Week 2 — System Design Method | AI Architect Prep</title>
+<meta name="description" content="Week 2 study notes: system design method, Numbers I Know sheet, ADR-001 RAG vs fine-tuning, STAR story prep, fraud scoring and batch churn drills." />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<style>
+  :root{
+    --bg:#faf9f7;--surface:#ffffff;--surface-2:#f4f2ee;--ink:#1c1b19;
+    --muted:#6b6862;--line:#e4e1da;--accent:#0f766e;--accent-soft:#e6f4f1;
+    --radius:14px;--shadow:0 1px 2px rgba(28,27,25,.04),0 8px 24px rgba(28,27,25,.05);
+    --maxw:980px;
+  }
+  html[data-theme="dark"]{
+    --bg:#141312;--surface:#1d1c1a;--surface-2:#26241f;--ink:#f0eee9;
+    --muted:#a8a49c;--line:#33312c;--accent:#5eead4;--accent-soft:#12332e;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    line-height:1.6}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  h1,h2,h3{line-height:1.25;margin:0 0 .6em}
+  h1{font-size:clamp(1.8rem,4vw,2.4rem)}
+  h2{font-size:clamp(1.3rem,3vw,1.6rem)}
+  p{margin:0 0 1em}
+  ul,ol{margin:0 0 1em;padding-left:1.25em}
+  li{margin:.25em 0}
+  code{background:var(--surface-2);padding:.1em .35em;border-radius:5px;font-size:.9em}
+  blockquote{border-left:3px solid var(--accent);margin:.5rem 0;padding:.4rem 1rem;color:var(--muted);font-style:italic;background:var(--surface-2);border-radius:0 8px 8px 0}
+  hr{border:none;border-top:1px solid var(--line);margin:1.5rem 0}
+  .chip{font-size:.78rem;padding:.25rem .6rem;border-radius:999px;background:var(--surface-2);
+    border:1px solid var(--line);color:var(--muted);display:inline-block;margin:.2rem .2rem 0 0}
+
+  header.top{position:relative;z-index:50;background:color-mix(in srgb,var(--bg) 88%, transparent);
+    backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .top-inner{max-width:var(--maxw);margin:0 auto;padding:.8rem 1.25rem;
+    display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:.6rem;font-weight:700;letter-spacing:-.02em}
+  .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);
+    box-shadow:0 0 0 4px var(--accent-soft)}
+  .brand small{display:block;font-weight:500;color:var(--muted);font-size:.72rem}
+  .spacer{flex:1}
+  .icon-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);
+    width:38px;height:38px;border-radius:10px;cursor:pointer;font-size:1rem;
+    display:grid;place-items:center;transition:.15s}
+  .icon-btn:hover{background:var(--surface-2)}
+  .progress-mini{font-size:.75rem;color:var(--muted);white-space:nowrap}
+  .site-nav{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:1px solid var(--line)}
+  .nav-inner{max-width:var(--maxw);margin:0 auto;padding:.5rem 1.25rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+  .nav-brand{font-weight:700;letter-spacing:-.02em;color:var(--ink);font-size:1rem;white-space:nowrap}
+  .nav-links{display:flex;gap:.4rem;flex:1;flex-wrap:wrap;align-items:center}
+  .nav-links a,.nav-drop-btn{font-size:.88rem;padding:.45rem .8rem;border-radius:8px;color:var(--muted);white-space:nowrap;border:1px solid transparent;background:none;font-family:inherit;cursor:pointer}
+  .nav-links a:hover,.nav-drop-btn:hover{background:var(--surface-2);color:var(--ink);text-decoration:none}
+  .nav-links a.active,.nav-drop-btn.active{background:color-mix(in srgb,var(--accent) 12%, transparent);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%, transparent)}
+  .nav-drop{position:relative}
+  .nav-drop-btn{display:inline-flex;align-items:center;gap:.3rem}
+  .nav-drop-btn .caret{font-size:.7rem;transition:transform .15s;display:inline-block}
+  .nav-drop.open .nav-drop-btn .caret{transform:rotate(180deg)}
+  .submenu{display:none;position:absolute;top:calc(100% + .35rem);left:0;min-width:210px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:.35rem;z-index:60}
+  .nav-drop.open .submenu{display:block}
+  .submenu a{display:block;font-size:.88rem;padding:.5rem .6rem;border-radius:7px;color:var(--ink);border:none}
+  .submenu a:hover{background:var(--surface-2);color:var(--accent);text-decoration:none}
+  .submenu a.active{background:var(--accent-soft);color:var(--accent)}
+
+  .layout{max-width:var(--maxw);margin:0 auto;padding:2.5rem 1.25rem 3rem}
+  html{scroll-padding-top:80px}
+  .layout{display:grid;grid-template-columns:200px 1fr;gap:2rem;align-items:start}
+  main{min-width:0}
+  nav.side{position:sticky;top:70px;align-self:start;font-size:.88rem}
+  .side-label{font-size:.68rem;text-transform:uppercase;letter-spacing:.11em;color:var(--muted);font-weight:700;padding:0 .65rem .5rem}
+  nav.side a{display:block;padding:.4rem .65rem;border-radius:8px;color:var(--muted);border-left:2px solid transparent;line-height:1.35}
+  nav.side a:hover{background:var(--surface-2);color:var(--ink);text-decoration:none}
+  nav.side a.active{color:var(--accent);border-left-color:var(--accent);background:var(--accent-soft);font-weight:600}
+  main [id]{scroll-margin-top:80px}
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr;gap:1rem}
+    nav.side{position:static;display:flex;gap:.4rem;overflow-x:auto;padding-bottom:.4rem;font-size:.8rem}
+    nav.side a{white-space:nowrap;border-left:none;border-bottom:2px solid transparent;border-radius:8px;padding:.4rem .6rem}
+    nav.side a.active{border-left:none;border-bottom-color:var(--accent)}
+    .side-label{display:none}
+  }
+  .eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);font-weight:700;margin-bottom:.4rem}
+  .lede{color:var(--muted);font-size:1.05rem}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.25rem;box-shadow:var(--shadow);margin-bottom:1rem}
+  .callout{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);
+    padding:.9rem 1.1rem;font-size:.9rem;margin:1rem 0}
+  pre{background:var(--surface-2);padding:1rem;border-radius:10px;font-size:.82rem;overflow-x:auto;margin:1rem 0}
+  table{width:100%;border-collapse:collapse;font-size:.92rem;margin:1rem 0}
+  th,td{text-align:left;padding:.6rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+  tr:last-child td{border-bottom:none}
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0 1rem}
+  footer{max-width:var(--maxw);margin:0 auto;padding:2rem 1.25rem 3rem;color:var(--muted);
+    font-size:.8rem;border-top:1px solid var(--line)}
+
+  /* Chapter styling */
+  .chapter{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);
+    padding:1.25rem;margin-bottom:1.5rem;box-shadow:var(--shadow)}
+  .chapter h3{font-size:1.15rem;margin-bottom:.4rem}
+  .chapter .gist{font-size:1.05rem;color:var(--muted);margin-bottom:.6rem}
+  .chapter .say-this{background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 25%, transparent);
+    border-radius:8px;padding:.7rem 1rem;font-size:.9rem;margin-top:.6rem}
+  .say-this b{color:var(--accent)}
+
+  @media (max-width:560px){
+    .top-inner{flex-direction:column;align-items:flex-start;gap:.6rem}
+    .spacer{width:100%}
+  }
+  @media print{
+    header.top,.icon-btn,.progress-mini,nav.side{display:none!important}
+    .layout{display:block;max-width:none;padding:0}
+    body{background:#fff;color:#000}
+    .card,.chapter{box-shadow:none;border-color:#ccc;break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <span class="dot" aria-hidden="true"></span>
+      <span>AI Architect Prep<small>12-week interview plan</small></span>
+    </div>
+    <div class="spacer"></div>
+    <a href="index.html" class="icon-btn" title="Back to hub">↩</a>
+    <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">◐</button>
+    <button class="icon-btn" onclick="window.print()" title="Print / Save as PDF" aria-label="Print">⤓</button>
+  </div>
+</header>
+
+<nav class="site-nav">
+   <div class="nav-inner">
+     <a href="index.html" class="nav-brand">AI Architect Prep</a>
+     <div class="nav-links">
+       <a href="index.html">🏠 Hub</a>
+       <a href="study-plan.html">Study Plan</a>
+       <a href="progress.html">Progress</a>
+       <a href="book-notes.html">Book Notes</a>
+       <a href="design-template.html">Design Template</a>
+       <a href="week2-system-design.html" class="active">Week 2</a>
+       <a href="notes.html">Notes</a>
+       <div class="nav-drop" id="navDrop">
+         <button class="nav-drop-btn" id="navDropBtn" aria-expanded="false" aria-haspopup="true">System Designs <span class="caret">▾</span></button>
+         <div class="submenu" role="menu">
+           <a href="fraud-detection.html" role="menuitem">Fraud Detection</a>
+         </div>
+       </div>
+     </div>
+   </div>
+</nav>
+
+<div class="layout">
+  <nav class="side" id="sideNav">
+    <div class="side-label">On this page</div>
+    <a href="#overview" class="active">Overview</a>
+    <a href="#method">7-step method</a>
+    <a href="#numbers">Numbers I Know</a>
+    <a href="#adr">ADR-001 · RAG vs fine-tuning</a>
+    <a href="#star">STAR stories</a>
+    <a href="#drills">Drill prep</a>
+    <a href="#revision">Revision card</a>
+    <a href="#traps">Interview traps</a>
+  </nav>
+
+  <main>
+  <section>
+    <div class="eyebrow">Week 2 · system design method</div>
+    <h1 id="overview">System Design Method</h1>
+    <p class="lede">Source: <em>ML System Design Interview</em> (Xu &amp; Gao), ch. 1–3. Original interview-ready notes — no verbatim copyright text. Dec 14–20, 2026.</p>
+
+    <div class="chips">
+      <span class="chip"><b>Source:</b> book notes</span>
+      <span class="chip"><b>Topic:</b> System design method</span>
+      <span class="chip"><b>Time:</b> 1 week</span>
+    </div>
+
+    <div class="callout"><b>How to use:</b> 15–20 min per drill. Fill in the <b>Numbers I Know</b> sheet as you go. Write <b>ADR-001</b> and <b>two STAR stories</b> by end of week. Do a 30-min spoken mock Friday — no notes, out loud.</div>
+
+    <div class="chapter" id="method">
+      <h3>The 7-step system design method</h3>
+      <p class="gist"><b>Gist:</b> Every design follows Clarify → NFRs → Approach → Flow → Trade-offs → Risks → Decision. Do not skip steps.</p>
+      <table>
+        <thead><tr><th style="width:22%">Step</th><th>Question to answer</th><th>Output</th></tr></thead>
+        <tbody>
+          <tr><td>1. Clarify</td><td>Goal, scale, latency, data, team, constraints?</td><td>Clarify doc</td></tr>
+          <tr><td>2. NFRs</td><td>Which characteristics to defend? Quantify each.</td><td>NFR list</td></tr>
+          <tr><td>3. Approach</td><td>Build vs buy? Model? Serving? Data strategy?</td><td>Approach doc</td></tr>
+          <tr><td>4. Components &amp; data flow</td><td>Services, queues, stores, APIs? Draw the flow.</td><td>Box-and-arrow diagram</td></tr>
+          <tr><td>5. Trade-offs</td><td>What did we reject and why?</td><td>Trade-off table</td></tr>
+          <tr><td>6. Risks</td><td>Scale, cold start, silent failure, compliance, vendor lock-in.</td><td>Risk register</td></tr>
+          <tr><td>7. Decision</td><td>v1 choice, biggest risk, how to validate.</td><td>Decision paragraph</td></tr>
+        </tbody>
+      </table>
+      <p><b>Memory hook:</b></p>
+      <blockquote>Clarify → NFRs → Approach → Flow → Trade-offs → Risks → Decision</blockquote>
+      <div class="say-this"><b>Say this in interview:</b> "Before I draw boxes, I clarify the goal, quantify the NFRs, then pick an approach — and I always name what I rejected and why."</div>
+    </div>
+
+    <div class="chapter" id="numbers">
+      <h3>Numbers I Know sheet</h3>
+      <p class="gist"><b>Gist:</b> Back-of-envelope constants you will reuse in every design interview. Fill in during Week 2.</p>
+      <table>
+        <thead><tr><th style="width:30%">Quantity</th><th>Estimate</th><th>Source / note</th></tr></thead>
+        <tbody>
+          <tr><td>QPS → concurrency</td><td>QPS × avg latency (s) = concurrent requests</td><td>Little's Law</td></tr>
+          <tr><td>Tokens / page</td><td>~750–1000 tokens</td><td>Typical document page</td></tr>
+          <tr><td>Embedding size</td><td>768–1536 dims</td><td>Depends on model</td></tr>
+          <tr><td>Latency stages</td><td>Embedding ~50ms; vector search ~20ms; LLM ~200–800ms</td><td>Per-stage budget</td></tr>
+          <tr><td>GPU throughput</td><td>Varies by model size and batch</td><td>Check vendor specs</td></tr>
+          <tr><td>Read:write ratio</td><td>10:1 content sites; 1:1 logging</td><td>Use case dependent</td></tr>
+          <tr><td>Cache hit rate</td><td>80–95% for hot data</td><td>Depends on TTL</td></tr>
+        </tbody>
+      </table>
+      <p><b>Memory hook:</b></p>
+      <blockquote>If you can't estimate it on a napkin, you can't design it.</blockquote>
+    </div>
+
+    <div class="chapter" id="adr">
+      <h3>ADR-001 · RAG vs fine-tuning for internal docs</h3>
+      <p class="gist"><b>Decision:</b> Build internal-doc Q&amp;A with <b>RAG</b> (retrieval-augmented generation), not fine-tuning, for v1.</p>
+      <p><b>Context:</b> Internal employees need answers from Confluence, Slack, and Google Docs. The corpus changes weekly. Accuracy and citation matter more than fluency.</p>
+      <table>
+        <thead><tr><th style="width:20%">Option</th><th>Pros</th><th>Cons</th><th>Verdict</th></tr></thead>
+        <tbody>
+          <tr><td>RAG</td><td>Citations, easy updates, no retraining, cheaper</td><td>Retrieval quality limits answers</td><td><b>✅ Chosen</b></td></tr>
+          <tr><td>Fine-tuning</td><td>Better style, no retrieval step</td><td>Expensive to retrain, hallucinates, no citations</td><td>❌ Rejected</td></tr>
+          <tr><td>Hybrid</td><td>Best of both</td><td>Higher complexity, slower to ship</td><td>❌ Deferred to v2</td></tr>
+        </tbody>
+      </table>
+      <p><b>Consequences:</b> Positive — sources traceable; updating docs = re-index, not retrain; cost stays low. Negative — answers only as good as retrieval; chunking strategy matters; need eval set. Risk — poor chunking → missed context → wrong answers. Mitigation: 20-question eval set.</p>
+      <div class="say-this"><b>Say this in interview:</b> "I'd choose RAG for internal docs because the source changes weekly and citations matter. Fine-tuning is expensive to retrain and can't show its work."</div>
+    </div>
+
+    <div class="chapter" id="star">
+      <h3>STAR story prep (draft 2)</h3>
+      <p class="gist"><b>Gist:</b> Prepare two STAR stories (Situation, Task, Action, Result) for system design interviews.</p>
+      <table>
+        <thead><tr><th style="width:25%">Story</th><th>Prompt</th></tr></thead>
+        <tbody>
+          <tr><td><b>Story 1 — Design you owned</b></td><td><b>S:</b> What system or feature? <b>T:</b> Scale/constraint/failure? <b>A:</b> What did you design and which trade-offs? <b>R:</b> Outcome (latency, cost, reliability)?</td></tr>
+          <tr><td><b>Story 2 — Design that went wrong</b></td><td><b>S:</b> What broke or missed SLO? <b>T:</b> Why did it matter? <b>A:</b> What did you change and how validated? <b>R:</b> Improvement and what you learned?</td></tr>
+        </tbody>
+      </table>
+      <p><b>Memory hook:</b></p>
+      <blockquote>Situation sets the stage. Action shows your thinking. Result proves it worked.</blockquote>
+    </div>
+
+    <div class="chapter" id="drills">
+      <h3>Drill prep (Week 2)</h3>
+      <table>
+        <thead><tr><th style="width:30%">Drill</th><th>Goal</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Real-time fraud scoring</td><td>Apply the 7-step method end to end</td><td>See fraud-detection.html (worked example)</td></tr>
+          <tr><td>Batch churn</td><td>Apply method to a batch ML pipeline</td><td>To drill</td></tr>
+        </tbody>
+      </table>
+      <div class="say-this"><b>Say this in interview:</b> "Before I draw boxes, I'll clarify the goal, quantify the NFRs, then pick an approach — and I'll always name what I rejected and why."</div>
+    </div>
+
+    <div class="card" id="revision">
+      <h3 style="font-size:1rem">Quick revision card (memorize before interviews)</h3>
+      <table>
+        <thead><tr><th style="width:40%">Concept</th><th>One-liner</th></tr></thead>
+        <tbody>
+          <tr><td>System design method</td><td>Clarify → NFRs → Approach → Flow → Trade-offs → Risks → Decision</td></tr>
+          <tr><td>Numbers I Know</td><td>QPS × latency = concurrency; estimate before you architect</td></tr>
+          <tr><td>ADR</td><td>One decision, context, options, consequences — immutable record</td></tr>
+          <tr><td>STAR story</td><td>Situation → Task → Action → Result</td></tr>
+          <tr><td>RAG vs fine-tune</td><td>RAG for changing docs + citations; fine-tune for style + static corpus</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout" style="margin-top:1rem"><b>Next step:</b> Complete the Numbers I Know sheet, write ADR-001, draft two STAR stories, then run the fraud-scoring and batch-churn drills using the one-page design template.</div>
+  </section>
+  </main>
+</div>
+
+<footer>
+  AI Technical Architect — 12-Week Prep · Week 2 · Dec 2026 – Feb 2027
+</footer>
+
+<script>
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('themeBtn');
+  const savedTheme = localStorage.getItem('aia-theme');
+  if (savedTheme) root.setAttribute('data-theme', savedTheme);
+  else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) root.setAttribute('data-theme', 'dark');
+  themeBtn.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('aia-theme', next);
+  });
+
+  const navDrop = document.getElementById('navDrop');
+  const navDropBtn = document.getElementById('navDropBtn');
+  if (navDrop && navDropBtn) {
+    navDropBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = navDrop.classList.toggle('open');
+      navDropBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('click', () => {
+      navDrop.classList.remove('open');
+      navDropBtn.setAttribute('aria-expanded', 'false');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        navDrop.classList.remove('open');
+        navDropBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  var sideLinks = Array.from(document.querySelectorAll('#sideNav a'));
+  var sideTargets = sideLinks.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if (sideTargets.length && 'IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          sideLinks.forEach(function (a) {
+            a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id);
+          });
+        }
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    sideTargets.forEach(function (t) { spy.observe(t); });
+  }
+</script>
+</body>
+</html>
