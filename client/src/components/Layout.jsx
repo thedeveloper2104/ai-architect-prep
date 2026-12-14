@@ -145,7 +145,7 @@ export function Layout({ children }) {
       <footer>
         <div className="footer-inner">
           <span>AI Technical Architect — 12-Week Prep · Dec 2026 – Feb 2027</span>
-          <span className="footer-note">Learn · Simulate · Experiment</span>
+          <span className="footer-note">Learn</span>
         </div>
       </footer>
     </>
