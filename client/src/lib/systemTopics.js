@@ -77,6 +77,21 @@ export const topicAreas = (() => {
 
 export const TOPIC_LEVELS = LEVELS;
 
+/* One-line descriptions shown under each subject heading on the topic list. */
+export const AREA_DESCRIPTIONS = {
+  'Distributed patterns': 'How systems coordinate across nodes: consensus, replication, gossip, CRDTs, and event sourcing.',
+  'Scaling data': 'Load balancing, caching, sharding, replication, SQL vs NoSQL, and query planning.',
+  'Edge & reliability': 'API gateways, rate limiting, circuit breakers, region failover, idempotency, service discovery.',
+  'Networking & APIs': 'Pagination, HTTP caching, webhooks, GeoDNS vs anycast.',
+  'Testing & reliability': 'Test pyramid, load testing, chaos engineering, contract testing.',
+  'DevOps & cloud': 'Deployment strategies, CI/CD, Docker, Kubernetes, autoscaling, SLOs, IaC.',
+  'Observability': 'Metrics, logs, traces, distributed tracing, trace sampling.',
+  'Database internals': 'B-tree vs LSM, write-ahead log, MVCC, row vs column store.',
+  'Security & auth': 'OAuth/OIDC, JWT vs sessions, TLS, password hashing, secrets rotation, DDoS & WAF.',
+  'Payments': 'Payment gateways, digital wallets, UPI, reconciliation, saga, fraud detection.',
+  'Design interviews': 'URL shortener, job scheduler, notifications, WhatsApp, Instagram, YouTube, Netflix.'
+};
+
 export function getTopic(slug) {
   const topic = allTopics.find(entry => entry.slug === slug && entry.status === 'published');
   return topic || null;

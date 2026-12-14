@@ -41,6 +41,27 @@ const MATERIALS = [
   }
 ];
 
+const QUICK_PLAY = [
+  {
+    to: '/system-design/notification-system',
+    label: 'Notification System',
+    topic: 'Distributed patterns',
+    minutes: 12
+  },
+  {
+    to: '/design-template',
+    label: 'System Design Template',
+    topic: 'Reusable tool',
+    minutes: 45
+  },
+  {
+    to: '/fraud-detection',
+    label: 'Fraud Detection',
+    topic: 'Worked example',
+    minutes: 15
+  }
+];
+
 const STEPS = [
   {
     title: 'Learn',
@@ -74,6 +95,19 @@ export default function Hub() {
         <div className="hero-actions">
           <Link to="/study-plan" className="btn primary">Open the 12-week plan</Link>
           <Link to="/system-design" className="btn">Browse system design topics</Link>
+        </div>
+
+        <div className="hub-quick-play">
+          <p className="section-note">Try a few topics</p>
+          <div className="quick-grid">
+            {QUICK_PLAY.map(q => (
+              <Link key={q.to} to={q.to} className="quick-card">
+                <span className="quick-tag">{q.topic}</span>
+                <h3>{q.label}</h3>
+                <span className="quick-time">≈ {q.minutes} min</span>
+              </Link>
+            ))}
+          </div>
         </div>
       </header>
 

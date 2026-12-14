@@ -1,10 +1,19 @@
 /* Single system design topic page: side menu + description + solution */
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { addHeadingIds, getTopic, topicList } from '../lib/systemTopics';
 
 export default function SystemDesignTopic() {
   const { slug } = useParams();
   const topic = getTopic(slug);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 240);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   if (!topic) return <div className="sd-not-found">Topic not found.</div>;
 
@@ -49,6 +58,14 @@ export default function SystemDesignTopic() {
       </aside>
 
       <article className="sd-topic">
+        <nav className="breadcrumbs" aria-label="Breadcrumb">
+          <Link to="/">Hub</Link>
+          <span aria-hidden="true">›</span>
+          <Link to="/system-design">System Design</Link>
+          <span aria-hidden="true">›</span>
+          <span aria-current="page">{topic.title}</span>
+        </nav>
+
         <header className="sd-header">
           <div className="eyebrow">{topic.area}</div>
           <h1>{topic.title}</h1>
@@ -69,6 +86,18 @@ export default function SystemDesignTopic() {
           )}
         </footer>
       </article>
+
+      {scrolled && (
+        <button
+          type="button"
+          className="btn back-to-top"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          aria-label="Back to top"
+          title="Back to top"
+        >
+          ↑
+        </button>
+      )}
     </div>
   );
 }

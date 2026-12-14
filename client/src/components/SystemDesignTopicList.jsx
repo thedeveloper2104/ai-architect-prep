@@ -1,13 +1,30 @@
 /* System Design topic list — subject browsing with a sticky side menu. */
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { TOPIC_LEVELS, areaId, topicAreas, topicList } from '../lib/systemTopics';
+import { AREA_DESCRIPTIONS, TOPIC_LEVELS, areaId, topicAreas, topicList } from '../lib/systemTopics';
 
 const GUIDED_PATH = [
   { title: 'Learn', text: 'Read the overview, then name the pattern and its constraints.' },
   { title: 'Simulate', text: 'Walk one request through the flow out loud, end to end.' },
   { title: 'Experiment', text: 'Change scale, latency, or budget and re-derive the trade-off.' }
 ];
+
+function TopicCard({ topic }) {
+  return (
+    <Link to={`/system-design/${topic.slug}`} className="sd-card">
+      <div className="sd-card-top">
+        <span className="sd-tag">{topic.area}</span>
+        <span className={`level-chip ${topic.level.toLowerCase()}`}>{topic.level}</span>
+      </div>
+      <h3>{topic.title}</h3>
+      {topic.excerpt && <p className="sd-desc">{topic.excerpt}</p>}
+      <div className="sd-card-foot">
+        <span className="sd-time">≈ {topic.minutes} min</span>
+        <span className="sd-open">Open <span className="arrow" aria-hidden="true">→</span></span>
+      </div>
+    </Link>
+  );
+}
 
 export default function SystemDesignTopicList() {
   const [level, setLevel] = useState('All');
@@ -31,6 +48,10 @@ export default function SystemDesignTopicList() {
     for (const name of TOPIC_LEVELS) counts[name] = topicList.filter(t => t.level === name).length;
     return counts;
   }, []);
+
+  // "Popular" is a simple editorial pick: the first few themes in the filtered
+  // list. Swap for view counts once the library is big enough to need them.
+  const popular = useMemo(() => visible.slice(0, 3), [visible]);
 
   return (
     <div className="sd-page">
@@ -94,27 +115,27 @@ export default function SystemDesignTopicList() {
           ))}
         </div>
 
+        {popular.length > 0 && (
+          <section className="sd-area sd-popular" aria-label="Popular topics">
+            <div className="sd-area-head">
+              <h2>Popular topics</h2>
+              <span className="sd-count">{level === 'All' ? 'Start here' : `Top ${level.toLowerCase()}`}</span>
+            </div>
+            <div className="sd-cards sd-cards-row">
+              {popular.map(topic => <TopicCard key={topic.slug} topic={topic} />)}
+            </div>
+          </section>
+        )}
+
         {areas.map(([area, items]) => (
           <section key={area} id={areaId(area)} className="sd-area">
             <div className="sd-area-head">
               <h2>{area}</h2>
               <span className="sd-count">{items.length} {items.length === 1 ? 'topic' : 'topics'}</span>
+              {AREA_DESCRIPTIONS[area] && <p className="sd-area-desc">{AREA_DESCRIPTIONS[area]}</p>}
             </div>
             <div className="sd-cards">
-              {items.map(topic => (
-                <Link key={topic.slug} to={`/system-design/${topic.slug}`} className="sd-card">
-                  <div className="sd-card-top">
-                    <span className="sd-tag">{topic.area}</span>
-                    <span className={`level-chip ${topic.level.toLowerCase()}`}>{topic.level}</span>
-                  </div>
-                  <h3>{topic.title}</h3>
-                  {topic.excerpt && <p className="sd-desc">{topic.excerpt}</p>}
-                  <div className="sd-card-foot">
-                    <span className="sd-time">≈ {topic.minutes} min</span>
-                    <span className="sd-open">Open <span className="arrow" aria-hidden="true">→</span></span>
-                  </div>
-                </Link>
-              ))}
+              {items.map(topic => <TopicCard key={topic.slug} topic={topic} />)}
             </div>
           </section>
         ))}

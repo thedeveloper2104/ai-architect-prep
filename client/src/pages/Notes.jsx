@@ -281,6 +281,12 @@ export default function Notes() {
       )}
       {listLoaded ? (
         <>
+          <header className="editor-hero">
+            <div className="eyebrow">Design notes · 7-section template</div>
+            <h1>Design Notes</h1>
+            <p className="lede">Draft a one-page design in the template order: clarify, NFRs, approach, flow, trade-offs, risks, decision. Notes save to the backend, or to this browser when it is unreachable.</p>
+          </header>
+
           <div className="editor">
             <div className="section-head">
               <input className="title" id="noteTitle" placeholder="Design title (e.g. Real-time fraud scoring)" value={title} onInput={handleTitle} />
