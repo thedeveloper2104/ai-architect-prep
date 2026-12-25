@@ -6,6 +6,7 @@
     { "id": "01", "file": "week1-book-notes.md", "page": "book-notes.html", "title": "Week 1 — Fundamentals of Software Architecture (Ch 1–7)", "section": "book-notes.html", "status": "published" },
     { "id": "02", "file": "design-template.md", "page": "design-template.html", "title": "AI System Design Template — One Pager", "section": "design-template.html", "status": "published" },
     { "id": "03", "file": "design-fraud-detection.md", "page": "fraud-detection.html", "title": "Design — Real-Time Fraud Detection System", "section": "design-template.html", "status": "published" },
-    { "id": "04", "file": "week2-system-design.md", "page": "week2-system-design.html", "title": "Week 2 — System Design Method", "section": "week2-system-design.html", "status": "published" }
+    { "id": "04", "file": "week2-system-design.md", "page": "week2-system-design.html", "title": "Week 2 — System Design Method", "section": "week2-system-design.html", "status": "published" },
+    { "id": "05", "file": "week3-distributed-systems.md", "page": "week3-distributed-systems.html", "title": "Week 3 — Distributed System Foundations", "section": "week3-distributed-systems.html", "status": "published" }
   ]
 }

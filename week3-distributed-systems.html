@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Week 3 — Distributed System Foundations | AI Architect Prep</title>
+<meta name="description" content="Week 3 study notes: distributed system foundations, CAP theorem, consistency models, load balancing, caching, async messaging, database patterns, resilience patterns, ADR-002, STAR stories, drill prep." />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<style>
+  :root{
+    --bg:#faf9f7;--surface:#ffffff;--surface-2:#f4f2ee;--ink:#1c1b19;
+    --muted:#6b6862;--line:#e4e1da;--accent:#0f766e;--accent-soft:#e6f4f1;
+    --radius:14px;--shadow:0 1px 2px rgba(28,27,25,.04),0 8px 24px rgba(28,27,25,.05);
+    --maxw:980px;
+  }
+  html[data-theme="dark"]{
+    --bg:#141312;--surface:#1d1c1a;--surface-2:#26241f;--ink:#f0eee9;
+    --muted:#a8a49c;--line:#33312c;--accent:#5eead4;--accent-soft:#12332e;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    line-height:1.6}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  h1,h2,h3{line-height:1.25;margin:0 0 .6em}
+  h1{font-size:clamp(1.8rem,4vw,2.4rem)}
+  h2{font-size:clamp(1.3rem,3vw,1.6rem)}
+  h3{font-size:clamp(1.15rem,2.5vw,1.35rem)}
+  p{margin:0 0 1em}
+  ul,ol{margin:0 0 1em;padding-left:1.25em}
+  li{margin:.25em 0}
+  code{background:var(--surface-2);padding:.1em .35em;border-radius:5px;font-size:.9em}
+  blockquote{border-left:3px solid var(--accent);margin:.5rem 0;padding:.4rem 1rem;color:var(--muted);font-style:italic;background:var(--surface-2);border-radius:0 8px 8px 0}
+  hr{border:none;border-top:1px solid var(--line);margin:1.5rem 0}
+  .chip{font-size:.78rem;padding:.25rem .6rem;border-radius:999px;background:var(--surface-2);
+    border:1px solid var(--line);color:var(--muted);display:inline-block;margin:.2rem .2rem 0 0}
+
+  header.top{position:relative;z-index:50;background:color-mix(in srgb,var(--bg) 88%, transparent);
+    backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .top-inner{max-width:var(--maxw);margin:0 auto;padding:.8rem 1.25rem;
+    display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:.6rem;font-weight:700;letter-spacing:-.02em}
+  .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);
+    box-shadow:0 0 0 4px var(--accent-soft)}
+  .brand small{display:block;font-weight:500;color:var(--muted);font-size:.72rem}
+  .spacer{flex:1}
+  .icon-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);
+    width:38px;height:38px;border-radius:10px;cursor:pointer;font-size:1rem;
+    display:grid;place-items:center;transition:.15s}
+  .icon-btn:hover{background:var(--surface-2)}
+  .site-nav{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:1px solid var(--line)}
+  .nav-inner{max-width:var(--maxw);margin:0 auto;padding:.5rem 1.25rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+  .nav-brand{font-weight:700;letter-spacing:-.02em;color:var(--ink);font-size:1rem;white-space:nowrap}
+  .nav-links{display:flex;gap:.4rem;flex:1;flex-wrap:wrap;align-items:center}
+  .nav-links a,.nav-drop-btn{font-size:.88rem;padding:.45rem .8rem;border-radius:8px;color:var(--muted);white-space:nowrap;border:1px solid transparent;background:none;font-family:inherit;cursor:pointer}
+  .nav-links a:hover,.nav-drop-btn:hover{background:var(--surface-2);color:var(--ink);text-decoration:none}
+  .nav-links a.active,.nav-drop-btn.active{background:color-mix(in srgb,var(--accent) 12%, transparent);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%, transparent)}
+  .nav-drop{position:relative}
+  .nav-drop-btn{display:inline-flex;align-items:center;gap:.3rem}
+  .nav-drop-btn .caret{font-size:.7rem;transition:transform .15s;display:inline-block}
+  .nav-drop.open .nav-drop-btn .caret{transform:rotate(180deg)}
+  .submenu{display:none;position:absolute;top:calc(100% + .35rem);left:0;min-width:210px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:.35rem;z-index:60}
+  .nav-drop.open .submenu{display:block}
+  .submenu a{display:block;font-size:.88rem;padding:.5rem .6rem;border-radius:7px;color:var(--ink);border:none}
+  .submenu a:hover{background:var(--surface-2);color:var(--accent);text-decoration:none}
+  .submenu a.active{background:var(--accent-soft);color:var(--accent)}
+
+  .layout{max-width:var(--maxw);margin:0 auto;padding:2.5rem 1.25rem 3rem}
+  html{scroll-padding-top:80px}
+  .layout{display:grid;grid-template-columns:200px 1fr;gap:2rem;align-items:start}
+  main{min-width:0}
+  nav.side{position:sticky;top:70px;align-self:start;font-size:.88rem}
+  .side-label{font-size:.68rem;text-transform:uppercase;letter-spacing:.11em;color:var(--muted);font-weight:700;padding:0 .65rem .5rem}
+  nav.side a{display:block;padding:.4rem .65rem;border-radius:8px;color:var(--muted);border-left:2px solid transparent;line-height:1.35}
+  nav.side a:hover{background:var(--surface-2);color:var(--ink);text-decoration:none}
+  nav.side a.active{color:var(--accent);border-left-color:var(--accent);background:var(--accent-soft);font-weight:600}
+  main [id]{scroll-margin-top:80px}
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr;gap:1rem}
+    nav.side{position:static;display:flex;gap:.4rem;overflow-x:auto;padding-bottom:.4rem;font-size:.8rem}
+    nav.side a{white-space:nowrap;border-left:none;border-bottom:2px solid transparent;border-radius:8px;padding:.4rem .6rem}
+    nav.side a.active{border-left:none;border-bottom-color:var(--accent)}
+    .side-label{display:none}
+  }
+  .eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);font-weight:700;margin-bottom:.4rem}
+  .lede{color:var(--muted);font-size:1.05rem}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.25rem;box-shadow:var(--shadow);margin-bottom:1rem}
+  .callout{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);
+    padding:.9rem 1.1rem;font-size:.9rem;margin:1rem 0}
+  pre{background:var(--surface-2);padding:1rem;border-radius:10px;font-size:.82rem;overflow-x:auto;margin:1rem 0}
+  table{width:100%;border-collapse:collapse;font-size:.92rem;margin:1rem 0}
+  th,td{text-align:left;padding:.6rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+  tr:last-child td{border-bottom:none}
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0 1rem}
+  footer{max-width:var(--maxw);margin:0 auto;padding:2rem 1.25rem 3rem;color:var(--muted);
+    font-size:.8rem;border-top:1px solid var(--line)}
+
+  /* Chapter styling */
+  .chapter{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);
+    padding:1.25rem;margin-bottom:1.5rem;box-shadow:var(--shadow)}
+  .chapter h3{font-size:1.15rem;margin-bottom:.4rem}
+  .chapter h4{font-size:1rem;margin-bottom:.3rem}
+  .chapter .gist{font-size:1.05rem;color:var(--muted);margin-bottom:.6rem}
+  .chapter .say-this{background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 25%, transparent);
+    border-radius:8px;padding:.7rem 1rem;font-size:.9rem;margin-top:.6rem}
+  .say-this b{color:var(--accent)}
+
+  @media (max-width:560px){
+    .top-inner{flex-direction:column;align-items:flex-start;gap:.6rem}
+    .spacer{width:100%}
+  }
+  @media print{
+    header.top,.icon-btn,.progress-mini,nav.side{display:none!important}
+    .layout{display:block;max-width:none;padding:0}
+    body{background:#fff;color:#000}
+    .card,.chapter{box-shadow:none;border-color:#ccc;break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <span class="dot" aria-hidden="true"></span>
+      <span>AI Architect Prep<small>12-week interview plan</small></span>
+    </div>
+    <div class="spacer"></div>
+    <a href="index.html" class="icon-btn" title="Back to hub">↩</a>
+    <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">◐</button>
+    <button class="icon-btn" onclick="window.print()" title="Print / Save as PDF" aria-label="Print">⤓</button>
+  </div>
+</header>
+
+<nav class="site-nav">
+   <div class="nav-inner">
+     <a href="index.html" class="nav-brand">AI Architect Prep</a>
+     <div class="nav-links">
+       <a href="index.html">🏠 Hub</a>
+       <a href="study-plan.html">Study Plan</a>
+       <a href="progress.html">Progress</a>
+       <a href="book-notes.html">Book Notes</a>
+       <a href="design-template.html">Design Template</a>
+       <a href="week2-system-design.html">Week 2</a>
+       <a href="week3-distributed-systems.html" class="active">Week 3</a>
+       <a href="notes.html">Notes</a>
+       <div class="nav-drop" id="navDrop">
+         <button class="nav-drop-btn" id="navDropBtn" aria-expanded="false" aria-haspopup="true">System Designs <span class="caret">▾</span></button>
+         <div class="submenu" role="menu">
+           <a href="fraud-detection.html" role="menuitem">Fraud Detection</a>
+         </div>
+       </div>
+     </div>
+   </div>
+</nav>
+
+<div class="layout">
+  <nav class="side" id="sideNav">
+    <div class="side-label">On this page</div>
+    <a href="#overview" class="active">Overview</a>
+    <a href="#how-to-use">How to use</a>
+    <a href="#foundations">Distributed system foundations</a>
+    <a href="#numbers">Numbers I Know</a>
+    <a href="#adr">ADR-002 · Strong vs eventual consistency</a>
+    <a href="#star">STAR stories</a>
+    <a href="#drills">Drill prep</a>
+    <a href="#traps">Interview traps</a>
+    <a href="#revision">Revision card</a>
+    <a href="#next-step">Next step</a>
+  </nav>
+
+  <main>
+  <section>
+    <div class="eyebrow">Week 3 · distributed system foundations</div>
+    <h1 id="overview">Distributed System Foundations</h1>
+    <p class="lede">
+      Original interview-ready notes — draws on Kleppmann’s <em>Designing Data-Intensive Applications</em> concepts and the ML Design Interview case studies. Dec 21–27, 2026.
+    </p>
+
+    <div class="chips">
+      <span class="chip"><b>Source:</b> book notes</span>
+      <span class="chip"><b>Topic:</b> Distributed system foundations</span>
+      <span class="chip"><b>Time:</b> 1 week</span>
+    </div>
+
+    <div class="callout"><b>How to use:</b> 15–20 min per pattern. Draw the box-and-arrow diagram before reading trade-offs. Write <b>ADR-002</b> and <b>two STAR stories</b> by end of week. Run the distributed drills using the one-page design template.</div>
+
+    <div class="chapter" id="how-to-use">
+      <h3>How to use</h3>
+      <ul>
+        <li>Spend <b>15–20 min per pattern</b>. Draw the box-and-arrow diagram for each one before reading the trade-offs.</li>
+        <li>Quantify every characteristic (p99 latency, availability %, throughput).</li>
+        <li>Write <b>ADR-002</b> and <b>two STAR stories</b> by end of week.</li>
+        <li>Run the <b>distributed drills</b> (global fraud scorer, real-time recommendation feed) using the one-page design template.</li>
+      </ul>
+    </div>
+
+    <div class="chapter" id="foundations">
+      <h3>Distributed system foundations</h3>
+      <p class="gist"><b>Gist:</b> The patterns every ML system case study builds on.</p>
+      <table>
+        <thead><tr><th style="width:16%">Pattern</th><th style="width:22%">What it solves</th><th>Key idea</th><th>Trade-off</th></tr></thead>
+        <tbody>
+          <tr><td><b>CAP theorem</b></td><td>You can’t have all three under a network partition</td><td>Consistency, Availability, Partition tolerance — pick two</td><td>Choose CP or AP based on the use case; there is no “avoid partitions” option</td></tr>
+          <tr><td><b>Consistency models</b></td><td>What clients see after a write</td><td>Strong (linearizable) vs eventual vs causal vs session</td><td>Strong = simpler to reason about, higher latency/lower availability</td></tr>
+          <tr><td><b>Load balancing</b></td><td>Spread traffic across instances</td><td>Round-robin, least-connections, consistent hashing</td><td>Consistent hashing reduces rebalancing on scale events</td></tr>
+          <tr><td><b>Caching</b></td><td>Reduce latency and backend load</td><td>Read-through, write-through, write-behind, cache-aside</td><td>Cache invalidation is one of the two hard problems in CS</td></tr>
+          <tr><td><b>Async messaging</b></td><td>Decouple producers and consumers</td><td>Message queues (Kafka, RabbitMQ, SQS), pub/sub</td><td>Added operational complexity, eventual consistency, ordering guarantees</td></tr>
+          <tr><td><b>Database patterns</b></td><td>Scale reads and writes</td><td>Read replicas, sharding, primary-secondary</td><td>Sharding complicates cross-shard queries; replication lag</td></tr>
+          <tr><td><b>Resilience patterns</b></td><td>Survive partial failures</td><td>Circuit breaker, retry with backoff, bulkhead, timeout</td><td>Aggressive retries can amplify load (retry storms)</td></tr>
+        </tbody>
+      </table>
+      <p><b>Memory hook:</b></p>
+      <blockquote>Under a partition, choose consistency or availability — never both. Cache to cut latency, queue to cut coupling, replicate to cut risk.</blockquote>
+    </div>
+
+    <div class="chapter" id="numbers">
+      <h3>Numbers I Know (distributed systems)</h3>
+      <p class="gist"><b>Gist:</b> Latency and throughput constants for distributed design.</p>
+      <table>
+        <thead><tr><th style="width:30%">Quantity</th><th>Estimate</th><th>Source / note</th></tr></thead>
+        <tbody>
+          <tr><td>Local RAM access</td><td>~100 ns</td><td>Single machine</td></tr>
+          <tr><td>Same-datacenter RPC</td><td>~0.5–1 ms</td><td>LAN round trip</td></tr>
+          <tr><td>Cross-region RPC</td><td>~20–100 ms</td><td>WAN, speed of light</td></tr>
+          <tr><td>Disk seek (SSD)</td><td>~0.1 ms</td><td>Random read</td></tr>
+          <tr><td>Disk sequential read</td><td>~500 MB/s</td><td>Throughput</td></tr>
+          <tr><td>Network (1 Gbps)</td><td>~125 MB/s</td><td>Theoretical max</td></tr>
+          <tr><td>Kafka throughput</td><td>~100K–1M msgs/sec</td><td>Depends on msg size</td></tr>
+          <tr><td>Cache hit ratio target</td><td>80–95%</td><td>Hot data</td></tr>
+          <tr><td>Read:write ratio</td><td>10:1 content; 1:1 logging</td><td>Use case dependent</td></tr>
+        </tbody>
+      </table>
+      <p><b>Memory hook:</b></p>
+      <blockquote>Latency numbers every architect should know: RAM ~100ns, DC ~1ms, region ~50ms. If you don’t know them, you can’t budget them.</blockquote>
+    </div>
+
+    <div class="chapter" id="adr">
+      <h3>ADR-002 · Strong vs eventual consistency for the fraud scorer</h3>
+      <p class="gist"><b>Decision:</b> Use <b>eventual consistency</b> for the real-time fraud scorer’s feature store, with <b>strong consistency</b> only for the final decision record.</p>
+      <p><b>Context:</b> A global fraud scoring service must return a decision in &lt;100ms. It reads user/merchant features from a distributed store and writes the scoring decision to an audit log.</p>
+      <table>
+        <thead><tr><th style="width:20%">Option</th><th>Pros</th><th>Cons</th><th>Verdict</th></tr></thead>
+        <tbody>
+          <tr><td>Strong consistency everywhere</td><td>Simple reasoning, no stale reads</td><td>High latency, lower availability under partition</td><td>❌ Rejected</td></tr>
+          <tr><td>Eventual consistency everywhere</td><td>Low latency, high availability</td><td>Stale features → possible false accepts/rejects</td><td>❌ Rejected</td></tr>
+          <tr><td>Hybrid (eventual features + strong decision)</td><td>Fast scoring, auditable decision trail</td><td>Two consistency models to operate</td><td><b>✅ Chosen</b></td></tr>
+        </tbody>
+      </table>
+      <p><b>Consequences:</b> Positive — sub-100ms scoring SLA; system stays available during partitions; decision audit is trustworthy. Negative — feature staleness window (seconds); need monitoring for replication lag; two consistency models to reason about. Risk — stale feature → missed fraud pattern. Mitigation: short TTL on cached features, alert on replication lag > 5s.</p>
+      <div class="say-this"><b>Say this in interview:</b> "I’d make the feature store eventually consistent for low latency, but write the final fraud decision with strong consistency so the audit trail is always correct."</div>
+    </div>
+
+    <div class="chapter" id="star">
+      <h3>STAR story prep (draft 3)</h3>
+      <p class="gist"><b>Gist:</b> Two more STAR stories for distributed system interviews.</p>
+      <table>
+        <thead><tr><th style="width:25%">Story</th><th>Prompt</th></tr></thead>
+        <tbody>
+          <tr><td><b>Story 3 — Distributed system debugged under pressure</b></td><td><b>S:</b> What production incident or outage? <b>T:</b> Blast radius and SLO impact? <b>A:</b> Investigation, root cause, change? <b>R:</b> MTTR and recurrence prevention?</td></tr>
+          <tr><td><b>Story 4 — Consistency or availability trade-off</b></td><td><b>S:</b> What system required a CAP choice? <b>T:</b> Why did it matter? <b>A:</b> Which consistency model and how validated? <b>R:</b> Outcome (latency, availability, data correctness)?</td></tr>
+        </tbody>
+      </table>
+      <p><b>Memory hook:</b></p>
+      <blockquote>Situation sets the stage. Action shows your thinking. Result proves it worked.</blockquote>
+    </div>
+
+    <div class="chapter" id="drills">
+      <h3>Drill prep (Week 3)</h3>
+      <table>
+        <thead><tr><th style="width:30%">Drill</th><th>Goal</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Global fraud scorer</td><td>Apply CAP + consistency + caching to a real-time ML service</td><td>To drill</td></tr>
+          <tr><td>Real-time recommendation feed</td><td>Apply async messaging + load balancing to a fan-out service</td><td>To drill</td></tr>
+        </tbody>
+      </table>
+      <div class="say-this"><b>Say this in interview:</b> "Before I pick a database or cache, I’ll state the CAP choice, quantify the latency budget, and name the consistency model for each data flow."</div>
+    </div>
+
+    <div class="chapter" id="traps">
+      <h3>Common interview traps to avoid</h3>
+      <ol>
+        <li>Saying “we’ll use Cassandra for everything” without naming the consistency level or partition key.</li>
+        <li>Ignoring network partitions — every distributed system will partition; state your CP/AP choice explicitly.</li>
+        <li>Recommending a cache without an invalidation strategy (stale data = silent correctness bugs).</li>
+        <li>Suggesting synchronous cross-service calls in a fan-out (latency adds up; one slow dependency kills the whole request).</li>
+        <li>Designing for 100x scale on day one (over-engineering; start simple, add sharding/replication when metrics demand it).</li>
+      </ol>
+    </div>
+
+    <div class="card" id="revision">
+      <h3 style="font-size:1rem">Quick revision card (memorize before interviews)</h3>
+      <table>
+        <thead><tr><th style="width:40%">Concept</th><th>One-liner</th></tr></thead>
+        <tbody>
+          <tr><td>CAP theorem</td><td>Under partition: Consistency or Availability — never both</td></tr>
+          <tr><td>Strong vs eventual</td><td>Strong = simple but slow; eventual = fast but stale</td></tr>
+          <tr><td>Load balancing</td><td>Consistent hashing minimizes rebalancing on scale</td></tr>
+          <tr><td>Caching</td><td>Cut latency; invalidation is the hard part</td></tr>
+          <tr><td>Async messaging</td><td>Decouple producers and consumers; accept eventual consistency</td></tr>
+          <tr><td>Database patterns</td><td>Read replicas scale reads; sharding scales writes</td></tr>
+          <tr><td>Resilience</td><td>Circuit breaker, timeout, retry with backoff, bulkhead</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout" id="next-step" style="margin-top:1rem"><b>Next step:</b> Complete the Numbers I Know sheet, write ADR-002, draft two STAR stories, then run the global fraud scorer and recommendation feed drills using the one-page design template.</div>
+  </section>
+  </main>
+</div>
+
+<footer>
+  AI Technical Architect — 12-Week Prep · Week 3 · Dec 2026 – Feb 2027
+</footer>
+
+<script>
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('themeBtn');
+  const savedTheme = localStorage.getItem('aia-theme');
+  if (savedTheme) root.setAttribute('data-theme', savedTheme);
+  else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) root.setAttribute('data-theme', 'dark');
+  themeBtn.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('aia-theme', next);
+  });
+
+  const navDrop = document.getElementById('navDrop');
+  const navDropBtn = document.getElementById('navDropBtn');
+  if (navDrop && navDropBtn) {
+    navDropBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = navDrop.classList.toggle('open');
+      navDropBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('click', () => {
+      navDrop.classList.remove('open');
+      navDropBtn.setAttribute('aria-expanded', 'false');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        navDrop.classList.remove('open');
+        navDropBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  var sideLinks = Array.from(document.querySelectorAll('#sideNav a'));
+  var sideTargets = sideLinks.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if (sideTargets.length && 'IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          sideLinks.forEach(function (a) {
+            a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id);
+          });
+        }
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    sideTargets.forEach(function (t) { spy.observe(t); });
+  }
+</script>
+</body>
+</html>

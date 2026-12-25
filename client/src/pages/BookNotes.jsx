@@ -3,6 +3,7 @@ import { Fragment, useEffect, useMemo, useState } from 'react';
 import { marked } from 'marked';
 import week1Notes from '../content/01-week1-book-notes.md?raw';
 import week2Notes from '../content/04-week2-system-design.md?raw';
+import week3Notes from '../content/05-week3-distributed-systems.md?raw';
 
 const H2_STYLE = { fontSize: '1rem', marginBottom: '0.4rem' };
 
@@ -23,6 +24,18 @@ const WEEK2_META = {
   'drill prep (week 2)': { id: 'week2-drill', label: 'Drill prep' },
   'quick revision card': { id: 'week2-revision', label: 'Quick revision card' },
   'ml design interview book — chapter reference (khang pham, 2022)': { id: 'book-ref', label: 'ML Design Interview chapters' }
+};
+
+// Week 3 sections live on the same page, so they get a week3- prefix.
+const WEEK3_META = {
+  'how to use': { id: 'week3-how-to-use', label: 'How to use' },
+  'distributed system foundations': { id: 'week3-foundations', label: 'Distributed foundations' },
+  'numbers i know (distributed systems)': { id: 'week3-numbers', label: 'Numbers I Know' },
+  'adr-002: strong vs eventual consistency for the fraud scorer': { id: 'week3-adr', label: 'ADR-002' },
+  'star story prep (draft 3)': { id: 'week3-star', label: 'STAR stories' },
+  'drill prep (week 3)': { id: 'week3-drill', label: 'Drill prep' },
+  'common interview traps to avoid': { id: 'week3-traps', label: 'Interview traps' },
+  'quick revision card': { id: 'week3-revision', label: 'Revision card' }
 };
 
 // The Week 2 book reference section holds `### Chapter N · Title` blocks; give
@@ -93,8 +106,10 @@ function sectionMeta(heading, overrides) {
 export default function BookNotes() {
   const w1 = useMemo(() => parseSections(week1Notes), []);
   const w2 = useMemo(() => parseSections(week2Notes), []);
+  const w3 = useMemo(() => parseSections(week3Notes), []);
   const w1Ordered = useMemo(() => orderSections(w1.sections), [w1]);
   const w2Ordered = useMemo(() => orderSections(w2.sections), [w2]);
+  const w3Ordered = useMemo(() => orderSections(w3.sections), [w3]);
   const [activeId, setActiveId] = useState('overview');
 
   const weeks = useMemo(() => {
@@ -113,11 +128,16 @@ export default function BookNotes() {
     if (w2.nextStep) {
       week2Items.push({ id: 'week2-next-step', label: 'Next step' });
     }
+    const week3Items = w3Ordered.map(sec => sectionMeta(sec.heading, WEEK3_META));
+    if (w3.nextStep) {
+      week3Items.push({ id: 'week3-next-step', label: 'Next step' });
+    }
     return [
       { id: 'overview', label: 'Week 1', items: week1Items },
-      { id: 'week2-overview', label: 'Week 2', items: week2Items }
+      { id: 'week2-overview', label: 'Week 2', items: week2Items },
+      { id: 'week3-overview', label: 'Week 3', items: week3Items }
     ];
-  }, [w1, w2, w1Ordered, w2Ordered]);
+  }, [w1, w2, w3, w1Ordered, w2Ordered, w3Ordered]);
 
   const navTargets = useMemo(() => {
     const ids = [];
@@ -265,6 +285,41 @@ export default function BookNotes() {
           <div className="card">
             <h2 style={H2_STYLE} id="week2-next-step">Next step</h2>
             <div dangerouslySetInnerHTML={{ __html: marked.parse(w2.nextStep) }} />
+          </div>
+        )}
+
+        {/* Week 3 */}
+        <div className="eyebrow">Week 3 · distributed system foundations</div>
+        <h1 id="week3-overview">Distributed System Foundations</h1>
+        <p className="lede">
+          Original interview-ready notes — draws on Kleppmann’s <em>Designing Data-Intensive Applications</em> concepts and the ML Design Interview case studies. Dec 21–27, 2026.
+        </p>
+        <div className="chips">
+          <span className="chip"><b>Source:</b> book notes</span>
+          <span className="chip"><b>Topic:</b> Distributed system foundations</span>
+          <span className="chip"><b>Time:</b> 1 week</span>
+        </div>
+        <div className="callout"><b>How to use:</b> 15–20 min per pattern. Draw the box-and-arrow diagram before reading trade-offs. Write <b>ADR-002</b> and <b>two STAR stories</b> by end of week. Run the distributed drills using the one-page design template.</div>
+        <div dangerouslySetInnerHTML={{ __html: marked.parse(w3.preamble) }} className="intro" />
+        {w3Ordered.map((sec, i) => {
+          const isChapter = /^Chapter /.test(sec.heading);
+          const id = sectionMeta(sec.heading, WEEK3_META).id;
+          const html = marked.parse(sec.body);
+          return (
+            <div key={`w3-${i}`} className={isChapter ? 'chapter' : 'card'}>
+              {isChapter ? (
+                <h3 id={id}>{sec.heading}</h3>
+              ) : (
+                <h2 style={H2_STYLE} id={id}>{sec.heading}</h2>
+              )}
+              <div dangerouslySetInnerHTML={{ __html: html }} />
+            </div>
+          );
+        })}
+        {w3.nextStep && (
+          <div className="card">
+            <h2 style={H2_STYLE} id="week3-next-step">Next step</h2>
+            <div dangerouslySetInnerHTML={{ __html: marked.parse(w3.nextStep) }} />
           </div>
         )}
       </div>
