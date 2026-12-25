@@ -133,7 +133,13 @@ export default function BookNotes() {
       // The effect re-runs once openWeeks updates and scrolls the visible link.
       return;
     }
-    link.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    const container = document.querySelector('.book-notes-side');
+    if (!container) return;
+    const linkRect = link.getBoundingClientRect();
+    const containerRect = container.getBoundingClientRect();
+    // Center the active link within the visible sidebar container.
+    const offset = linkRect.top - containerRect.top + container.scrollTop;
+    container.scrollTop = offset - containerRect.height / 2 + linkRect.height / 2;
     lastScrolledActiveId.current = activeId;
   };
 
