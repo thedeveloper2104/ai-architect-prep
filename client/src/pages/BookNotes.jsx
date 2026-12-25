@@ -111,6 +111,16 @@ export default function BookNotes() {
   const w2Ordered = useMemo(() => orderSections(w2.sections), [w2]);
   const w3Ordered = useMemo(() => orderSections(w3.sections), [w3]);
   const [activeId, setActiveId] = useState('overview');
+  const [openWeeks, setOpenWeeks] = useState(() => new Set(['overview']));
+
+  const toggleWeek = (id) => {
+    setOpenWeeks(prev => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
 
   const weeks = useMemo(() => {
     // Sidebar mirrors the main-content order (book → other reading → traps → drill → revision).
@@ -152,18 +162,72 @@ export default function BookNotes() {
   }, [weeks]);
 
   useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') return;
-    const targets = navTargets
+    const getTargets = () => navTargets
       .map(id => document.getElementById(id))
       .filter(Boolean);
-    if (!targets.length) return;
-    const spy = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) setActiveId(entry.target.id);
+    if (!getTargets().length) return;
+
+    const getHeaderOffset = () => {
+      const raw = getComputedStyle(document.documentElement).getPropertyValue('--header-h');
+      const parsed = parseFloat(raw);
+      return (Number.isFinite(parsed) ? parsed : 84) + 12;
+    };
+
+    const computeActiveId = () => {
+      const targets = getTargets();
+      if (!targets.length) return;
+      const offset = getHeaderOffset();
+      // Bottom of page: keep the last section highlighted.
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      let active = targets[0].id;
+      if (atBottom) {
+        active = targets[targets.length - 1].id;
+      } else {
+        let bestTop = -Infinity;
+        let found = false;
+        for (const target of targets) {
+          const top = target.getBoundingClientRect().top;
+          if (top <= offset + 1 && top > bestTop) {
+            bestTop = top;
+            active = target.id;
+            found = true;
+          }
+        }
+        if (!found) active = targets[0].id;
+      }
+      setActiveId(prev => (prev === active ? prev : active));
+    };
+
+    let rafId = 0;
+    const scheduleUpdate = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        computeActiveId();
       });
-    }, { rootMargin: '-30% 0px -60% 0px' });
-    targets.forEach(target => spy.observe(target));
-    return () => spy.disconnect();
+    };
+
+    // Sync immediately on mount (covers reloads / deep links already scrolled).
+    computeActiveId();
+
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
+    window.addEventListener('hashchange', scheduleUpdate);
+
+    // Observer acts as an additional trigger; the rAF scroll handler is the source of truth.
+    let spy;
+    if (typeof IntersectionObserver !== 'undefined') {
+      spy = new IntersectionObserver(scheduleUpdate, { rootMargin: '-100px 0px -70% 0px' });
+      getTargets().forEach(target => spy.observe(target));
+    }
+
+    return () => {
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+      window.removeEventListener('hashchange', scheduleUpdate);
+      if (rafId) window.cancelAnimationFrame(rafId);
+      if (spy) spy.disconnect();
+    };
   }, [navTargets]);
 
   return (
@@ -176,16 +240,26 @@ export default function BookNotes() {
             const hasActiveChild = week.items.some(item => (
               item.id === activeId || (item.children || []).some(child => child.id === activeId)
             ));
+            const isOpen = openWeeks.has(week.id);
+            const subId = `${week.id}-sub`;
             return (
               <div className="week-group" key={week.id}>
-                <a
-                  href={`#${week.id}`}
-                  className={`week-title${hasActiveChild ? ' current' : ''}`}
+                <button
+                  type="button"
+                  className={`week-title${isOpen ? ' open' : ''}${hasActiveChild ? ' current' : ''}`}
+                  aria-expanded={isOpen}
+                  aria-controls={subId}
                   aria-current={weekActive ? 'location' : undefined}
+                  onClick={() => toggleWeek(week.id)}
                 >
-                  {week.label}
-                </a>
-                <div className="week-sub">
+                  <span className="caret" aria-hidden="true">▸</span>
+                  <span>{week.label}</span>
+                </button>
+                <div
+                  id={subId}
+                  className={`week-sub${isOpen ? '' : ' collapsed'}`}
+                  hidden={!isOpen}
+                >
                   {week.items.map(item => (
                     <Fragment key={item.id}>
                       <a
