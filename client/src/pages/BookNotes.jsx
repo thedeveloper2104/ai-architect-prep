@@ -1,5 +1,5 @@
 /* AI Architect Prep — Book Notes, rendered from site-content markdown */
-import { Fragment, useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { marked } from 'marked';
 import week1Notes from '../content/01-week1-book-notes.md?raw';
 import week2Notes from '../content/04-week2-system-design.md?raw';
@@ -112,6 +112,36 @@ export default function BookNotes() {
   const w3Ordered = useMemo(() => orderSections(w3.sections), [w3]);
   const [activeId, setActiveId] = useState('overview');
   const [openWeeks, setOpenWeeks] = useState(() => new Set(['overview']));
+  const lastScrolledActiveId = useRef(null);
+
+  const scrollActiveIntoView = () => {
+    if (typeof document === 'undefined') return;
+    const link = document.querySelector(`.side a[href="#${activeId}"]`);
+    if (!link) return;
+    const weekSub = link.closest('.week-sub');
+    if (weekSub && weekSub.classList.contains('collapsed')) {
+      // Only auto-open when the active section changes; otherwise a user
+      // collapsing the active week would be immediately reopened.
+      if (lastScrolledActiveId.current === activeId) return;
+      const weekId = weekSub.id.replace(/-sub$/, '');
+      setOpenWeeks(prev => {
+        if (prev.has(weekId)) return prev;
+        const next = new Set(prev);
+        next.add(weekId);
+        return next;
+      });
+      // The effect re-runs once openWeeks updates and scrolls the visible link.
+      return;
+    }
+    link.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    lastScrolledActiveId.current = activeId;
+  };
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    const rafId = window.requestAnimationFrame(scrollActiveIntoView);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [activeId, openWeeks]);
 
   const toggleWeek = (id) => {
     setOpenWeeks(prev => {
