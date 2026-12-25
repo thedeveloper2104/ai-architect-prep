@@ -798,6 +798,8 @@ details.self-check[open] summary { border-bottom: 1px solid var(--line); margin-
   align-self: start;
   font-size: 0.88rem;
   min-width: 0;
+  max-height: calc(100vh - var(--header-h, 84px) - 2rem);
+  overflow-y: auto;
 }
 .book-notes-side .side-label {
   font-size: 0.66rem;

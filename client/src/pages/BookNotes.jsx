@@ -116,7 +116,7 @@ export default function BookNotes() {
 
   const scrollActiveIntoView = () => {
     if (typeof document === 'undefined') return;
-    const link = document.querySelector(`.side a[href="#${activeId}"]`);
+    const link = document.querySelector(`.side a[href="#${activeId}"], .side button[aria-controls="${activeId}-sub"]`);
     if (!link) return;
     const weekSub = link.closest('.week-sub');
     if (weekSub && weekSub.classList.contains('collapsed')) {
