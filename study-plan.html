@@ -45,6 +45,8 @@
   a{color:var(--accent);text-decoration:none}
   a:hover{text-decoration:underline}
   h1,h2,h3,h4{line-height:1.25;letter-spacing:-.01em;margin:0 0 .75em}
+  /* Headings that follow a block get a clear top gap; first-child headings (cards/weeks) stay flush. */
+  h2:not(:first-child),h3:not(:first-child){margin-top:1rem}
   h1{font-size:clamp(1.7rem,3.5vw,2.5rem)}
   h2{font-size:clamp(1.35rem,2.5vw,1.7rem)}
   h3{font-size:1.08rem}
@@ -107,10 +109,11 @@
   /* Sections */
   section{margin-bottom:4rem;scroll-margin-top:80px}
   .eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);font-weight:700;margin-bottom:.6rem}
-  .lede{color:var(--muted);font-size:1.05rem}
+  .lede{color:var(--muted);font-size:1.05rem;margin-bottom:1.25rem}
 
   .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow);margin-bottom:1.5rem}
-  .grid{display:grid;gap:1.75rem;margin-bottom:1.5rem}
+  .grid{display:grid;gap:1.75rem;margin-bottom:1rem}
+  .grid > .card{margin-bottom:0}
   .grid-2{grid-template-columns:repeat(2,1fr)}
   .grid-3{grid-template-columns:repeat(3,1fr)}
 
@@ -122,9 +125,10 @@
   th,td{text-align:left;padding:.6rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
   th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
   tr:last-child td{border-bottom:none}
-  .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+  .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);margin:1rem 0}
   .tbl-wrap table{margin:0;min-width:560px}
   .tbl-wrap th{background:var(--surface-2)}
+  .card > .tbl-wrap:last-child{margin-bottom:0}
 
   .weight-bar{height:6px;border-radius:999px;background:var(--surface-2);overflow:hidden;min-width:70px}
   .weight-bar span{display:block;height:100%;background:var(--accent);border-radius:999px}
@@ -181,7 +185,7 @@
   .no-results{color:var(--muted);font-size:.9rem;padding:1rem 0}
 
   /* Prompt worksheet */
-  .prompt-box{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--radius);padding:1.1rem 1.25rem;margin-bottom:1.25rem}
+  .prompt-box{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--radius);padding:1.1rem 1.25rem;margin:1.5rem 0}
   .prompt-box .scenario{font-size:.95rem}
   .blank{display:inline-block;min-width:180px;border-bottom:1.5px dotted var(--muted);height:1.2em;vertical-align:bottom}
   .blanks p{font-size:.92rem;margin:.4rem 0}
