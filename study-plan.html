@@ -44,7 +44,7 @@
   }
   a{color:var(--accent);text-decoration:none}
   a:hover{text-decoration:underline}
-  h1,h2,h3,h4{line-height:1.25;letter-spacing:-.01em;margin:0 0 .5em}
+  h1,h2,h3,h4{line-height:1.25;letter-spacing:-.01em;margin:0 0 .75em}
   h1{font-size:clamp(1.7rem,3.5vw,2.5rem)}
   h2{font-size:clamp(1.35rem,2.5vw,1.7rem)}
   h3{font-size:1.08rem}
@@ -96,7 +96,7 @@
   .submenu a.active{background:var(--accent-soft);color:var(--accent)}
 
   /* Layout */
-  .layout{max-width:var(--maxw);margin:0 auto;padding:2.5rem 1.25rem 4rem;display:grid;grid-template-columns:220px 1fr;gap:2rem}
+  .layout{max-width:var(--maxw);margin:0 auto;padding:3.5rem 1.5rem 5rem;display:grid;grid-template-columns:220px 1fr;gap:2.5rem}
   nav.side{position:sticky;top:70px;align-self:start;font-size:.9rem}
   .side-label{font-size:.68rem;text-transform:uppercase;letter-spacing:.11em;color:var(--muted);font-weight:700;padding:0 .7rem .5rem}
   nav.side a{display:block;padding:.45rem .7rem;border-radius:8px;color:var(--muted);border-left:2px solid transparent}
@@ -105,16 +105,16 @@
   main{min-width:0}
 
   /* Sections */
-  section{margin-bottom:3rem;scroll-margin-top:80px}
-  .eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);font-weight:700;margin-bottom:.4rem}
+  section{margin-bottom:4rem;scroll-margin-top:80px}
+  .eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);font-weight:700;margin-bottom:.6rem}
   .lede{color:var(--muted);font-size:1.05rem}
 
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem;box-shadow:var(--shadow)}
-  .grid{display:grid;gap:1rem}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow);margin-bottom:1.5rem}
+  .grid{display:grid;gap:1.25rem}
   .grid-2{grid-template-columns:repeat(2,1fr)}
   .grid-3{grid-template-columns:repeat(3,1fr)}
 
-  .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0 1.25rem}
+  .chips{display:flex;flex-wrap:wrap;gap:.75rem;margin:.75rem 0 1.5rem}
   .chip{font-size:.8rem;padding:.3rem .7rem;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted)}
   .chip b{color:var(--ink);font-weight:600}
 
@@ -130,7 +130,7 @@
   .weight-bar span{display:block;height:100%;background:var(--accent);border-radius:999px}
 
   /* Week cards */
-  .week{display:grid;grid-template-columns:64px 1fr;gap:1rem;padding:1.1rem 1.25rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);margin-bottom:.8rem}
+  .week{display:grid;grid-template-columns:64px 1fr;gap:1rem;padding:1.5rem 1.75rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);margin-bottom:1.25rem}
   .week .num{font-weight:800;font-size:1.4rem;color:var(--accent);line-height:1;padding-top:.1rem}
   .week .num small{display:block;font-size:.62rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:.25rem}
   .week h3{margin-bottom:.2rem}
@@ -140,7 +140,7 @@
   .tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.4rem}
   .tag{font-size:.7rem;padding:.16rem .5rem;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-weight:600}
   .tag.amber{background:var(--accent-2-soft);color:var(--accent-2)}
-  .phase-label{display:flex;justify-content:space-between;align-items:baseline;gap:.75rem;flex-wrap:wrap;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700;margin:1.5rem 0 .7rem;padding-bottom:.4rem;border-bottom:1px solid var(--line)}
+  .phase-label{display:flex;justify-content:space-between;align-items:baseline;gap:.75rem;flex-wrap:wrap;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700;margin:2rem 0 1rem;padding-bottom:.4rem;border-bottom:1px solid var(--line)}
   .phase-label span{font-weight:600;letter-spacing:.04em;color:var(--accent)}
   .week-check h4{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin:0 0 .4rem}
   .week-check .checklist li{padding:.32rem 0}
@@ -197,7 +197,7 @@
   .checklist label{cursor:pointer;font-size:.93rem}
   .checklist input:checked + label{color:var(--muted);text-decoration:line-through}
 
-  .callout{background:var(--accent-2-soft);border:1px solid color-mix(in srgb,var(--accent-2) 25%, transparent);border-radius:var(--radius);padding:.9rem 1.1rem;font-size:.9rem;margin:1rem 0}
+  .callout{background:var(--accent-2-soft);border:1px solid color-mix(in srgb,var(--accent-2) 25%, transparent);border-radius:var(--radius);padding:.9rem 1.1rem;font-size:.9rem;margin:1.5rem 0}
   .callout b{color:var(--accent-2)}
 
   footer{max-width:var(--maxw);margin:0 auto;padding:2rem 1.25rem 3rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--line)}
