@@ -219,17 +219,15 @@ export default function BookNotes() {
       if (atBottom) {
         active = targets[targets.length - 1].id;
       } else {
-        let bestTop = -Infinity;
-        let found = false;
+        let bestDist = Infinity;
         for (const target of targets) {
           const top = target.getBoundingClientRect().top;
-          if (top <= offset + 1 && top > bestTop) {
-            bestTop = top;
+          const dist = Math.abs(top - offset);
+          if (dist < bestDist) {
+            bestDist = dist;
             active = target.id;
-            found = true;
           }
         }
-        if (!found) active = targets[0].id;
       }
       setActiveId(prev => (prev === active ? prev : active));
     };
